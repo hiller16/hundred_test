@@ -29,6 +29,7 @@ const FACTION_LINES = [
   'flanders|弗蘭德斯公社|Countdom of Flanders|1|#3f5668|lionfl|commune|FLA_CHARTER|0.30,0.75,0.85,0.35',
   'navarre|納瓦拉王國|Kingdom of Navarre|0|#7a5c3b|chain|minor|NAF_SURVIVE|0.40,0.60,0.55,0.40',
   'aragon|阿拉貢王國|Crown of Aragon|0|#9a4a1f|bars|minor|ARA_MEDITERRANEAN|0.50,0.50,0.60,0.45',
+  'provence|普羅旺斯（未併入王領）|Provence (unannexed)|0|#6b7a4a|crossq|minor|PRO_HOLD|0.30,0.70,0.50,0.40',
   'papal|亞維儂教廷|Papacy (Avignon)|0|#4a4a55|tiara|curia|PAP_COURT',
   'wild|在野（無主）|Wild / landless|0|#6b6b6b|none|pool|WILD_POOL',
 ];
@@ -160,12 +161,13 @@ const OWNERSHIP = {
   1337: Object.assign({},
     owners(['LONDON','WINCHESTER','WINDSOR','SOUTHAMPTON','PLYMOUTH','BRISTOL','GLOUCESTER','OXFORD','HEREFORD','CHESTER','NOTTINGHAM','NORFOLK','YORK','NEWCASTLE','CARLISLE','BERWICK','BORDEAUX','BAYONNE','AGEN','PERIGUEUX'], 'england'),
     owners(['EDINBURGH','STIRLING','PERTH','ABERDEEN','INVERNESS','GLASGOW','DUNBAR'], 'scotland'),
-    owners(['GHENT','BRUGES','YPRES','LILLE','ARRAS'], 'flanders'),
+    owners(['GHENT','BRUGES','YPRES','ARRAS','SLUIS'], 'flanders'), // docs/design/10：Lille 1337 屬法王；路易二世同時為阿圖瓦伯爵，故含阿拉斯；Sluis 屬佛蘭德斯伯國（Zwin 口岸）
     owners(['DIJON','SALINS','GRAY','BESANCON','PONTARLIER'], 'burgundy'),
     owners(['NANTES','RENNES','VANNES','SAINTMALO','GUINGAMP','BREST'], 'brittany'),
     owners(['SANTSEBASTIAN','BURGOS','VITORIA'], 'castile'),
     owners(['PAMPELUNE','SJPP'], 'navarre'),
-    owners(['MONTPELLIER'], 'aragon'),
+    owners(['MONTPELLIER'], 'aragon'), // 1349 出售前屬馬約爾卡／阿拉貢
+    owners(['MARSEILLE'], 'provence'), // 1481 前不屬法蘭西
     owners(['AVIGNON'], 'papal')),
   1415: Object.assign({},
     owners(['LONDON','WINCHESTER','WINDSOR','SOUTHAMPTON','PLYMOUTH','BRISTOL','GLOUCESTER','OXFORD','HEREFORD','CHESTER','NOTTINGHAM','NORFOLK','YORK','NEWCASTLE','CARLISLE','BERWICK','CALAIS','GUIINES','BORDEAUX','BAYONNE','PERIGUEUX'], 'england'),
@@ -175,17 +177,17 @@ const OWNERSHIP = {
     owners(['NANTES','RENNES','VANNES','SAINTMALO','GUINGAMP','BREST'], 'brittany'),
     owners(['SANTSEBASTIAN','BURGOS','VITORIA'], 'castile'),
     owners(['PAMPELUNE','SJPP'], 'navarre'),
-    owners(['MONTPELLIER'], 'aragon'),
+    owners(['MARSEILLE'], 'provence'), // Montpellier 1349 已歸法（france 預設）；阿拉貢在本圖無節點
     owners(['AVIGNON'], 'papal')),
   1429: Object.assign({},
-    owners(['LONDON','WINCHESTER','WINDSOR','SOUTHAMPTON','PLYMOUTH','BRISTOL','GLOUCESTER','OXFORD','HEREFORD','CHESTER','NOTTINGHAM','NORFOLK','YORK','NEWCASTLE','CARLISLE','BERWICK','CALAIS','GUIINES','BOULOGNE','BORDEAUX','BAYONNE','AGEN','PERIGUEUX','ANGOULEME','HARFLEUR','ARQUES','ROUEN','EVREUX','CAEN','BAYEUX','STLO','COUTANCES','CHERBOURG','MONTSAINTMICHEL','PARIS'], 'england'),
+    owners(['LONDON','WINCHESTER','WINDSOR','SOUTHAMPTON','PLYMOUTH','BRISTOL','GLOUCESTER','OXFORD','HEREFORD','CHESTER','NOTTINGHAM','NORFOLK','YORK','NEWCASTLE','CARLISLE','BERWICK','CALAIS','GUIINES','BOULOGNE','BORDEAUX','BAYONNE','AGEN','PERIGUEUX','ANGOULEME','HARFLEUR','ARQUES','ROUEN','EVREUX','CAEN','BAYEUX','STLO','COUTANCES','CHERBOURG','PARIS','SAINTDENIS','JARGEAU','MEUNG','CHARTRES','DREUX'], 'england'), // 1429 春：盧瓦爾前線五點在英（Mont-Saint-Michel 從未失陷→france）
     owners(['EDINBURGH','STIRLING','PERTH','ABERDEEN','INVERNESS','GLASGOW','DUNBAR'], 'scotland'),
     owners(['GHENT','BRUGES','YPRES','LILLE','ARRAS'], 'flanders'),
     owners(['DIJON','SALINS','GRAY','BESANCON','PONTARLIER','SAINTOMER','CAMBRAI','SAINTQUENTIN','AMIENS','ABBEVILLE','REIMS','SOISSONS','LAON','TROYES','MONTEREAU'], 'burgundy'),
     owners(['NANTES','RENNES','VANNES','SAINTMALO','GUINGAMP','BREST'], 'brittany'),
     owners(['SANTSEBASTIAN','BURGOS','VITORIA'], 'castile'),
     owners(['PAMPELUNE','SJPP'], 'navarre'),
-    owners(['MONTPELLIER'], 'aragon'),
+    owners(['MARSEILLE'], 'provence'), // 同 1415：Montpellier 歸法為預設
     owners(['AVIGNON'], 'papal')),
 };
 // everything not explicitly owned goes to france
@@ -203,7 +205,8 @@ const SCENARIOS = [
     zh: '開戰：封建糾紛變成王位戰爭',
     summary: '腓力六世沒收吉耶納，愛德華三世主張法國王位。英王必須跨海投送並用補助金買同盟；法王人口與歲入最厚但封建徵召難號召。',
     flags: { breton_succession: 'armed', black_death_window: '1347-1351', dual_monarchy: 'off', joan_chain: 'off', great_schism: 'armed_1378', papal_schism: 'single' },
-    objectives: { england: '奪取加萊＋蘭斯＋巴黎，或簽訂繼承型和約', france: '把英王趕下海（大陸据點=0，加萊除外）並完成蘭斯加冕' },
+    objectives: { england: '奪取加萊＋蘭斯＋巴黎，或簽訂繼承型和約', france: '把英王趕下海（大陸據點=0，加萊除外）並完成蘭斯加冕' },
+    campaign_targets: ['CALAIS', 'GUIINES', 'HARFLEUR', 'ARQUES', 'BORDEAUX', 'BAYONNE', 'BERWICK'],
   },
   {
     year: 1415, start_season: 'summer', T_limit: 120,
@@ -211,13 +214,15 @@ const SCENARIOS = [
     summary: '亨利五世在南安普敦登船；法蘭西處於阿馬尼亞克／勃艮第內戰。英王有 12 季的時間窗口；法王的勝負手是 1420 之後的正統性反撲。',
     flags: { breton_succession: 'off', black_death_window: 'closed', dual_monarchy: 'armed', joan_chain: 'off', great_schism: 'healed_1417', paris_uprising_1436: 'armed' },
     objectives: { england: '控制諾曼第＋巴黎並迫使瓦盧瓦接受特魯瓦型條約', france: '撐過亨利五世的時間窗口，守住盧瓦爾河並恢復加冕' },
+    campaign_targets: ['HARFLEUR', 'ROUEN', 'CAEN', 'CHARTRES', 'PARIS', 'REIMS', 'BORDEAUX'],
   },
   {
     year: 1429, start_season: 'spring', T_limit: 96,
     zh: '奧爾良之圍',
-    summary: '奧爾良已被圍兩季，貝德福德攝政、勃艮第握有蘭斯，瓦盧瓦只剩盧瓦爾以南。聖女齣現的三條分岔決定正統性走向。',
+    summary: '奧爾良已被圍兩季，貝德福德攝政、勃艮第握有蘭斯，瓦盧瓦只剩盧瓦爾以南。聖女出現的三條分岔決定正統性走向。',
     flags: { breton_succession: 'off', black_death_window: 'closed', dual_monarchy: 'on', joan_chain: 'armed', great_schism: 'healed_1417', coronation_objective: 'on', artillery_era: '1436_upgraded_1436' },
     objectives: { england: '在 1435 之前阻止勃艮第倒戈，並保住雙王政（巴黎＋諾曼第）', france: '解奧爾良之圍 → 蘭斯加冕 → 收復諾曼第' },
+    campaign_targets: ['ORLEANS', 'JARGEAU', 'MEUNG', 'CHARTRES', 'REIMS', 'PARIS', 'TROYES'],
   },
 ];
 
@@ -237,9 +242,10 @@ const EVENT_LINES = [
   'E-1356-poitiers|1356|普瓦捷：法王被俘|法王主力與黑太子在 POITIERS 一帶交戰|JOHN2 被俘→PER-RDM 流程；legitimacy -15|flag john_captured=1|史實',
   'E-1358-jacquerie|1358|札克雷農民起義|法北 unrest>=55|三城 order -10；鎮壓或讓步|-|史實',
   'E-1360-bretigny|1360|布勒蒂尼條約|john_captured=1 或 france war_weariness>=80|接受（大阿基坦＋300 萬金分 8 季）／拒絕（續戰）|flag bretigny=1|史實',
+  'E-1360-routiers|1360|自由團失主劫掠（routiers）|任一主要勢力停戰結束或破產（coin < 200）且軍中有 free_company|付錢遣散（coin -250、恢復正常）／放任（兩城 unrest +8、order -5）|flag routiers_active=1（規則見 docs/design/04 §4.7）|史實',
   'E-1362-guesclin|1362|杜·蓋克蘭崛起|france 存在且 DIGUESCLIN 登場|任命大元帥：AP +1（一年）、MIL-SIG 評分 +10|-|史實',
   'E-1364-auray|1364|歐賴之戰|breton_split=1|錢多斯勝 → 蒙福爾統一（breton_succession=off）|flag breton_split=0|史實',
-  'E-1364-charles5|1364|賢王查理五世|france 君主死亡且繼承者=CHARLES5|稅制改革：tax 免擲定 2 年|-|史實',
+  'E-1364-charles5|1364|賢王查理五世|france 君主死亡且繼承者=CHARLESV|稅制改革：tax 免擲定 2 年|-|史實',
   'E-1367-najera|1367|納赫拉|castile 內戰且黑太子在吉耶納|干預（勝則親英）／不干涉（Trastámara 上台）|flag castile_lean=france|史實',
   'E-1369-bertrand|1369|避免會戰的戰略|DIGUESCLIN 為元帥|france 的 MIL-SIG 成本 -20%（8 季）|-|史實',
   'E-1372-larochelle|1372|拉羅謝爾海戰|castile 存在且 sea_control>0.5|海權翻轉；英方跨海失敗檢定 ×2（4 季）|flag sea_castile=1|史實',
@@ -248,7 +254,7 @@ const EVENT_LINES = [
   'E-1381-peasants|1381|瓦特·泰勒起義|england tax>=14|LONDON order -18；讓步或鎮壓|-|史實',
   'E-1382-roosebeke|1382|羅塞貝克|flanders unrest>=60|法軍干涉：公社失敗 → overlord 確立、trade -0.1|-|史實',
   'E-1389-depression|1387|經濟衰退|trade_income 連續 4 季下降|trade_income ×0.8（6 季）|-|自身知識(中)',
-  'E-1392-insanity|1392|瘋狂王|CHARLES6 即位且 year>=1392|legitimacy -10、每季 order -1、STR-SOW 可對攝政使用|flag insane_king=1|史實',
+  'E-1392-insanity|1392|瘋狂王|CHARLESVI 即位且 year>=1392|legitimacy -10、每季 order -1、STR-SOW 可對攝政使用|flag insane_king=1|史實',
   'E-1407-orleans|1407|奧爾蒙的路易被刺|burgundy 與 orleans 派同城|rel -30、內戰旗標、france AP -1（4 季）|flag civil_war=1|史實',
   'E-1413-cabochiens|1413|卡博尚起義|PARIS 由勃艮第派控制|PARIS order -12、unrest +15|-|史實',
   'E-1413-henry5|1413|亨利五世即位|england 君主死亡且繼承者=HENRY5|prestige +8、legitimacy +5、loyalty +3 全體|-|史實',
@@ -258,7 +264,7 @@ const EVENT_LINES = [
   'E-1418-paris|1418|勃艮第奪巴黎|burgundy 與 france 交戰且 PARIS 屬 france|france 遷都 BOURGES；legitimacy -5|flag paris_burgundy=1|史實',
   'E-1419-montereau|1419|蒙特羅之橋|burgundy 與 france 會談於 MONTEREAU|無畏約翰被刺（rel -50）；調查選項（burgundy prestige -5）|flag john_fearless_dead=1|史實',
   'E-1420-troyes|1420|特魯瓦條約|英方控制 NORMANDY 與 PARIS|接受（france legitimacy -20、停戰 12 季）／拒絕（內戰、英方 claim）|flag troyes=1|史實',
-  'E-1422-dual-monarchy|1422|雙王政|HENRY5 與 CHARLES6 皆死|england AP -1、legitimacy -5（貝德福德攝政）|flag dual_monarchy=1|史實',
+  'E-1422-dual-monarchy|1422|雙王政|HENRY5 與 CHARLESVI 皆死|england AP -1、legitimacy -5（貝德福德攝政）|flag dual_monarchy=1|史實',
   'E-1424-verneuil|1424|韋納伊（第二阿金庫爾）|蘇格蘭遠征軍在場且與英軍交戰|蘇軍指揮官陣亡；scotland prestige -8|-|史實',
   'E-1428-orleans|1428|奧爾良之圍|scenario=1429 或 ORLEANS 被圍|ORLEANS invested；12 季內失守則 france legitimacy -15 且 T_limit -12|flag orleans_siege=1|史實',
   'E-1429-joan-arrive|1429|聖女抵達希農|joan_chain=armed 且 france 未加冕|接見並給兵／試探後使用（loyalty 檢定）／拒絕|flag joan=1|史實+分歧',
@@ -271,7 +277,7 @@ const EVENT_LINES = [
   'E-1439-francsarchers|1439|法蘭克弓箭手與常備稅|france 控制 >= 8 據點|解鎖 francs-archer（mov 3）；tax 免擲定但 unrest +5|-|史實',
   'E-1440-praguerie|1440|布拉格裡叛亂|france legitimacy<55|兩城 unrest +20；PER-RAN 可提前安撫|-|史實',
   'E-1444-tours-truce|1444|圖爾停戰|雙方 war_weariness>=65|停戰 16 季＋曼恩歸法；england legitimacy -5；破棄者 prestige -8|flag tours_truce=1|史實',
-  'E-1453-castillon|1453|卡斯蒂永|france foundry>=1 且Castillon 被圍|最後會戰（field_earthwork＋handgunner）；英敗則吉耶納淪陷路徑開啟|flag castillon=1|史實',
+  'E-1453-castillon|1453|卡斯蒂永|france foundry>=1 且 year>=1452 且 BORDEAUX invested|最後會戰（field_earthwork＋handgunner）；英敗則吉耶納淪陷路徑開啟|flag castillon=1|史實',
 ];
 
 /* ---------------- build & validate ---------------- */
@@ -290,6 +296,29 @@ const settlements = SETTLEMENT_LINES.map((l) => {
     neighbors: neighbors ? neighbors.split(',').map((s) => s.trim()) : [],
   };
 });
+
+/* docs/design/03 §3.5 + docs/design/02 §2.8：region 讓勝利條件可從狀態直接計算 */
+const REGION_OF = {};
+const REGION_TABLE = {
+  england: ['LONDON', 'WINCHESTER', 'WINDSOR', 'SOUTHAMPTON', 'PLYMOUTH', 'BRISTOL', 'GLOUCESTER', 'OXFORD', 'HEREFORD', 'CHESTER', 'NOTTINGHAM', 'NORFOLK', 'YORK', 'NEWCASTLE', 'CARLISLE', 'BERWICK'],
+  scotland: ['DUNBAR', 'EDINBURGH', 'STIRLING', 'PERTH', 'ABERDEEN', 'INVERNESS', 'GLASGOW'],
+  lowlands: ['SLUIS', 'BRUGES', 'GHENT', 'YPRES', 'LILLE', 'ARRAS'],
+  picardy: ['CALAIS', 'GUIINES', 'BOULOGNE', 'SAINTOMER', 'AMIENS', 'ABBEVILLE', 'SAINTQUENTIN', 'CAMBRAI'],
+  iledefrance: ['PARIS', 'SAINTDENIS', 'REIMS', 'SOISSONS', 'LAON', 'TROYES', 'MONTEREAU', 'CHARTRES', 'DREUX'],
+  normandy: ['HARFLEUR', 'ARQUES', 'ROUEN', 'EVREUX', 'CAEN', 'BAYEUX', 'STLO', 'COUTANCES', 'CHERBOURG', 'MONTSAINTMICHEL'],
+  loire: ['ORLEANS', 'JARGEAU', 'MEUNG', 'BOURGES', 'TOURS', 'NEVERS'],
+  brittany: ['NANTES', 'RENNES', 'VANNES', 'SAINTMALO', 'GUINGAMP', 'BREST'],
+  guyenne: ['LA ROCHELLE', 'POITIERS', 'LIMOGES', 'ANGOULEME', 'PERIGUEUX', 'BORDEAUX', 'AGEN', 'BAYONNE'],
+  burgundy_east: ['DIJON', 'SALINS', 'GRAY', 'BESANCON', 'PONTARLIER'],
+  languedoc: ['TOULOUSE', 'CARCASSONNE', 'MONTPELLIER', 'AVIGNON', 'MARSEILLE'],
+  iberia: ['SANTSEBASTIAN', 'PAMPELUNE', 'SJPP', 'BURGOS', 'VITORIA'],
+};
+for (const [rg, ids] of Object.entries(REGION_TABLE)) for (const id of ids) REGION_OF[id] = rg;
+for (const s of settlements) {
+  s.region = REGION_OF[s.id];
+  if (!s.region) throw new Error('no region for ' + s.id);
+}
+if (Object.keys(REGION_OF).length !== settlements.length) throw new Error('region map ' + Object.keys(REGION_OF).length + ' != ' + settlements.length);
 
 const byId = Object.fromEntries(settlements.map((s) => [s.id, s]));
 let asymFixed = 0;
@@ -393,7 +422,16 @@ const RULES = {
     upkeep_fort_per_level: 8, debt_limit_mult: 0.5, pay_ratio_floor: 0.7, desert_factor: 120,
   },
   levy: { per_pop: 100, cap_pop: 50, order_loss_factor: 6, garrison_cap: 2500 },
-  arms: { per_smith: 6, per_foundry: 4, per_iron_tag: 8, ship_per_dock: 12 },
+  arms: { per_arsenal: 6, per_foundry: 4, per_iron_tag: 8, ship_per_dock: 12 },
+  armor_era: { plate_year: 1370, prot_penalty: 2 }, // docs/design/07 §7.3：1370 前 dismounted_maa/knight 屬鎖甲期（prot −2）
+  // acceptance A04：deeds 提到具名戰役 → death ≥ 該年（或 notes 標改寫）。來源 docs/research/02 §1
+  battle_years: { '克雷西': 1346, '普瓦捷': 1356, '阿金庫爾': 1415, '卡斯蒂永': 1453, '歐賴': 1364,
+    '韋納伊': 1424, '帕提': 1429, '福爾米尼': 1450, '斯呂斯': 1340, '拉羅謝爾': 1372, '羅茲貝克': 1382,
+    '什魯斯伯里': 1403, '納赫拉': 1367, '奧爾良': 1429, '尼科波里斯': 1396, '哈利頓山': 1333, '內維爾十字': 1346 },
+  // acceptance A10：事件 trigger 允許的詞彙（加 factions/settlements/characters id 與 EVENT_VARS）。docs/design/10 §10.5
+  event_vocab: ['armed', 'active', 'black_death', 'breton_split', 'joan', 'joan_captured', 'john_captured',
+    'orleans_siege', 'sea_control', 'tax', 'trade_income', 'normandy', 'free_company', 'routier', 'foundry', 'arsenal',
+    'scenario', 'breton_succession', 'joan_chain', 'invested'],
   siege: {
     era_mod: [12, 22, 36], era_split_years: [1380, 1436],
     siege_power_gun_base: 6, mine_dur_damage: 25, mine_prep_turns: 2,
@@ -427,12 +465,13 @@ const RULES = {
     night: { first_round_actionable: 0.6 },
   },
   sea: {
-    control_base: 0.5, control_per_ship: 0.12, blockade_threshold: 0.35, blockade_factor: 120,
+    control_base: 0.5, control_delta: 0.5, control_min_n: 4, blockade_threshold: 0.35, blockade_factor: 120,
     transport_loss: 0.30, capture_chance: 0.15,
-    zones: [
-      { id: 'channel', ports: ['SOUTHAMPTON', 'CALAIS', 'GUIINES', 'BOULOGNE', 'SLUIS', 'NORFOLK', 'NEWCASTLE', 'BRUGES'] },
+    zones: Object.fromEntries([
+      { id: 'channel', ports: ['SOUTHAMPTON', 'CALAIS', 'GUIINES', 'BOULOGNE', 'SLUIS', 'HARFLEUR'] },
+      { id: 'north_sea', ports: ['NORFOLK', 'NEWCASTLE', 'BRUGES'] },
       { id: 'biscay', ports: ['PLYMOUTH', 'BRISTOL', 'BORDEAUX', 'BAYONNE', 'LA ROCHELLE', 'SAINTMALO', 'BREST', 'SANTSEBASTIAN'] },
-    ],
+    ].map((z) => [z.id, z])), // 物件式：rules.json 的 sea.zones[zone] 直接可查（docs/design/03 §3.6）
     routes: SEA_ROUTES,
   },
   unit_types: UNIT_TYPES,
@@ -441,7 +480,7 @@ const RULES = {
 write('rules.json', RULES);
 write('factions.json', factions);
 write('settlements.json', { note: '《百合與雄獅》據點表（' + settlements.length + ' 個節點）。座標為工作值：只要求相對位置正確。座標來源：自身知識（中）；重要港口/戰場另見 docs/research/02。dur 由 60+8*fort 生成。neighbors 已由工具對稱化。', settlements });
-write('scenarios.json', { note: '三本劇本的領地歸屬與旗標（docs/design/10）。未列齣的據點不屬於任何人。armies/garrisons 由引擎依 scenario 生成。', scenarios: SCENARIOS.map((sc) => Object.assign({}, sc, { ownership: OWNERSHIP[sc.year] })) });
+write('scenarios.json', { note: '三本劇本的領地歸屬與旗標（docs/design/10）。ownership 為完整地圖：91 節點全部列出，§10 的據點數以此檔為準。campaign_targets=戰役爭奪區（docs/design/09 §9.1 Value(s) 引用）。armies/garrisons 由引擎依 scenario 生成。', scenarios: SCENARIOS.map((sc) => Object.assign({}, sc, { ownership: OWNERSHIP[sc.year] })) });
 write('events.json', { note: '事件清單（docs/design/10.4）。trigger/options/effects 為規格摘述，引擎於 WP11 實作。', events });
 
 const groups = {};

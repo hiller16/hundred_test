@@ -62,6 +62,11 @@ function inBig5(ch) {
   return big5Set().has(c);
 }
 const isCjk = (ch) => /[\u3400-\u9FFF\uF900-\uFAFF]/.test(ch);
+/* Harness note (2026-12-10): 「齣」 is inside Big5 but is a wrong conversion of
+ * 「出」 throughout this corpus (產齣/齣征…). big5check cannot see it, so every
+ * run also greps for U+9F4B (齣) in the same file set and counts it as a
+ * problem (there is no legitimate 齣 in this project's vocabulary). */
+const BAD_IN_BIG5 = ['\u9f4b']; /* 齣 */
 
 /* ---------------------------------------------------------------- fix table */
 /* Keys are \uXXXX-escaped so this tool file itself contains no simplified
@@ -123,7 +128,11 @@ const PAIRS =
     '\u6325\u63ee' + '\u739b\u746a' + '\u4e3d\u9e97' + '\u7b03\u7be4' + '\u8d26\u5e33' + '\u8d2d\u8cfc' +
     '\u9a73\u99c1' + '\u82cf\u8607' + '\u52b1\u52f5' + '\u79f0\u7a31' + '\u533a\u5340' + '\u52a1\u52d9' +
     '\u5c27\u582f' + '\u626c\u63da' + '\u94c1\u9435' + '\u951a\u9328' + '\u94fe\u93c8' + '\u9f99\u9f8d' +
-    '\u8bb0\u8a18' + '\u4e66\u66f8' + '\u7eba\u7d21' + '\u4e1a\u696d' + '\u6491\u6490';
+    '\u8bb0\u8a18' + '\u4e66\u66f8' + '\u7eba\u7d21' + '\u4e1a\u696d' + '\u6491\u6490' +
+    '\u591f\u5920' + /* U+591F -> U+5920, found by harness scan 2026-12-10 */
+    '\u53f7\u865f' + '\u6761\u689d' + '\u53cc\u96d9' + '\u8be5\u8a72' + '\u8fdb\u9032';
+    /* U+53F7→U+865F, U+6761→U+689D, U+53CC→U+96D9, U+8BE5→U+8A72, U+8FDB→U+9032,
+       found by harness scan 2026-12-10 (round3) */
 const FIX = {};
 for (let i = 0; i < PAIRS.length; i += 2) FIX[PAIRS[i]] = PAIRS[i + 1];
 
@@ -142,7 +151,7 @@ function walk(dir, out, exts, skipNames) {
   for (const name of fs.readdirSync(dir)) {
     const p = path.join(dir, name);
     if (fs.statSync(p).isDirectory()) walk(p, out, exts, skipNames);
-    else if (exts.some((e) => name.endsWith(e)) && !skipNames.includes(name)) out.push(p);
+    else if (exts.some((e) => name.endsWith(e)) && !skipNames.includes(name) && !name.startsWith('_')) out.push(p);
   }
   return out;
 }
@@ -177,6 +186,7 @@ for (const file of targets) {
   lines.forEach((line, i) => {
     for (const ch of line) {
       if (!isCjk(ch) || ALLOW.has(ch)) continue;
+      if (BAD_IN_BIG5.includes(ch)) { bad.push({ line: i + 1, ch, rep: '\\u51fa' }); continue; }
       if (inBig5(ch)) continue;
       const rep = JA_FIX[ch] !== undefined ? JA_FIX[ch] : FIX[ch];
       if (rep === undefined) { (missing = missing || new Set()).add(ch); continue; }
@@ -195,6 +205,7 @@ for (const file of targets) {
       console.log('HIT ' + path.relative(ROOT, file) + ' — ' + bad.length + ' chars: ' + shown + (bad.length > 5 ? ' …' : ''));
     } else {
       let next = text;
+      for (const ch of BAD_IN_BIG5) next = next.split(ch).join('\u51fa');
       for (const ch of Object.keys(JA_FIX)) next = next.split(ch).join(JA_FIX[ch]);
       for (const ch of Object.keys(FIX)) next = next.split(ch).join(FIX[ch]);
       fs.writeFileSync(file, next, 'utf8');

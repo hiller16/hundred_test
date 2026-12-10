@@ -1,15 +1,15 @@
 # 企劃完成判定（自審最終輪）
 
-日期：2026-12-10。依據考題 §6：「最後一輪自審找不到需要補充的重大項目」才算完成。本輪為**收斂檢查**：把兩輪自審的修正全部重跑驗證，並按面向清單掃一次有無遺漏。
+日期：2026-12-10（v3）。依據考題 §6：「最後一輪自審找不到需要補充的重大項目」才算完成。自審共**三輪**（round1 文件互檢、round2 資料落地與檢查器自查、round3 專審 plan/trace/acceptance 治理文件）。本檔為**收斂檢查**：把三輪自審與使用者 v2 審查的修正全部重跑驗證，並按面向清單掃一次有無遺漏。
 
 ## 1. 驗證快照（本輪實際執行）
 
 | 檢查 | 指令 | 結果 |
 |---|---|---|
-| 規格檢核 | `node hundred/tools/speccheck.js` | **68/68 全過**（S20/A19/M13/C3/T2/G7/E4） |
-| 快群測試 | `npm test` | **6 passed, 0 failed, 3 skipped**（SKIP 的 formulas/battle/determinism 標明 M1 建立，符合 acceptance.md 的「原型不做/後建」標注） |
-| 用字 | `node hundred/tools/langcheck.js` | **occurrences: 0**（docs + data + tools，共 49 檔） |
-| 資料重生成 | `gen_data.js; gen_chars.js` | 91 據點/145 邊、260 人物、48 事件；portraits 最小距離 2 |
+| 規格檢核 | `node hundred/tools/speccheck.js` | **76/76 全過**（S20/A22/M14/C3/T6/G7/E4；ID 已改 `SC-` 前綴，與 acceptance 一一對應由 SC-T02 把關） |
+| 快群測試 | `npm test` | **6 passed, 0 failed, 3 skipped**（SKIP 的 formulas/battle/determinism 標明 M1 建立；run.js 已加「到站仍缺 → FAIL」的里程碑感知） |
+| 用字 | `node hundred/tools/big5check.js` | **0 problem chars**（49 檔，Big5 全集比對，含「齣」偵測；已取代舊 langcheck） |
+| 資料重生成 | `gen_data.js; gen_chars.js` | 91 據點/145 邊、260 人物（史實 202／虛構 58）、49 事件；portraits 最小距離 2 |
 
 ## 2. 面向清單掃描（有沒有「還沒人看過」的地方）
 
@@ -25,7 +25,8 @@
 | 劇本領地 | scenarios：1337/1415/1429 各自可解析、每勢力人數 ≥3 | ✅ |
 | 文件數字 = 資料 | M17/M18/M19 ＋ A01c | ✅ |
 | 繁體用字 | L01 | ✅ 0 |
-| 事件引擎欄位白名單 | E01/E02/E07/E07b | ✅ 48 條、3 條有分岔、改寫者有註記 |
+| 事件引擎欄位白名單 | E01/E02/E07/E07b | ✅ 49 條、3 條有分岔、改寫者有註記 |
+| 治理文件互相連得起來 | T01–T06（指令→trace→acceptance 雙向封閉、speccheck↔acceptance 一一對應、原型不做列有驗證設計） | ✅ round3 修 6 斷鏈＋孤兒 ID 清零 |
 | 驗收標準可執行性 | acceptance.md：每組有指令＋預期＋門檻；未實作者標「原型不做」並寫驗證設計 | ✅ |
 | 追溯表 | trace.md 每列含需求→章節→WP→驗收 ID | ✅ |
 
@@ -42,3 +43,4 @@
 
 → **宣告：研究、企劃書、工作計畫、追溯表、驗收標準達到「可交核准」的完成狀態。**
 → 後續：commit ＋ tag `hundred-plan`；核准前不開始實作。核准後若改驗收門檻，依考題先徵得使用者同意並記入 `changes.md`。
+→ 版本史：使用者 v2 審查提出 17 項修正（規則缺陷、驗收門檻、史實、治理文件）全部於本輪完成並重跑驗證，見 `round3.md` 與 `changes.md`；tag 演進 `hundred-plan` → `hundred-plan-v2`（用字與暫存檔）→ `hundred-plan-v3`（本輪）。

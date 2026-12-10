@@ -26,7 +26,7 @@ const ROWS = [
 
   `EDMUNDLENG|蘭利公爵埃德蒙|Edmund of Langley, Duke of York|H|england|governor|1341|1402|0|62,60,58,68,60|90,55|cautious|kin:EDWARD3:2|LANGLEY|5|約克系之父，晚年攝政英格蘭|A|-`,
 
-  `PEMBROKEA|彭布羅克伯爵阿蒙|Aym de Valence, Count of Pembroke|H|england|diplomat|1324|1361|0|55,58,66,62,72|85,50|negotiator|kin:EDWARD3:1|PEMBROKE|4|1347 加萊圍城的指揮官之一|A|-`,
+  `PEMBROKEA|彭布羅克伯爵勞倫斯|Lawrence Hastings, 1st Earl of Pembroke|H|england|diplomat|1320|1384|0|55,58,66,62,72|85,50|negotiator|kin:EDWARD3:1|PEMBROKE|4|1340 受封彭布羅克伯爵，參與克雷西與加萊圍城，1384 卒|B|取代舊條「Aymer de Valence」（1324 年已死，不合 1337 劇本）`,
 
   `HENRYIV|亨利四世|Henry IV|H|england|dynasty|1367|1413|0|80,82,72,70,72|100,85|iron_lungs;defender_of_the_realm|kin:GAUNTJOHN:3;rival:RICHARDII:3|HEREFORD|6|1399 篡位建蘭開斯特朝，終身平叛|A|-`,
 
@@ -34,7 +34,7 @@ const ROWS = [
 
   `HENRYVI|亨利六世|Henry VI|H|england|dynasty|1421|1471|0|44,40,52,58,60|100,30|cautious;holy_warrior|kin:HENRY5:3;rival:YORKRICH:2|LONDON|6|嬰孩即位，雙王政的名義共主|C|-`,
 
-  `CLARENCEH|克拉倫斯公爵托馬斯|Thomas of Lancaster, Duke of Clarence|H|england|commander|1387|1421|0|72,78,58,55,58|92,60|reckless|kin:HENRY5:3|CLARENCE|5|1421 克拉文戰役陣亡|B|-`,
+  `CLARENCEH|克拉倫斯公爵托馬斯|Thomas of Lancaster, Duke of Clarence|H|england|commander|1387|1421|0|72,78,58,55,58|92,60|reckless|kin:HENRY5:3|CLARENCE|5|1421 博日（Baugé）戰役陣亡|B|-`,
 
   `BEDFORD|貝德福德公爵約翰|John of Lancaster, Duke of Bedford|H|england|commander|1389|1435|0|90,80,84,88,78|96,65|strategist;siege_master;good_law|kin:HENRY5:3;kin:GLOUCESTERH:2;rival:ARMAGNAC:2|PARIS|5|攝政法蘭西，組織雙王政的行政與稅制|B|-`,
 
@@ -52,7 +52,7 @@ const ROWS = [
 
   `YORKED2|約克公爵愛德華|Edward, 2nd Duke of York|H|england|commander|1373|1415|0|68,74,55,52,58|85,60|dismounted_tactics|kin:EDMUNDLENG:3;kin:CAMBRIDGE:2;kin:YORKRICH:3|WINCHESTER|5|阿金庫爾時率前軍戰死|B|-`,
 
-  `SALISB4|索爾茲伯里伯爵托馬斯|Thomas Montacute, 4th Earl of Salisbury|H|england|commander|1388|1428|0|82,84,70,60,66|92,62|siege_master;iron_lungs|kin:SALISB3:3;kin:SALISB5:3|SARUM|4|圍奧爾良時被炮擊身亡（1428）|B|-`,
+  `SALISB4|索爾茲伯里伯爵托馬斯|Thomas Montacute, 4th Earl of Salisbury|H|england|commander|1388|1428|0|82,84,70,60,66|92,62|siege_master;iron_lungs|kin:SALISB3:3;kin:SALISB5:3|SARUM|4|英軍盧瓦爾圍城指揮，1428 年圖雷爾斯中炮殞命|B|-`,
 
   `SALISB3|索爾茲伯里伯爵約翰|John Montacute, 3rd Earl of Salisbury|H|england|commander|1350|1400|0|70,74,60,58,58|88,55|forager|kin:SALISB4:3|SARUM|4|1390s 英格蘭北方治安長官|A|-`,
 
@@ -74,7 +74,7 @@ const ROWS = [
 
   `CHANDOS|錢多斯爵士約翰|Sir John Chandos|H|england|commander|1320|1370|0|84,88,74,60,72|92,60|dismounted_tactics;chevauchee;rival:CLIQUET:3|CHANDOS|4|歐賴之戰的勝負手，1370 夜戰殉職|A|-`,
 
-  `KNOLLES|諾爾斯爵士約翰|Sir John Knolles|H|england|commander|1320|1379|0|78,82,70,58,60|80,75|chevauchee;forager;rival:BEKGESCLIN:2|KNOLLES|3|1360s 傭兵團首領，後受英王俸給|A|-`,
+  `KNOLLES|諾爾斯爵士羅伯特|Sir Robert Knolles|H|england|commander|1340|1407|0|78,82,70,58,60|80,75|chevauchee;forager;rival:BEKGESCLIN:2|KNOLLES|3|1360s 起率自由團（free company），1373 騎行劫掠至巴黎城下，卒於 1407|A|stepfather 為老 John Knolles（同名），本檔取卒 1407 的 Robert`,
 
   `ROBESSART|羅貝薩爾爵士|Sir Lewis Robessart|H|england|commander|1390|1430|0|64,76,55,48,58|85,60|charge_breaker;reckless|order:GARTERH:2|ROBESSART|3|1429 魯弗萊戰役重傷致死|C|-`,
 
@@ -135,7 +135,7 @@ const ROWS = [
 
   `SAINTRPO|安布拉斯·德·帕拉達|Amédée de Pommères? — see notes|H|france|commander|1380|1440|0|72,78,66,58,60|88,55|forager|rival:BEDFORD:2|SAINTCHIN|4|「法蘭克弩手」制度的推動者之一|C|-`,
 
-  `MONTMO|蒙莫朗西元帥|Jean II de Montmorency, Marshal of France|H|france|commander|1365|1417|0|74,80,62,55,62|88,60|charge_breaker;rival:EXETERHB:1|MONTMORE|4|1411 任元帥，1417 被英軍逐齣諾曼第|B|-`,
+  `MONTMO|蒙莫朗西元帥|Jean II de Montmorency, Marshal of France|H|france|commander|1365|1417|0|74,80,62,55,62|88,60|charge_breaker;rival:EXETERHB:1|MONTMORE|4|1411 任元帥，1417 被英軍逐出諾曼第|B|-`,
 
   `LOUISW|薩伏依的路易（上）|Louis of Savoy, titular King of Cyprus|H|france|commander|1402|1465|0|70,68,74,76,68|80,78|negotiator;ambitious|kin:CHARLESVII:2|CHAMB|5|1434 任朗格多克總督|C|-`,
 
@@ -149,7 +149,6 @@ const ROWS = [
 
   `AUDREH|奧迪雷姆元帥|Arnoul d'Audrehem, Marshal of France|H|france|commander|1305|1370|0|78,82,66,58,66|90,55|charge_breaker;rival:CHANDOS:2|AUDREH|4|克雷西與普瓦捷兩度被俘|A|-`,
 
-  `GAUCO|高西爵士（法蘭西海軍元帥）|Jean de Vienne, Admiral of France|H|france|admiral|1341|1396|0|80,78,72,66,68|92,55|forager;iron_lungs|kin:PHILIPBD:1|VIENNE|4|法蘭西海軍元帥，1396 尼克波利絲戰歿|A|-`,
 
   `BLAISD|布拉·德·蒙呂克|Blaizard du Guesclin|H|france|commander|1310|1369|0|60,72,55,48,52|85,50|forager|kin:DIGUESCLIN:3|BRETAGNE_R|3|蓋克蘭之兄，諾曼第游擊指揮|A|-`,
 
@@ -190,13 +189,13 @@ const ROWS = [
 
   `HARRINGC|哈里奇伯爵？|Thomas Montacute 系統之外的 Harringworth|H|england|commander|1380|1440|0|58,66,52,50,54|82,50|forager|HARRINGW|2|1420s 加萊艦隊與私掠船東|B|-`,
 
-  `SORZJ|索茲（J de）|John sorz? — see notes|H|england|commander|1390|1450|0|55,65,52,48,52|80,52|iron_lungs|SORZCAST|2|吉耶納邊境的傭兵隊長齣身|C|-`,
+  `SORZJ|索茲（J de）|John sorz? — see notes|H|england|commander|1390|1450|0|55,65,52,48,52|80,52|iron_lungs|SORZCAST|2|吉耶納邊境的傭兵隊長出身|C|-`,
 
   `BOURGTH|托馬斯·蒙特（Monthermer）|Thomas Montacute 系 junior|H|england|commander|1395|1445|0|58,68,54,50,54|83,50|chevauchee|BOURGES|2|1430s 曼恩與安茹的游擊指揮|C|-`,
 
   `FITSRICH|菲茨阿蘭（R）|John FitzAlan, Baron Arundel|H|england|admiral|1385|1435|0|66,70,60,58,62|85,52|forager;iron_lungs|WINCHESTER|3|1416 海上戰役的海軍指揮|B|-`,
 
-  `BEDIEN|貝德福德屬下·貝德福|Bedford's household captain|H|england|commander|1390|1450|0|56,66,54,52,55|84,50|defender_of_the_realm|BEDFHSE|2|雙王政下巴黎的治安與征糧官|C|-`,
+  `BEDIEN|貝德福德家務官貝德福|Bedford's household captain|F|england|commander|1390|1450|0|46,54,50,52,50|84,50|defender_of_the_realm|vassal:BEDFORD:2|BEDFHSE|2|雙王政下巴黎的治安與征糧官（無史實姓名，改列虛構）|F|-`,
 
   `STAFFO|斯塔福德勳爵（H）|Hugh Stafford, Baron Stafford|H|england|commander|1402|1460|0|66,72,58,55,58|84,55|iron_lungs|STAFFCAS|3|1449 丟失魯昂的指揮官|C|-`,
 
@@ -274,7 +273,7 @@ const ROWS = [
 
   `JOHNARAG|阿拉貢的胡安（二世）|John II of Aragon|H|aragon|dynasty|1398|1479|0|66,62,78,74,64|100,88|cautious;ambitious;rival:CARLOTVI:2;kin:FERDII:2|ZARAGOZA|6|納瓦拉與阿拉貢的王位爭奪者|C|-`,
 
-  `FERDII|阿拉貢的費迪南德（一世）|Ferdinand I of Aragon|H|aragon|dynasty|1380|1416|0|74,78,72,76,78|95,72|negotiator;strategist|kin:JOHNARAG:3;kin:CASHER3:2|ZARAGOZA|6|1412 卡斯比妥協案得卡斯提爾王位|B|-`,
+  `FERDII|阿拉貢的費迪南德（一世）|Ferdinand I of Aragon|H|aragon|dynasty|1380|1416|0|74,78,72,76,78|95,72|negotiator;strategist|kin:JOHNARAG:3;kin:CASHER3:2|ZARAGOZA|6|1412 卡斯佩（Caspe）妥協案獲選為阿拉貢國王；其子嗣之後領有卡斯提爾|B|-`,
 
   `CARLOTVI|維也納的夏爾（Viana）|Carlos, Prince of Viana|H|navarre|dynasty|1421|1461|0|64,62,76,70,74|84,82|negotiator;ambitious|rival:JOHNARAG:3;kin:BLANCHE2:3|PAMPELUNE|5|納瓦拉王太子，與父爭位而死|C|-`,
 
@@ -301,7 +300,7 @@ const ROWS = [
   `PERCYHOT|亨利·珀西（熱刺）|Henry «Hotspur» Percy|H|england|commander|1364|1403|0|80,90,58,48,64|78,88|charge_breaker;ambitious;reckless|kin:PERCYNO:3;rival:HENRYIV:3|NEWCASTLE|4|1403 什魯斯伯里叛亂敗死|B|-`,
   `PERCYNO|諾森布里亞伯爵亨利·珀西|Henry Percy, 1st Earl of Northumberland|H|england|commander|1341|1408|0|76,74,66,62,60|70,85|noble_network;ambitious|kin:PERCYHOT:3;rival:GAUNTJOHN:2|NEWCASTLE|5|扶立亨利四世後又反叛，1408 戰死|B|-`,
   `ROBERTII|蘇格蘭王羅伯特二世|Robert II of Scotland|H|scotland|dynasty|1316|1390|0|62,68,54,58,60|100,45|cautious|kin:STEWROB:3;kin:DAVIDII:2|EDINBURGH|6|1371 年開斯圖亞（Stuart）王朝|A|-`,
-  `DUNOMAR|Marie d'Hautemer（迪努瓦之母）|Marie d'Hautemer, mother of Dunois|H|france|dynasty|1390|1460|0|20,14,52,48,56|92,40|loyal|kin:DUNOIS:3|ORLEANS|2|奧爾良家的成員，迪努瓦的齣身來源|C|-`,
+  `DUNOMAR|Marie d'Hautemer（迪努瓦之母）|Marie d'Hautemer, mother of Dunois|H|france|dynasty|1390|1460|0|20,14,52,48,56|92,40|loyal|kin:DUNOIS:3|ORLEANS|2|奧爾良家的成員，迪努瓦的出身來源|C|-`,
   `VIANNE|讓·德·維埃納|Jean de Vienne, admiral of France|H|france|admiral|1341|1396|0|78,80,72,70,64|92,55|negotiator;patron_of_trade|rival:KNOLLES:1|DIJON|5|法蘭西海軍元帥，1396 尼科波里斯戰死|B|-`,
   `EUSCAL|歐斯塔什·德·聖皮耶爾|Eustache de Saint-Pierre|H|france|governor|1295|1362|0|40,32,58,56,66|90,30|popular;loyal|rival:EDWARD3:1|CALAIS|2|1347 加萊六市民之首|A|-`,
   `SCROPR|理查·勒·司各玻|Richard le Scrope, Treasurer of England|H|england|treasurer|1350|1398|0|40,36,72,84,62|88,60|fiscal_reformer;noble_network|-|NORFOLK|4|1371–89 任財政大臣，主持羊毛稅|B|-`,
@@ -318,7 +317,6 @@ const ROWS = [
   `LUNAAL|卡斯提爾統帥阿爾瓦羅·德·盧納|Álvaro de Luna, Constable of Castile|H|castile|commander|1390|1453|0|78,82,74,78,70|82,90|ambitious;noble_network;ruthless|rival:JOHNARAG:2|BURGOS|5|卡斯提爾的實際執政者，1453 被處決|C|-`,
   `ARTJAC|雅各布·范·阿爾特維爾德|Jacob van Artevelde|H|flanders|diplomat|1290|1345|0|48,34,78,74,80|80,72|negotiator;patron_of_trade|kin:ARTPHI:2|GHENT|3|根特首領，把弗蘭德斯推向英格蘭同盟|A|1345 遇刺，兇手疑為親法派`,
   `ARTPHI|菲利普·范·阿爾特維爾德|Philip van Artevelde|H|flanders|commander|1340|1382|0|66,72,62,56,68|78,76|ruthless;popular|kin:ARTJAC:2|GHENT|3|1381「根特戰爭」領袖，1382 羅斯貝克戰死|B|-`,
-  `CLIOL|劍客元帥olivier de clisson|Olivier V de Clisson, Constable of France|H|france|commander|1336|1407|0|84,92,64,52,66|88,72|charge_breaker;iron_lungs;ruthless|rival:MOHUNJ:2;vassal:CHARLESV:2|NANTES|5|1380–88 任大元帥，以懲治搶劫著稱|A|-`,
   `MORAYD|莫瑞伯爵約翰·登巴|John Dunbar, Earl of Moray|H|scotland|commander|1320|1390|0|66,70,56,54,58|86,50|forager;loyal|kin:ROBERTII:1;rival:PERCYNO:1|EDINBURGH|4|1385 攝政，抵禦岡特的約翰騎行劫掠|A|-`,
   // ===== H. 王位繼承者與「聖女」（劇本三的核心人物）=====
   `LOUISXI|法王路易十一（王太子）|Louis XI of France|H|france|dynasty|1423|1483|1438|74,52,92,88,66|100,92|strategist;cautious;ambitious|kin:CHARLESVII:3;rival:CHARLESB:3|PARIS|6|以計謀與金錢對抗勃艮第的王太子|D|改寫：史實 1461 即位，遊戲內以王太子身份活躍`,
@@ -326,7 +324,7 @@ const ROWS = [
   `OWENTUD|歐文·都鐸|Owen Tudor|H|england|commander|1400|1461|1422|58,68,52,48,62|80,72|loyal;noble_network|spouse:CATVALOIS:3;kin:HENRYVI:2|LONDON|3|王后的秘密丈夫，都鐸王朝的祖輩|C|-`,
 
   // ===== J. 1337 在位的統治世代（劇本一的開局領導階）=====
-  `CARLOSD2|阿朗松公爵夏爾二世|Charles II of Alençon|H|france|commander|1297|1346|0|68,72,56,54,58|88,64|dismounted_tactics;ambitious|kin:PHILIPVI:2|CHARTRES|5|1346 以巫術罪被處決（罕例）|A|-`,
+  `CARLOSD2|阿朗松公爵夏爾二世|Charles II of Alençon|H|france|commander|1297|1346|0|68,72,56,54,58|88,64|dismounted_tactics;ambitious|kin:PHILIPVI:2|CHARTRES|5|1346 克雷西戰役重傷致死|B|另有史料記為戰前以巫術罪下獄處死，本遊戲採「克雷西傷重說」`,
   `JOHNBOH|波希米亞王約翰（盲王）|John of Bohemia, the Blind|H|france|commander|1296|1346|0|76,88,62,56,66|72,74|charge_breaker;reckless;holy_warrior|kin:GANDCHAR:2|REIMS|5|盧森堡家，克雷西率援軍戰死|A|盟友身分，非瓦盧瓦封臣`,
   `GAUCHERV|沙蒂永勳爵戈歇六世|Gaucher VI de Châtillon|H|france|commander|1303|1337|0|74,80,58,50,56|90,58|iron_lungs;dismounted_tactics|rival:CARLOSD2:1|MARSHAL|4|1337 年法軍元帥，主持加萊防禦|A|-`,
   `JEANNEB|貝爾維爾的讓娜|Jeanne de Belleville, the Lioness of Brittany|H|france|admiral|1299|1359|0|62,76,58,44,72|86,70|forager;popular;iron_lungs|kin:CLISSON:1|BREST|3|丈夫被英王處決後率船隊私掠|B|-`,
@@ -645,7 +643,7 @@ const presentAt = (year) => characters.filter((c) =>
 const out = {
   note: '《百合與雄獅》人物資料庫（docs/design/11）。由 tools/gen_chars.js 產生；port 欄由 (index, role, level, stats) 決定，規則見 docs/design/12.1。era 欄為世代標籤：A=1337-1380, B=1380-1413, C=1413-1435, D=1435-1453, F=虛構。',
   count: characters.length,
-  // §11.1：各劇本開局「在世且已登場」人數（登場規則見 §11.1，由本工具算齣）
+  // §11.1：各劇本開局「在世且已登場」人數（登場規則見 §11.1，由本工具算出）
   on_stage: { 1337: presentAt(1337).length, 1415: presentAt(1415).length, 1429: presentAt(1429).length },
   characters,
 };

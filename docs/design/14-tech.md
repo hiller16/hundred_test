@@ -42,7 +42,7 @@ src/
 | `settlements.json` | 91 據點（座標、kind、terrain、tags、base 值、neighbors） | ~42 KB |
 | `factions.json` | 11 勢力（色、紋章參數、人格權重、可玩性、勝負條件 id） | ~4 KB |
 | `scenarios.json` | 3 劇本（領地表、初始軍隊、旗標、`T_limit`） | ~14 KB |
-| `events.json` | 48 事件（§10.4 欄位） | ~26 KB |
+| `events.json` | 49 事件（§10.4 欄位） | ~26 KB |
 | `rules.json` | 規則常數表（§4–§7 的係數、兵種表、地形表） | ~12 KB |
 
 - **`rules.json` 是公式常數的唯一來源**：測試直接讀它比對，避免「文件一個數、程式另一個數」。

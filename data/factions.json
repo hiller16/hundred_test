@@ -146,6 +146,22 @@
       }
     },
     {
+      "id": "provence",
+      "zh": "普羅旺斯（未併入王領）",
+      "en": "Provence (unannexed)",
+      "playable": false,
+      "color": "#6b7a4a",
+      "emblem": "crossq",
+      "group": "minor",
+      "victory": "PRO_HOLD",
+      "personality": {
+        "aggression": 0.3,
+        "caution": 0.7,
+        "greed": 0.5,
+        "pride": 0.4
+      }
+    },
+    {
       "id": "papal",
       "zh": "亞維儂教廷",
       "en": "Papacy (Avignon)",

@@ -35,7 +35,7 @@ court_value(o)  = level × 100 + max(lead, admin, charm) × 2   # AI 的「值�
 | 五軸全部 ≥ 80 的人數（`all_ge_80_max`） | 0（沒有人樣樣 80＋） |
 | 五軸全部 ≥ 75 的人數（`all_ge_75_max`） | 4（最多四位「全才」，必須是史實名將） |
 
-260 位人物的實測值：五軸全 ≥ 80 的人數 0、全 ≥ 75 的人數 4（見 `node hundred/tools/gen_chars.js` 輸齣的 `hero budget`）。
+260 位人物的實測值：五軸全 ≥ 80 的人數 0、全 ≥ 75 的人數 4（見 `node hundred/tools/gen_chars.js` 輸出的 `hero budget`）。
 
 ### 5.2 身分等級 `level`（0–6）與職務 `role`
 
@@ -76,6 +76,7 @@ court_value(o)  = level × 100 + max(lead, admin, charm) × 2   # AI 的「值�
 ```
 每季結算：loyalty += (treatment) + (legitimacy_of_sovereign − 50)/20 + (charm_of_sovereign − 50)/25 − grievance
 treatment = +3 若本季獲賞賜／升遷；+1 若擔綱勝仗；−2 若連續 4 季無俸祿；−1 若被派往劣勢戰區
+legitimacy_of_sovereign = 君主 legitimacy；charm_of_sovereign = 君主 charm
 grievance = 3 × (越級任命次數) ＋ (若 `rival` 同隊且地位高於自己) 2
 loyalty ∈ [0, 100]
 ```
@@ -88,6 +89,7 @@ P_recruit = 50 + (envoy.charm − 45)/2 + (target.ambition − 50)/2
             + (target 在己方領內或俘虜狀態 ? +12 : − distance_penalty)
             + (legitimacy − 50)/3 + (target.role 匹配 ? +6 : 0)
 distance_penalty = 2 × 相鄰跳數
+envoy = 執行登用的使者（charm／role 見 §5.2）；prestige_gap = 我方 prestige − 目標原主的 prestige
 最終 clamp(P_recruit, 5, 95)
 ```
 失敗：費用損失、`target.loyalty −3`（被對方知道有人來挖角）、該將領 6 季內拒絕同一使者（`PER-COU` 反間可解除）。
@@ -98,6 +100,7 @@ distance_penalty = 2 × 相鄰跳數
 P_surrender = 30 + ( besieged_or_routed ? +20 : 0 ) + (commander.charm)/3 − target.loyalty/2
               + target.ambition/4 + (ransom_offer/20) − (target.level ≥ 5 ? 12 : 0)
 clamp(P_surrender, 5, 90)
+besieged_or_routed = 目標正被包圍或已潰走（1/0）；ransom_offer = 我方允諾代目標支付的贖金（金）
 ```
 失敗後果：我方 `prestige −2`，該將領被激怒（`loyalty −8`，若之後被俘虜則不可勸降一次）。
 
@@ -109,6 +112,7 @@ clamp(P_surrender, 5, 90)
 
 ```
 P_capture = clamp(35 + (win_margin − 50)/2 + (cavalry_pursuit ? +12 : 0) + (encircled ? +18 : 0) − might/4, 5, 92)%
+cavalry_pursuit = 勝方本戰有騎兵執行追擊（1/0，§7.5 F）
 ```
 其餘情形為 `fled`（逃回最近己方據點，下季不可行動）。
 
@@ -127,7 +131,8 @@ P_capture = clamp(35 + (win_margin − 50)/2 + (cavalry_pursuit ? +12 : 0) + (en
 age(o, year) = year − birth
 可用條件：age ∈ [14, death_year]（未死亡）且登場事件條件成立
 死亡檢定（每年冬季）：
-P_natural = 2 + max(0, (age − 50)) × 1.4 + (health_penalty)   # health_penalty 來自事件（戰傷、癘氣）
+P_natural = 2 + max(0, (age − 50)) × 1.4 + health_penalty
+health_penalty = 戰傷／癘氣事件的累積懲罰（基準 0，受事件命中 +5，其後每 4 季 −1）
 圍城疫病（秋，§2.1）：在 `invested` 中每季 +3%
 黑死病事件年：全圖所有人 +25%（研究 02 §1）
 ```
@@ -139,11 +144,11 @@ P_natural = 2 + max(0, (age − 50)) × 1.4 + (health_penalty)   # health_penalt
 - **君主死亡**：依 `heir` 欄（父死子繼→長子；無子則依 `kin` 距離與 `level`；女性繼承允許，但 `legitimacy −5` 開局修正，對應薩利克式爭議）。
 - **攝政**：繼承人 `age < 14` → 攝政期；攝政者由 `regent` 欄或「`level` 最高且無 `rival(王室)` 者」自動決定；效果：`AP −1`、`legitimacy −3/年`、`loyalty` 漂移 ×0.8（研究 02 §1：Bedford 攝政、1380 前後攝政爭議）。
 - **王位聲領人 `claimant`**：同一勢力可有 ≥ 1 位聲領人；若聲領人控制 ≥ 2 據點則為「內戰狀態」→ `legitimacy −3`、AI 優先進攻（§9.1 的 `threat` 計算會減半）。
-- **子女齣生**：`spouse` 關係且母 `age ∈ [14, 42]`，每年 12% 齣生；子女 14 歲入池（繼承父母的 `level` 與 30% 的能力期望）。
+- **子女出生**：`spouse` 關係且母 `age ∈ [14, 42]`，每年 12% 出生；子女 14 歲入池（繼承父母的 `level` 與 30% 的能力期望）。
 
 ### 5.8 人物與戰爭的接口（避免「人物只是數字」）
 
-1. **一人一軍**：每支軍隊需 1 位 `level ≥ 2` 的指揮官；無將領的軍隊不可齣征。
+1. **一人一軍**：每支軍隊需 1 位 `level ≥ 2` 的指揮官；無將領的軍隊不可出征。
 2. **副將**：可加 1 位 `level ≥ 1` 副將，其 `might` 提供 `+might/400` 傷害（騎兵加倍），其 `wit` 提高反擊階段先手。
 3. **將領被俘/陣亡 → 軍隊即時 `morale −12`（士氣崩潰連鎖，§7.5）**。
 4. **在野者**：佔領某據點後可搜索（`PER-SCP`）該地 `home = 該據點` 的在野人物——把「人才的地圖分布」變成佔領的附加價值。

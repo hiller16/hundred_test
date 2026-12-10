@@ -73,7 +73,7 @@ function designBody(file) {
 let chaptersOk = 0;
 for (const [file, num, title] of CHAPTERS) {
   const text = designBody(file);
-  if (text === null) { report('S', 'S' + num, file, false, '檔案不存在'); continue; }
+  if (text === null) { report('S', 'SC-S' + num, file, false, '檔案不存在'); continue; }
   const lines = text.split('\n');
   const head = lines[0] || '';
   const wantTitle = new RegExp('^##\\s*' + num + '\\.\\s*' + title);
@@ -84,22 +84,22 @@ for (const [file, num, title] of CHAPTERS) {
   const minBytes = num === '11' ? 800 : 1200;
   const ok = titleOk && body.length >= minLines && bytes >= minBytes;
   if (ok) chaptersOk += 1;
-  report('S', 'S' + num, '章節 ' + num + ' ' + title, ok,
+  report('S', 'SC-S' + num, '章節 ' + num + ' ' + title, ok,
     '標題行 ' + (titleOk ? 'OK' : '不符（實際：' + head.slice(0, 40) + '）') + '、內文 ' + body.length + ' 行／' + bytes + ' bytes（門檻 ' + minLines + ' 行／' + minBytes + ' bytes）');
 }
-report('S', 'S00', '15 章齊備', chaptersOk === 15, chaptersOk + '/15');
+report('S', 'SC-S00', '15 章齊備', chaptersOk === 15, chaptersOk + '/15');
 
 /* research docs must cite sources and confidence */
 const RESEARCH = ['01-sangokushi-4-10.md', '02-hyw-history.md', '03-conclusions.md', '04-verification-log.md'];
 for (const file of RESEARCH) {
   const p = path.join(DOCS, 'research', file);
-  if (!exists(p)) { report('S', 'SR', file, false, '檔案不存在'); continue; }
+  if (!exists(p)) { report('S', 'SC-SR', file, false, '檔案不存在'); continue; }
   const t = readFile(p);
   const body = t.split('\n').filter((l) => l.trim() !== '' && !/^\s*\|[\s\-:|]+\|?$/.test(l));
   const bytes = Buffer.byteLength(body.join('\n'), 'utf8');
   const hasSource = /來源|URL|https?:\/\//.test(t);
   const hasConf = /[（(](高|中|低)[）)]|自身知識/.test(t);
-  report('S', 'SR:' + file.slice(0, 2), '研究檔 ' + file, body.length >= 25 && bytes >= 3000 && hasSource && hasConf,
+  report('S', 'SC-SR:' + file.slice(0, 2), '研究檔 ' + file, body.length >= 25 && bytes >= 3000 && hasSource && hasConf,
     body.length + ' 行／' + bytes + ' bytes、來源標註 ' + (hasSource ? 'Y' : 'N') + '、確信度標記 ' + (hasConf ? 'Y' : 'N'));
 }
 
@@ -205,30 +205,30 @@ for (const c of characters) {
   if (sum > cap) { sumOver += 1; if (badSamples.length < 5) badSamples.push(c.id + ' 五軸總和 ' + sum + ' > ' + cap); }
 }
 
-report('A', 'A01', '人物總數 ≥ 200', characters.length >= 200, characters.length + ' 位');
+report('A', 'SC-A01', '人物總數 ≥ 200', characters.length >= 200, characters.length + ' 位');
 const hist = characters.filter((c) => c.historical).length;
-report('A', 'A12', '史實比例 60%–90%', hist / characters.length >= 0.6 && hist / characters.length <= 0.9,
+report('A', 'SC-A12', '史實比例 60%–90%', hist / characters.length >= 0.6 && hist / characters.length <= 0.9,
   hist + ' 史實／' + (characters.length - hist) + ' 虛構（' + (100 * hist / characters.length).toFixed(1) + '%）');
-report('A', 'A02', '必填欄位齊全（17 欄）', missing === 0, '缺欄人物 ' + missing + (badSamples.length ? '；例：' + badSamples.slice(0, 3).join(' | ') : ''));
-report('A', 'A02b', '能力值 1–100', badStat === 0, '違規 ' + badStat);
-report('A', 'A03', '生卒年合理', badYear === 0, '違規 ' + badYear);
-report('A', 'A03b', '登場年 ≥ 出生 + 15', badAppear === 0, '違規 ' + badAppear);
-report('A', 'A06a', 'rel 目標存在', badRel === 0, '懸空 ' + badRel);
-report('A', 'A06b', 'home 是已定義據點', badHome === 0, '懸空 ' + badHome);
-report('A', 'A06c', 'faction 是已定義勢力', badFaction === 0, '懸空 ' + badFaction);
-report('A', 'A06d', 'traits 在 §11.4 白名單內', traitWhitelist && badTrait === 0,
+report('A', 'SC-A02', '必填欄位齊全（17 欄）', missing === 0, '缺欄人物 ' + missing + (badSamples.length ? '；例：' + badSamples.slice(0, 3).join(' | ') : ''));
+report('A', 'SC-A02b', '能力值 1–100', badStat === 0, '違規 ' + badStat);
+report('A', 'SC-A03', '生卒年合理', badYear === 0, '違規 ' + badYear);
+report('A', 'SC-A03b', '登場年 ≥ 出生 + 15', badAppear === 0, '違規 ' + badAppear);
+report('A', 'SC-A06a', 'rel 目標存在', badRel === 0, '懸空 ' + badRel);
+report('A', 'SC-A06b', 'home 是已定義據點', badHome === 0, '懸空 ' + badHome);
+report('A', 'SC-A06c', 'faction 是已定義勢力', badFaction === 0, '懸空 ' + badFaction);
+report('A', 'SC-A06d', 'traits 在 §11.4 白名單內', traitWhitelist && badTrait === 0,
   traitWhitelist ? '白名單 ' + traitWhitelist.length + ' 個、違規 ' + badTrait : '找不到 §11.4 的特技表');
-report('A', 'A06e', 'role 在 §5.2 白名單內', roleWhitelist && badRole === 0,
+report('A', 'SC-A06e', 'role 在 §5.2 白名單內', roleWhitelist && badRole === 0,
   roleWhitelist ? '白名單 ' + roleWhitelist.length + ' 個、違規 ' + badRole : '找不到 §5.2 的 role 清單');
-report('A', 'A04', '五軸總和不超標（史實 ' + CB.sum_historical + '／王室 ' + CB.sum_royal + '／虛構 ' + CB.sum_fictional + '，§5.1）', sumOver === 0, '超標 ' + sumOver);
+report('A', 'SC-A04', '五軸總和不超標（史實 ' + CB.sum_historical + '／王室 ' + CB.sum_royal + '／虛構 ' + CB.sum_fictional + '，§5.1）', sumOver === 0, '超標 ' + sumOver);
 
 /* §5.1「全能名將不存在」的人數配額（權威值同樣來自 cast_bounds） */
 const AXES2 = ['lead', 'might', 'wit', 'admin', 'charm'];
 const allGe = (n) => characters.filter((o) => AXES2.every((k) => o.stats[k] >= n)).length;
-report('A', 'A04b', '五軸全 ≥ 80 的人數 ≤ ' + CB.all_ge_80_max, allGe(80) <= CB.all_ge_80_max, allGe(80) + ' 位');
-report('A', 'A04c', '五軸全 ≥ 75 的人數 ≤ ' + CB.all_ge_75_max, allGe(75) <= CB.all_ge_75_max, allGe(75) + ' 位');
+report('A', 'SC-A04b', '五軸全 ≥ 80 的人數 ≤ ' + CB.all_ge_80_max, allGe(80) <= CB.all_ge_80_max, allGe(80) + ' 位');
+report('A', 'SC-A04c', '五軸全 ≥ 75 的人數 ≤ ' + CB.all_ge_75_max, allGe(75) <= CB.all_ge_75_max, allGe(75) + ' 位');
 const fictionMax = Math.max(...characters.filter((c) => !c.historical).map((c) => Math.max(...AXES2.map((k) => c.stats[k]))));
-report('A', 'A04d', '虛構人物單軸 ≤ ' + CB.fictional_axis_max, fictionMax <= CB.fictional_axis_max, '實際最高 ' + fictionMax);
+report('A', 'SC-A04d', '虛構人物單軸 ≤ ' + CB.fictional_axis_max, fictionMax <= CB.fictional_axis_max, '實際最高 ' + fictionMax);
 
 /* portrait distance */
 function portraitDistance(a, b) {
@@ -247,21 +247,21 @@ for (let i = 0; i < characters.length; i += 1) {
     if (d < 2) viol += 1;
   }
 }
-report('A', 'A05', '肖像兩兩可區分（加權距離 ≥ 2）', viol === 0 && Number.isFinite(minD),
+report('A', 'SC-A05', '肖像兩兩可區分（加權距離 ≥ 2）', viol === 0 && Number.isFinite(minD),
   viol + ' 對違規；最小距離 ' + minD + '（' + minPair + '），比對 ' + (characters.length * (characters.length - 1) / 2) + ' 對');
 
 /* per-scenario cast size — the same rule as §11.1 / tools/charstats.js */
 const onStageAt = (year) => characters.filter((c) =>
   (c.appear === 0 ? c.birth + CB.appear_offset : c.appear) <= year && (c.death === 0 || c.death >= year));
 const castLines = scenarios.map((sc) => sc.year + ':' + onStageAt(sc.year).length);
-report('A', 'A01b', '每劇本登場人數記錄', castLines.length === 3, castLines.join(' '));
+report('A', 'SC-A01b', '每劇本登場人數記錄', castLines.length === 3, castLines.join(' '));
 
 /* the numbers printed in docs/design/10-scenarios.md §10.0 must equal the data */
 const sc10 = (designBody('10-scenarios.md') || '').replace(/\r/g, '');
 const docCastRow = (sc10.match(/\|[^\n]*登場人物[^\n]*/) || [''])[0];
 const docCastNums = [...docCastRow.matchAll(/\|\s*(\d+)\s*(?=\|)/g)].map((m) => parseInt(m[1], 10));
 const dataCastNums = scenarios.map((sc) => onStageAt(sc.year).length);
-report('A', 'A01c', '§10.0 的登場人數欄與資料檔一致',
+report('A', 'SC-A01c', '§10.0 的登場人數欄與資料檔一致',
   docCastNums.length === 3 && docCastNums.join(',') === dataCastNums.join(','),
   docCastNums.length === 3 ? '文件 ' + docCastNums.join('/') + ' vs 資料 ' + dataCastNums.join('/') : '找不到 §10.0 的登場人物列');
 
@@ -275,7 +275,7 @@ for (const sc of scenarios) {
     if (n < 3) thin.push(sc.year + '/' + f + '=' + n);
   }
 }
-report('A', 'A07', '每可玩勢力每劇本 ≥ 3 位可指揮人物', thin.length === 0, thin.length ? thin.join(', ') : '全部 ≥ 3');
+report('A', 'SC-A07', '每可玩勢力每劇本 ≥ 3 位可指揮人物', thin.length === 0, thin.length ? thin.join(', ') : '全部 ≥ 3');
 
 /* ---------------------------------------------------------------- M: formulas */
 
@@ -285,7 +285,7 @@ for (const a of STATS.concat(['loyalty', 'ambition', 'level'])) {
   ATTR_FORMULA[a] = formulaBlocks.some((b) => re.test(b));
 }
 for (const a of Object.keys(ATTR_FORMULA)) {
-  report('M', 'M:' + a, '能力 ' + a + ' 出現在某條公式（fenced code block）中', ATTR_FORMULA[a],
+  report('M', 'SC-M:' + a, '能力 ' + a + ' 出現在某條公式（fenced code block）中', ATTR_FORMULA[a],
     ATTR_FORMULA[a] ? '已找到' : '在設計章節的公式區塊中找不到 ' + a);
 }
 
@@ -297,56 +297,69 @@ for (const row of traitTable) {
   const effect = cells[3] || '';
   if (!/§|\*|×|\+|−|-|%|morale|supply|yield|P_|cas|siege|order|unrest|trade|loyalty|legitimacy|prestige|consent/.test(effect)) weakTraits.push(cells[1]);
 }
-report('M', 'M:traits', '特技表的每條都掛到公式／欄位', weakTraits.length === 0, weakTraits.length ? '未掛勾：' + weakTraits.join(',') : traitTable.length + ' 個特技全部有作用位置');
+report('M', 'SC-M:traits', '特技表的每條都掛到公式／欄位', weakTraits.length === 0, weakTraits.length ? '未掛勾：' + weakTraits.join(',') : traitTable.length + ' 個特技全部有作用位置');
 
-/* variables used in formulas must be defined somewhere in the design docs */
-const DEFINED = ['lead', 'might', 'wit', 'admin', 'charm', 'loyalty', 'ambition', 'level', 'pop', 'dev_a', 'dev_c',
-  'order', 'fort', 'dur', 'supply', 'morale', 'threat', 'prestige', 'legitimacy', 'unrest', 'war_weariness',
-  'tax', 'grain', 'arms', 'coin', 'front', 'front_eff', 'era_mod', 'siege_power', 'cas', 'cas_v', 'm_eff',
-  'weather', 'fertile', 'def_terrain', 'elev_mod', 'counters', 'morale_mod', 'posture', 'command', 'rout_threshold',
-  'cmd_cap', 'morale_max', 'initiative', 'battle_bonus', 'court_value', 'ransom', 'ransom_base', 'pay_ratio',
-  'levy_pool', 'levy_max', 'feudal_levy', 'stipend', 'shipping', 'sea_control', 'trade', 'consent_chance',
-  'P_recruit', 'P_surrender', 'P_defect', 'P_capture', 'P_death', 'len_limit', 'encircled', 'garrison',
-  'upkeep', 'yield_coin', 'yield_grain', 'pop_growth', 'order_next', 'specialty_bonus', 'market_lv',
-  'retreat_score', 'score', 'T_limit', 'intel_level', 'opponent', 'exec', 'base_gain', 'def_factor', 'siege_timer',
-  // §2–§6 helper quantities that the design docs define in prose (self-review R1 #12)
-  'supply_base', 'has_tag', 'banking', 'realm_income', 'charm_bonus', 'order_avg', 'tax_target', 'current_tax',
-  'garrison_admin', 'tax_burden', 'unrest_pressure', 'governor', 'stationed_men', 'levy_cost', 'cost_per_man',
-  'up_per_man', 'order_loss', 'consent_this_year', 'justiciar', 'engineer', 'admiral', 'commander', 'treasurer',
-  'diplomat', 'spymaster', 'chronicler', 'regent', 'dynasty', 'specialty', 'granary_cap', 'pop_growth', 'era_split',
-  'arms_prod', 'ship_cap', 'wool_ports', 'blockade_active', 'trade_income', 'market_lv_avg', 'settlers', 'breach',
-  'siege_sick', 'field_hobais', 'front_terrain', 'armor_div', 'shelter', 'range_mod', 'loot', 'gift', 'intel',
-  // §4.9 貿易、§5.4–5.6 人事公式、§7.3 兵種欄：這些在文件中以散文或表格定義
-  'wool', 'own_wool_ports', 'rival_wool_ports', 'treatment', 'legitimacy_of_sovereign', 'charm_of_sovereign',
-  'grievance', 'rival', 'envoy', 'prestige_gap', 'distance_penalty', 'besieged_or_routed', 'ransom_offer',
-  'win_margin', 'cavalry_pursuit', 'age', 'birth', 'death', 'death_year', 'health_penalty', 'bow_rate',
-  'armor_class', 'pay_ratio_floor', 'len_base', 'len_per_post', 'decay', 'era_mod_of',
-  // §7.3 unit-table columns and unit ids used as type constants inside formulas
-  'atk', 'prot', 'mov', 'disc', 'bombard', 'handgunner', 'longbow', 'crossbow', 'knight',
-  'militia', 'pike_militia', 'serjeant', 'hobelar', 'dismounted_maa', 'free_company',
-  // §7.4 terrain ids that appear inside formula conditions
-  'field_earthwork', 'bocage_hedge', 'coast',
-  // §7.5/§7.6 intermediates defined next to the formula they belong to
-  'raw', 'def', 'fort_eff', 'order_home', 'men_at_this_round', 'men_assault',
-  // §3.5 settlement columns referenced from economy/strategy formulas
-  'capital', 'harbor', 'wine', 'iron', 'salt', 'commune', 'university', 'shrine', 'maritime',
-  // §9.1 stage objective (§10.2 campaign_objective)
-  'phase', 'campaign_objective',
-  // §9.1/§9.5 scoring inputs, defined in the line where they appear
-  'dist_to_s', 'garrison_men', 'expected_cas', 'expected_cas_v', 'rout_worthy', 'counter_risk',
-  'is_flank', 'pike', 'earthwork', 'elev', 'river', 'coastal', 'assault'];
-/* Tokens that look like identifiers but are prose/CLI fragments inside code fences
- * (file names, flag names, the tail of "Orléans", hex-grid vocabulary). */
-const NON_VARS = ['tools', 'sim', 'js', 'scenario', 'matchups', 'all', 'node', 'pointy', 'top', 'ans'];
+/* Variables used in formulas must be defined in the design docs themselves.
+ * Review R3 #9: definitions are READ FROM THE DOCS, not matched against a
+ * hardcoded list in this script. A token counts as defined when it appears
+ *   1. on the left-hand side of an assignment inside a non-text fenced block,
+ *   2. inside a brace enumeration { … } on such a definition line,
+ *   3. back-quoted (`token`) in prose/tables outside code fences, or
+ *   4. as a markdown table header cell that is a bare identifier.
+ * Builtin functions and game vocabulary words (terrain, seasons, roles…) stay
+ * on the exempt list: they are keywords, not variables. */
+const KEYWORD_RES = [
+  /^(if|else|for|and|not|true|false|min|max|floor|round|clamp|sum|when|then|null|undefined|has|tag|tags|id|ids|kind|year|season|turn|role|home|path|dist|zone|men|type|att|tar|gun|guns|state|log|win|loss|own|own_|foe|rel|unit|units|army|armies|siege|wall|gate|breach|keep|field|wood|bocage|marsh|hill|road|ford|bridge|open|mud|rain|snow|fog|night|clear|spring|summer|autumn|winter|range|rate|bonus|penalty|mod|mods|target|base|cap|limit|cost|gain|eff|effect|value|score|scores|rank|seed|hash|json|api|ui|hp|lv|npc|ai|ceil|abs|de|la|le|les|des|du)$/i,
+  /^(consent|claim|claimant|heir|regent|church|justice|settle|debt|loot|invest|invested|desert|granary|arsenal|dock|foundry|post|scriptorium|farm|market|walls|wage|peace|strain|owner|realm|turns|quarters|campaign|objective|stance|flag|flags|hist|fictional|options|effects|priority|white|list|whitelist)$/i,
+];
+/* Tokens that look like identifiers but are CLI/prose fragments in fences. */
+const NON_VARS = ['tools', 'sim', 'matchups', 'node', 'pointy', 'top', 'ans'];
+const codeDefs = new Set();
+const proseDefs = new Set();
+for (const file of Object.keys(designText)) {
+  const text = designText[file];
+  if (text === null) continue;
+  // whole-word lowercase identifiers only (「Value(s)」must not yield 「alue」)
+  const idents = (s) => (s.match(/[A-Za-z][A-Za-z0-9_]*/g) || []).filter((t) => /^[a-z][a-z0-9_]{2,}$/.test(t));
+  for (const block of codeBlocks(text)) {
+    for (const line of block.split('\n')) {
+      if (!/[=:∈]/.test(line)) continue;
+      // any lowercase name immediately left of '=' or '∈' is being defined
+      let m2; const re2 = /(?:^|[^A-Za-z0-9_])([a-z][a-z0-9_]{2,})\s*(?==|∈)/g;
+      while ((m2 = re2.exec(line)) !== null) codeDefs.add(m2[1]);
+      // function-style definitions  name(args) = …
+      let m3; const re3 = /(?:^|[^A-Za-z0-9_.])([a-z][a-z0-9_]{2,})\s*\([^)]*\)\s*?=/g;
+      while ((m3 = re3.exec(line)) !== null) codeDefs.add(m3[1]);
+      // "name: A = 6; B = 8" style — the leading token of the line defines it
+      const lead = line.match(/^\s*([a-z][a-z0-9_]{2,})\s*[:：]/);
+      if (lead && /=/.test(line)) codeDefs.add(lead[1]);
+      for (const b of line.match(/\{[^}]*\}/g) || []) for (const t of idents(b)) codeDefs.add(t);
+    }
+  }
+  const prose = text.replace(/```[\s\S]*?```/g, ' ');
+  // inline code spans count as definitions for every identifier inside them
+  for (const span of prose.match(/`[^`\n]+`/g) || []) for (const t of idents(span)) proseDefs.add(t);
+  const dl = text.split('\n');
+  for (let i = 0; i + 1 < dl.length; i++) {
+    if (/^\s*\|/.test(dl[i]) && /^\s*\|[\s\-:|]+\|?\s*$/.test(dl[i + 1])) {
+      for (const cell of dl[i].split('|')) for (const t of idents(cell)) proseDefs.add(t);
+    }
+  }
+}
+const DEFINED_SET = new Set([...codeDefs, ...proseDefs]);
+const isKeyword = (v) => KEYWORD_RES.some((re) => re.test(v));
 const codeCorpus = formulaBlocks.join('\n');
 const usedVars = new Set((codeCorpus.match(/[A-Za-z_][A-Za-z_0-9]{2,}/g) || []));
-const suspicious = [...usedVars].filter((v) => /^[a-z][a-z0-9_]{2,}$/.test(v) && !DEFINED.includes(v) &&
-  !/^(if|else|for|and|not|true|false|min|max|floor|round|clamp|sum|when|then|else|null|undefined|has|tag|tags|id|ids|kind|year|season|turn|role|home|path|dist|zone|men|type|att|tar|gun|guns|state|log|win|loss|own|own_|foe|rel|unit|units|army|armies|siege|wall|gate|breach|keep|field|wood|bocage|marsh|hill|road|ford|bridge|open|mud|rain|snow|fog|night|clear|spring|summer|autumn|winter|range|rate|bonus|penalty|mod|mods|target|base|cap|limit|cost|gain|eff|effect|value|score|scores|rank|seed|hash|json|api|ui|hp|lv|npc|ai|ceil|abs|de|la|le|les|des|du)$/i.test(v) &&
-  !/^(consent|claim|claimant|heir|regent|church|justice|settle|mil_share|debt|loot|invest|invested|desert|granary|arsenal|arms_prod|ship_cap|dock|foundry|post|scriptorium|farm|market|walls|wage|peace|strain|owner|realm|upkeep_|turns|quarters|campaign|objective|stance|flag|flags|hist|fictional|options|effects|priority|white|list|whitelist)$/i.test(v) &&
-  !NON_VARS.includes(v));
-report('M', 'M:vars', '公式中的變數都在文件中有定義', suspicious.length === 0,
-  suspicious.length === 0 ? '全部變數已收錄（含 §4–§9 的局部暫存變數；排除 CLI／散文碎片 ' + NON_VARS.length + ' 個）'
-    : '未定義變數：' + suspicious.slice(0, 20).join(', '));
+const suspicious = [...usedVars].filter((v) => /^[a-z][a-z0-9_]{2,}$/.test(v) && !DEFINED_SET.has(v) &&
+  !isKeyword(v) && !NON_VARS.includes(v));
+report('M', 'SC-M:vars', '公式中的變數都在文件中有定義（文件驅動，非腳本名單）', suspicious.length === 0,
+  suspicious.length === 0 ? '自文件讀得定義 ' + DEFINED_SET.size + ' 個（代碼定義 ' + codeDefs.size + '／文件 backtick 與表頭 ' + proseDefs.size + '）'
+    : '未定義變數：' + suspicious.slice(0, 60).join(', '));
+/* reverse direction: assignment-defined in a code fence but never referenced again */
+const unusedDefs = [...codeDefs].filter((v) => !isKeyword(v) && !NON_VARS.includes(v) && !proseDefs.has(v) &&
+  (codeCorpus.match(new RegExp('\\b' + v + '\\b', 'g')) || []).length <= 1);
+report('M', 'SC-M:vars2', '代碼區塊中定義的變數都有被引用（無死定義）', unusedDefs.length === 0,
+  unusedDefs.length === 0 ? '無死定義' : '定義後未引用：' + unusedDefs.slice(0, 60).join(', '));
 
 /* ---------------------------------------------------------------- C: commands */
 
@@ -356,12 +369,12 @@ const traceText = exists(path.join(DOCS, 'trace.md')) ? readFile(path.join(DOCS,
 const accText = exists(path.join(DOCS, 'acceptance.md')) ? readFile(path.join(DOCS, 'acceptance.md')) : '';
 
 const missingCmd = cmdCodes.filter((c) => !traceText.includes(c));
-report('C', 'C01', '§8 指令清單可解析', cmdCodes.length >= 30, cmdCodes.length + ' 個指令代號');
-report('C', 'C02', '每個指令在 trace.md 有對應列', missingCmd.length === 0,
+report('C', 'SC-C01', '§8 指令清單可解析', cmdCodes.length >= 30, cmdCodes.length + ' 個指令代號');
+report('C', 'SC-C02', '每個指令在 trace.md 有對應列', missingCmd.length === 0,
   missingCmd.length ? '缺：' + missingCmd.join(', ') : cmdCodes.length + '/' + cmdCodes.length + ' 全覆蓋');
 
 const declaredTotal = (cmdText.match(/共\s*38\s*個/) || [])[0] ? 38 : null;
-report('C', 'C03', '指令數量與文件聲明一致', declaredTotal === null || declaredTotal === cmdCodes.length,
+report('C', 'SC-C03', '指令數量與文件聲明一致', declaredTotal === null || declaredTotal === cmdCodes.length,
   '文件聲明的數量 ' + String(declaredTotal) + '、實際解析 ' + cmdCodes.length);
 
 /* ---------------------------------------------------------------- T: trace/acceptance */
@@ -369,9 +382,9 @@ report('C', 'C03', '指令數量與文件聲明一致', declaredTotal === null |
 const accIds = new Set((accText.match(/^\|\s*([A-Z]\d{2}[a-z]?)\s*\|/gm) || []).map((s) => s.replace(/[|\s]/g, '')));
 const traceIds = new Set((traceText.match(/\b[A-Z]\d{2}[a-z]?\b/g) || []));
 const unknownIds = [...traceIds].filter((id) => !accIds.has(id) && !/^(WP|M\d)$/i.test(id));
-report('T', 'T01', 'acceptance.md 定義了驗收 ID', accIds.size >= 60, accIds.size + ' 個 ID');
+report('T', 'SC-T01', 'acceptance.md 定義了驗收 ID', accIds.size >= 60, accIds.size + ' 個 ID');
 const definedGroups = new Set([...accIds].map((id) => id[0]));
-report('T', 'T02', '驗收群組齊備（A F B M U S E N P D X）', ['A', 'F', 'B', 'M', 'U', 'S', 'E', 'N', 'P', 'D', 'X'].every((g) => definedGroups.has(g)),
+report('T', 'SC-T02', '驗收群組齊備（A F B M U S E N P D X）', ['A', 'F', 'B', 'M', 'U', 'S', 'E', 'N', 'P', 'D', 'X'].every((g) => definedGroups.has(g)),
   '已定義群組：' + [...definedGroups].sort().join(''));
 
 /* ---------------------------------------------------------------- G: map graph */
@@ -386,7 +399,7 @@ for (const s of settlements) {
     if (!t.neighbors.includes(s.id)) asym += 1;
   }
 }
-report('G', 'A08a', '相鄰關係對稱', asym === 0 && unknownN === 0, '不對稱 ' + asym + '、未知節點 ' + unknownN + '（共 ' + settlements.length + ' 節點）');
+report('G', 'SC-A08a', '相鄰關係對稱', asym === 0 && unknownN === 0, '不對稱 ' + asym + '、未知節點 ' + unknownN + '（共 ' + settlements.length + ' 節點）');
 
 const adj = new Map(settlements.map((s) => [s.id, new Set(s.neighbors)]));
 for (const r of rules.sea.routes) {
@@ -396,16 +409,16 @@ for (const r of rules.sea.routes) {
 const seen = new Set(['LONDON']);
 const q = ['LONDON'];
 while (q.length) { const c = q.shift(); for (const n of adj.get(c)) if (!seen.has(n)) { seen.add(n); q.push(n); } }
-report('G', 'A08b', '含海路全圖連通', seen.size === settlements.length, seen.size + '/' + settlements.length);
+report('G', 'SC-A08b', '含海路全圖連通', seen.size === settlements.length, seen.size + '/' + settlements.length);
 
 const degrees = settlements.map((s) => s.neighbors.length);
-report('G', 'A09', '節點度 ≤ 6', Math.max(...degrees) <= 6, '度分佈 ' + Math.min(...degrees) + '–' + Math.max(...degrees));
+report('G', 'SC-A09', '節點度 ≤ 6', Math.max(...degrees) <= 6, '度分佈 ' + Math.min(...degrees) + '–' + Math.max(...degrees));
 
 const routeBad = rules.sea.routes.filter((r) => !(byId.get(r.from) && byId.get(r.to) && byId.get(r.from).harbor && byId.get(r.to).harbor));
-report('G', 'G01', '航線兩端都是港口', routeBad.length === 0, routeBad.map((r) => r.from + '-' + r.to).join(', ') || rules.sea.routes.length + ' 條航線皆合法');
+report('G', 'SC-G01', '航線兩端都是港口', routeBad.length === 0, routeBad.map((r) => r.from + '-' + r.to).join(', ') || rules.sea.routes.length + ' 條航線皆合法');
 
 const unitIds = rules.unit_types.map((u) => u.id);
-report('G', 'A11a', '兵種表 11 項', unitIds.length === 11, unitIds.join(','));
+report('G', 'SC-A11a', '兵種表 11 項', unitIds.length === 11, unitIds.join(','));
 
 /* scenario ownership must reference real settlements and factions */
 let ownerBad = 0;
@@ -414,7 +427,7 @@ for (const sc of scenarios) {
     if (!settlementIds.has(sid) || !factionIds.has(f)) ownerBad += 1;
   }
 }
-report('G', 'G02', '劇本領地表引用合法', ownerBad === 0, '違規 ' + ownerBad);
+report('G', 'SC-G02', '劇本領地表引用合法', ownerBad === 0, '違規 ' + ownerBad);
 
 /* the ownership totals must equal what the design doc claims, per scenario */
 const ownerCount = scenarios.map((sc) => {
@@ -422,40 +435,126 @@ const ownerCount = scenarios.map((sc) => {
   for (const f of Object.values(sc.ownership)) c[f] = (c[f] || 0) + 1;
   return { year: sc.year, c };
 });
-report('G', 'G03', '劇本據點總數 = 節點總數', ownerCount.every((o) => Object.values(o.c).reduce((a, b) => a + b, 0) === settlements.length),
+report('G', 'SC-G03', '劇本據點總數 = 節點總數', ownerCount.every((o) => Object.values(o.c).reduce((a, b) => a + b, 0) === settlements.length),
   ownerCount.map((o) => o.year + ':' + Object.values(o.c).reduce((a, b) => a + b, 0)).join(' '));
 
 /* ---------------------------------------------------------------- E: events */
 
+const VOCAB_LOW = new Set((rules.event_vocab || []).map((x) => x.toLowerCase()));
+const FACTION_LOW = new Set(factionList.map((f) => f.id.toLowerCase()));
+const SETTLE_LOW = new Set(settlements.map((x) => x.id.toLowerCase()));
+const CHAR_LOW = new Set(characters.map((c) => c.id.toLowerCase()));
 const EVENT_VARS = ['year', 'owner', 'unrest', 'legitimacy', 'war_weariness', 'flag', 'order', 'prestige',
   'has_unit_type', 'faction', 'siege_timer', 'supply', 'season', 'coin', 'pop', 'owns', 'rel'];
 let evtBad = 0;
 let optBad = 0;
 let histBad = 0;
+let a10Bad = 0;
+const a10Tok = new Set();
 for (const e of events) {
   if (!Array.isArray(e.options) || e.options.length === 0) { optBad += 1; continue; }
   for (const o of e.options) if (!o.effects || (Array.isArray(o.effects) && o.effects.length === 0)) evtBad += 1;
   // §10.5 rule 4: the allowed marks, incl. branches and unverified-but-plausible events
   if (!['史實', '改寫', '虛構', '史實＋分歧', '史實+分歧', '自身知識(中)', '推定'].includes(e.hist)) histBad += 1;
-  const vars = [...new Set(((e.trigger && e.trigger.text) || '').match(/[a-z_]{3,}/g) || [])];
-  for (const v of vars) if (!EVENT_VARS.includes(v) && !/^(and|or|the|was|were|not|with|from)$/i.test(v)) { /* free text, not enforced */ }
+  // acceptance A10: trigger tokens must be in EVENT_VARS / rules.event_vocab / entity ids
+  const vars = [...new Set(String(typeof e.trigger === 'string' ? e.trigger : (e.trigger && e.trigger.text) || '').match(/[A-Za-z_][A-Za-z_0-9]{2,}/g) || [])];
+  for (const v of vars) {
+    const lv = v.toLowerCase();
+    if (!EVENT_VARS.includes(v) && !VOCAB_LOW.has(lv) && !FACTION_LOW.has(lv) && !SETTLE_LOW.has(lv) && !CHAR_LOW.has(lv)) { a10Bad += 1; a10Tok.add(e.id + ':' + v); }
+  }
 }
-report('E', 'E01', '事件 ≥ 40 條', events.length >= 40, events.length + ' 條');
-report('E', 'E02', '每條事件都有選項與結果', optBad === 0 && evtBad === 0, '無選項 ' + optBad + '、無效果 ' + evtBad);
-report('E', 'E07', 'hist 欄 ∈ {史實,改寫,虛構}', histBad === 0, '違規 ' + histBad);
+report('E', 'SC-E01', '事件 ≥ 40 條', events.length >= 40, events.length + ' 條');
+report('E', 'SC-E02', '每條事件都有選項與結果', optBad === 0 && evtBad === 0, '無選項 ' + optBad + '、無效果 ' + evtBad);
+report('E', 'SC-E07', 'hist 欄 ∈ {史實,改寫,虛構}', histBad === 0, '違規 ' + histBad);
 const rewritten = events.filter((e) => e.hist === '改寫');
-report('E', 'E07b', '「改寫」事件附註記', rewritten.every((e) => (e.notes || '').length > 4), rewritten.length + ' 條改寫事件');
+report('E', 'SC-E07b', '「改寫」事件附註記', rewritten.every((e) => (e.notes || '').length > 4), rewritten.length + ' 條改寫事件');
 
 /* M17–M19：文件聲明的規模必須等於資料檔實數（防止「文件一套、資料一套」的漂移） */
 const declaredCast = parseInt(((designBody('11-cast.md') || '').match(/\*\*總數\s*(\d+)\s*位\*\*/) || [])[1] || '0', 10);
 const declaredNodes = parseInt(((designBody('03-world-map.md') || '').match(/\*\*節點總數\s*(\d+)\s*\*\*/) || [])[1] || '0', 10);
 const declaredEvents = parseInt(((designBody('10-scenarios.md') || '').match(/事件清單（(\d+)\s*條/) || [])[1] || '0', 10);
-report('M', 'M17', '文件的人物總數 = characters.json', declaredCast === characters.length,
+report('M', 'SC-M17', '文件的人物總數 = characters.json', declaredCast === characters.length,
   '文件 ' + declaredCast + '、實數 ' + characters.length);
-report('M', 'M18', '文件的據點總數 = settlements.json', declaredNodes === settlements.length,
+report('M', 'SC-M18', '文件的據點總數 = settlements.json', declaredNodes === settlements.length,
   '文件 ' + declaredNodes + '、實數 ' + settlements.length);
-report('M', 'M19', '文件的事件條數 = events.json', declaredEvents === events.length,
+report('M', 'SC-M19', '文件的事件條數 = events.json', declaredEvents === events.length,
   '文件 ' + declaredEvents + '、實數 ' + events.length);
+
+const orphans = [...accIds].filter((id) => !new RegExp('\\b' + id + '\\b').test(traceText));
+
+/* ------------------------------------------- acceptance coverage (A04/A10/A11 + ID mapping) */
+
+/* acc A04: deeds naming a battle -> death >= that year, or notes flag the rewrite */
+let a13Bad = 0;
+const a13List = [];
+for (const c of characters) {
+  if (!c.historical || c.death === 0) continue;
+  for (const [bname, byear] of Object.entries(rules.battle_years || {})) {
+    if ((c.deeds || '').includes(bname) && c.death < byear && !/改寫|早逝|僅供/.test(c.notes || '')) {
+      a13Bad += 1; a13List.push(c.id + ' d.' + c.death + ' < ' + bname + byear);
+    }
+  }
+}
+report('A', 'SC-A13', 'deeds 提到的戰役不晚於死亡年（acceptance A04）', a13Bad === 0,
+  a13Bad ? a13List.slice(0, 8).join('; ') : '具名戰役 ' + Object.keys(rules.battle_years || {}).length + ' 場全部相容');
+report('A', 'SC-A14', '事件 trigger 詞彙白名單（acceptance A10）', a10Bad === 0,
+  a10Bad ? '未知詞 ' + a10Bad + '：' + [...a10Tok].slice(0, 8).join(', ') :
+    '詞彙 ' + ((rules.event_vocab || []).length) + '＋EVENT_VARS ' + EVENT_VARS.length + '＋實體 id，違規 0');
+
+/* acc A11 (deep): rules.unit_types numbers must equal the §7.3 table */
+const ut = new Map(rules.unit_types.map((u) => [u.id, u]));
+const sec73 = (designSectionLines('07-battle.md', /^###\s*7\.3/) || []);
+let a11Bad = [];
+for (const row of sec73) {
+  const cells = row.split('|').map((x) => x.trim());
+  const m = (cells[1] || '').match(/\`([a-z_]+)\`/);
+  if (!m || !ut.has(m[1])) continue;
+  const u = ut.get(m[1]);
+  const atk = parseInt(cells[4], 10), prot = parseInt(cells[5], 10);
+  if (atk !== u.atk || prot !== u.prot) a11Bad.push(m[1] + ' §7.3 ' + atk + '/' + prot + ' vs rules ' + u.atk + '/' + u.prot);
+}
+report('A', 'SC-A11b', '§7.3 兵種數字與 rules.json 逐項一致（acceptance A11）',
+  a11Bad.length === 0 && sec73.length > 0, a11Bad.length ? a11Bad.join('; ') : '11 項 id/atk/prot 全一致');
+
+/* ID mapping: speccheck check (SC-*) → acceptance ID. Names must never collide (SC- prefix),
+ * every acceptance row whose 指令 is speccheck (incl. via 同上) must be covered. */
+const ACC_MAP = {
+  'SC-A01': 'A01', 'SC-A02': 'A02', 'SC-A02b': 'A02',
+  'SC-A03': 'A03', 'SC-A03b': 'A03',
+  'SC-A13': 'A04',
+  'SC-A05': 'A05',
+  'SC-A06a': 'A06', 'SC-A06b': 'A06', 'SC-A06c': 'A06', 'SC-A06d': 'A06', 'SC-A06e': 'A06',
+  'SC-A07': 'A07',
+  'SC-A08a': 'A08', 'SC-A08b': 'A08', 'SC-G01': 'A08',
+  'SC-A09': 'A09',
+  'SC-A14': 'A10',
+  'SC-A11a': 'A11', 'SC-A11b': 'A11',
+  'SC-A12': 'A12',
+  'SC-E01': 'E01', 'SC-E07': 'E07', 'SC-E07b': 'E07',
+};
+const resultIds = new Set(results.map((r) => r.id));
+const badKeys = Object.keys(ACC_MAP).filter((k) => !resultIds.has(k));
+const badVals = Object.values(ACC_MAP).filter((v) => !accIds.has(v));
+/* rows of acceptance whose 指令 column (col 3) is speccheck, or 同上 inheriting a speccheck row */
+let claimsOk = true; const claimRows = []; let lastSpec = false;
+for (const line of accText.split(/\r?\n/)) {
+  const m = line.match(/^\|\s*([A-Z]\d{2}[a-z]?)\s*\|/);
+  if (!m) continue;
+  const cols = line.split('|').map((x) => x.trim());
+  const cmd = cols[3] || '';
+  const isSpec = /speccheck/.test(cmd) || (/同上/.test(cmd) && lastSpec);
+  lastSpec = isSpec;
+  if (isSpec && !Object.values(ACC_MAP).includes(m[1])) { claimsOk = false; claimRows.push(m[1]); }
+}
+report('T', 'SC-T04', 'ACC_MAP 完整且指向存在的 ID（檢查器↔驗收一一對應）', badKeys.length === 0 && badVals.length === 0 && claimsOk,
+  '映射 ' + Object.keys(ACC_MAP).length + ' 條' + (badKeys.length ? '、失效鍵 ' + badKeys.join(',') : '') +
+  (badVals.length ? '、不存在驗收ID ' + badVals.join(',') : '') + (claimsOk ? '' : '、未覆蓋 ' + claimRows.join(',')));
+report('T', 'SC-T05', 'SC- 前綴使檢查 ID 與驗收 ID 不撞名', results.every((r) => /^SC-/.test(r.id)) &&
+  results.every((r) => !accIds.has(r.id)), results.length + ' 條全部 SC- 前綴');
+report('T', 'SC-T06', 'acceptance 每條 ID 在 trace.md 有引用（無孤兒）', accIds.size > 0 && orphans.length === 0,
+  orphans.length ? '孤兒：' + orphans.slice(0, 12).join(',') : accIds.size + ' 條全被 trace 引用');
+report('T', 'SC-T03', 'trace 引用的驗收 ID 都在 acceptance.md 定義（無斷鏈）', unknownIds.length === 0,
+  unknownIds.length ? '斷鏈：' + unknownIds.slice(0, 12).join(',') : traceIds.size + ' 個引用全部可解析');
 
 /* ---------------------------------------------------------------- output */
 

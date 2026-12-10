@@ -61,11 +61,56 @@
     "garrison_cap": 2500
   },
   "arms": {
-    "per_smith": 6,
+    "per_arsenal": 6,
     "per_foundry": 4,
     "per_iron_tag": 8,
     "ship_per_dock": 12
   },
+  "armor_era": {
+    "plate_year": 1370,
+    "prot_penalty": 2
+  },
+  "battle_years": {
+    "克雷西": 1346,
+    "普瓦捷": 1356,
+    "阿金庫爾": 1415,
+    "卡斯蒂永": 1453,
+    "歐賴": 1364,
+    "韋納伊": 1424,
+    "帕提": 1429,
+    "福爾米尼": 1450,
+    "斯呂斯": 1340,
+    "拉羅謝爾": 1372,
+    "羅茲貝克": 1382,
+    "什魯斯伯里": 1403,
+    "納赫拉": 1367,
+    "奧爾良": 1429,
+    "尼科波里斯": 1396,
+    "哈利頓山": 1333,
+    "內維爾十字": 1346
+  },
+  "event_vocab": [
+    "armed",
+    "active",
+    "black_death",
+    "breton_split",
+    "joan",
+    "joan_captured",
+    "john_captured",
+    "orleans_siege",
+    "sea_control",
+    "tax",
+    "trade_income",
+    "normandy",
+    "free_company",
+    "routier",
+    "foundry",
+    "arsenal",
+    "scenario",
+    "breton_succession",
+    "joan_chain",
+    "invested"
+  ],
   "siege": {
     "era_mod": [
       12,
@@ -171,13 +216,14 @@
   },
   "sea": {
     "control_base": 0.5,
-    "control_per_ship": 0.12,
+    "control_delta": 0.5,
+    "control_min_n": 4,
     "blockade_threshold": 0.35,
     "blockade_factor": 120,
     "transport_loss": 0.3,
     "capture_chance": 0.15,
-    "zones": [
-      {
+    "zones": {
+      "channel": {
         "id": "channel",
         "ports": [
           "SOUTHAMPTON",
@@ -185,12 +231,18 @@
           "GUIINES",
           "BOULOGNE",
           "SLUIS",
+          "HARFLEUR"
+        ]
+      },
+      "north_sea": {
+        "id": "north_sea",
+        "ports": [
           "NORFOLK",
           "NEWCASTLE",
           "BRUGES"
         ]
       },
-      {
+      "biscay": {
         "id": "biscay",
         "ports": [
           "PLYMOUTH",
@@ -203,7 +255,7 @@
           "SANTSEBASTIAN"
         ]
       }
-    ],
+    },
     "routes": [
       {
         "id": "R1",

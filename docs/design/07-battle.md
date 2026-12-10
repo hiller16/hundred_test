@@ -67,6 +67,8 @@
 
 ### 7.5 傷害、命中、士氣的完整公式
 
+**護甲時代修正（先於 A/B 套用到 `tar.prot`）**：`prot_eff = type.prot − (year < armor_era.plate_year(=1370) 且 type ∈ {knight, dismounted_maa} ? armor_era.prot_penalty(=2) : 0)`——1370 年前重裝屬鎖甲期，之後吃滿 prot（research 02 §5.1a；來源：`rules.json armor_era`）。
+
 **（A）射擊階段**（遠射單位在自己的行動中、未與敵接觸時發動）：
 
 ```
@@ -74,9 +76,9 @@ m_eff  = min(att.men, front_eff(att))
 cas_v  = round( m_eff × type.bow_rate × (1 − tar.prot / armor_div(type)) × range_mod × weather × shelter )
 cas_v  = min(cas_v, floor(0.20 × tar.men))
 tar.morale −= round(cas_v / tar.men × 25) + 1
-armor_div: longbow 25｜crossbow 32｜handgunner 30
-range_mod: 距離 ≤ ceil(range/2) → 1.0；否則 0.7（高低差 +1 級時射程先 +1）
-shelter: open 1.00｜field 1.00｜wood 0.50｜bocage 0.50｜field_earthwork 0.60｜marsh 1.00｜wall 0.30
+armor_div = longbow 25｜crossbow 32｜handgunner 30
+range_mod = 距離 ≤ ceil(range/2) → 1.0；否則 0.7（高低差 +1 級時射程先 +1）
+shelter = open 1.00｜field 1.00｜wood 0.50｜bocage 0.50｜field_earthwork 0.60｜marsh 1.00｜wall 0.30
 ```
 
 **（B）肉搏階段**：
@@ -86,14 +88,14 @@ m_eff  = min(att.men, front_eff(att))
 raw    = m_eff × type.atk × (1 + might/250) × counters × elev_mod × morale_mod × weather × posture × command
 def    = 12 × tar.prot × def_terrain × (1 + 0.15 × fort_eff)
 cas    = round(raw / def)
-cas    = min(cas, floor(0.45 × tar.men))          # 單次接觸上限，防止一次殲滅
+cas    = min(cas, max(1, floor(0.45 × tar.men)))  # 單次接觸上限，防止一次殲滅；max(1,…) 保證剩 1 人的單位仍可被打死
 command= 1 + (att.commander.battle_bonus − tar.commander.battle_bonus)   # ±0.25 內
 morale_mod = 0.70 + 0.60 × (att.morale / att.morale_max)                 # 0.70–1.30
 posture    : Defensive 1.00｜Advance 1.10｜Evade 0.80
 fort_eff   : 野戰 = 0；守城時用 §3.5 的 def_factor（不重複計）
 ```
 
-**（C）兵種相剋表 `counters`**（未列齣者一律 1.00；多重命中時取**最大值**，不疊乘）：
+**（C）兵種相剋表 `counters`**（未列出者一律 1.00；多重命中時取**最大值**，不疊乘）：
 
 | 攻 → 守 | 倍率 | 說明 |
 |---|---|---|
@@ -123,14 +125,24 @@ morale_max(u) = clamp(50 + commander.lead/2 + type.disc + (order_home ≥ 60 ? 3
           超過 8 回合未決 −1／回合
 回復:  未交戰且未包圍時 +4／回合；友軍在旁 +1
 rout_threshold(u) = 26 − loyalty/10        # 忠誠 100 → 16，忠誠 0 → 26
+order_home = 該單位駐防據點的 order 值（行軍中的單位為 0）
+men_at_this_round = 目標單位在本次受擊前的 men 值
 ```
 
 **（F）潰逃、追擊、踩踏**：`morale ≤ rout_threshold` → `routed`：該單位朝最近己方邊緣移動（mov +1），不可攻擊，每經過一個敵相鄰格 −8% 兵力（`mud`/`marsh` 為 12%，無退路則 16%）。**踩踏（pile-up）**：己方 `routed` 單位穿過另一己方單位的格時，該單位 `morale −5`、`cas += floor(men × 0.03)`（重現 Agincourt／Crécy 的法軍後列自踩，研究 02 §5.2，高）。
 
+**（G）衝鋒（charge）**：`knight`／`hobelar` 一次移動中沿直線行進 **≥ 2 格**後進入接觸，且：目標格不是 `wood/bocage/marsh/mud`、目標 posture ≠ Evade、該軍 `supply ≥ 40`（§7.7）。效果：該次接觸 `atk ×1.35`、目標 `morale −4`。**同一單位每場戰鬥只有一次衝鋒加成**（第二次起只是普通接觸）。**衝鋒失利**（接觸回合結束時目標未潰逃）：攻擊方額外 `morale −6`（動能損喪）——這是克雷西／阿金庫爾「多次衝鋒自己崩掉」的機制。
+
+**（H）伏兵（ambush）**：`posture = Evade` 且駐於 `wood/bocage` 的單位，指揮官 `wit ≥ 60` 時在敵方**移動階段**不被看見（除非敵 `intel_level ≥ 2`，或偵查單位相距 ≤ 2 格）。伏兵觸發：敵進入相鄰格時伏兵先攻一次（該輪被伏方 `counters` 固定 0.85、伏方不吃射擊懲罰）；觸發後伏兵 posture 改為 Advance。
+
+**（I）機會射擊（opportunity volley）**：敵單位「離開我方遠射單位相鄰的格」或「進入其正面射界」時，該遠射單位可免費射一次，按 §7.5(A) 計算後 **×0.6**；同一對單位每回合最多觸發 1 次。
+
 ### 7.6 攻城戰（圍困 → 突破 → 陷落）
 
+**時間單位**：外環「圍困」以**季**推進（**攻城每回合＝季**：本節 siege 公式一律以戰略季為一結算單位，由大地圖的 `MIL-SIG` 驅動）；內環「突擊」是獨立戰場，以**棋盤回合**推進（§7.2）。`siege_timer`、`dur`、守軍糧耗都按季；`breach` 後的攻防按棋盤回合。
+
 ```
-投資（invest）：所有齣口被圍 → 城進入 invested；守軍每季消耗糧（0.35/人），外側軍隊吃 supply
+投資（invest）：所有出口被圍 → 城進入 invested；守軍每季消耗糧（0.35/人），外側軍隊吃 supply
 siege_power = max( 6, round( era_mod(year) × clamp(guns/6, 0.5, 2) × (1 + engineer.admin/200) ) )
 dur −= round( siege_power × (assault ? 1.25 : 1.00) )
 era_mod（砲擊破牆，**每 6 門一組、每回合**對 `dur` 造成的點數）：
@@ -163,31 +175,45 @@ guns = 圍軍攜帶的火砲門數；assault = 本季是否下達強攻令（1/0
 ### 7.7 補給與士氣在戰場上的介面
 
 - 開戰時帶入 `supply`（§3.7）：`supply < 40` → `morale_max −8`、不可發動衝鋒。
-- **包圍判定**（戰場）：單位的六鄰全為敵或不可通行 → `encircled`；整軍被包圍時不可撤退，只能決戰或突圍（突圍：以 `might` 檢定，成功則損失 15% 並移齣戰場）。
+- **包圍判定**（戰場）：單位的六鄰全為敵或不可通行 → `encircled`；整軍被包圍時不可撤退，只能決戰或突圍（突圍：以 `might` 檢定，成功則損失 15% 並移出戰場）。
 
 ### 7.8 登陸與渡海戰
 
 登陸戰的守方有 `coast` 優勢（`def_terrain 1.15`）但攻方可以分批（每季運 `shipping` 上限）；登陸首回合只有 60% 單位可行動。史實對應：1346 諾曼第登陸、1415哈弗勒爾（研究 02 §1，高）。
 
-### 7.9 戰後處理
+### 7.9 戰鬥勝負、win_margin 與戰後處理
+
+**勝負判定**（三者依序檢查，先命中者定案）：
+
+```
+1. 殲滅/潰出：一方所有單位均 routed 且移出棋盤邊緣，或無一非潰逃單位 → 另一方勝。
+2. 回合上限（野戰 12、攻城 20）：以「有效戰力」比較定勝負——
+   E(f) = Σ_units( men × (morale/morale_max) × (atk + prot)/22 )
+   勝方 = E 較高者；若 |E_a − E_b| / max(E_a, E_b) < 0.05 → 判守方勝（守勢優勢）。
+3. 一方全軍撤退離場 → 另一方勝（撤退方記 routed 後果，§7.5 F）。
+```
+
+**win_margin（50–100）**：`win_margin = clamp(round(50 + 50 × (E_win − E_lose)/max(1, E_win + E_lose)), 50, 100)`。50＝險勝、100＝全殲。下游：`P_capture`（§5.5）的 `(win_margin − 50)/2`、下表的 prestige 與 `war_weariness` 縮放。**平局不存在**（規則 2 的臨界判守方）。
 
 | 項目 | 規則 |
 |---|---|
-| 勝方獎勵 | `prestige + min(10, 5 + 殲敵比 × 10)`；`legitimacy +1`（若為防守本土） |
-| 敗方懲罰 | `prestige −4`、`war_weariness +6`、參戰將領 `loyalty −2` |
-| 俘虜 | 依 §5.5 的 `P_capture`；名將被俘會觸發事件（如 Poitiers、Agincourt 型） |
+| 勝方獎勵 | `prestige + min(10, 5 + (win_margin − 50)/5)`；`legitimacy +1`（若為防守本土） |
+| 敗方懲罰 | `prestige −4`、`war_weariness +6 + (win_margin − 50)/10`、參戰將領 `loyalty −2` |
+| 俘虜 | 依 §5.5 的 `P_capture`（win_margin 越高抓越多）；名將被俘會觸發事件（如 Poitiers、Agincourt 型） |
 | 傷亡回補 | 戰後 4 季內傷亡的 25% 返回原單位（需該軍所在據點 `order ≥ 50`） |
 | 士氣傳導 | 鄰近 2 格內的友軍依勝負 `morale ±4`；同勢力的 `unrest −3`（勝）或 `+5`（敗） |
-| 據點歸屬 | 野戰勝利不直接改變歸屬；只有 `MIL-SIG` 完成或守軍撤齣才改 `owner`（避免「一場勝仗吃半張地圖」） |
+| 據點歸屬 | 野戰勝利不直接改變歸屬；只有 `MIL-SIG` 完成或守軍撤出才改 `owner`（避免「一場勝仗吃半張地圖」） |
 
 ### 7.10 一個完整的計算範例（供單元測試比對）
 
-情境：600 英長弓（`lead 70`、`posture Defensive`、坡地 elev 2）對 1,200 法重騎（`lead 55`，衝鋒，平地）。
+情境：600 英長弓（指揮官 `lead 70 / might 65 / loyalty 70`，posture Defensive，坡地 `hill elev 2`）對 1,200 法重騎（指揮官 `lead 55 / might 85 / loyalty 60`，第 1 輪發動衝鋒，平地）。
+派生值：長弓 `morale_max = 50 + 35 + 5 = 90`、`rout_threshold = 26 − 7 = 19`；騎兵 `morale_max = 50 + 27.5 + 8 = 86`、`rout_threshold = 20`；`battle_bonus`：長弓將 +0.10、騎兵將 +0.025。
 
-1. 射擊：`m_eff = min(600, 500) = 500`；prot(騎)=16 → `(1 − 16/25) = 0.36`；距離 2（≤ 2）→ `range_mod 1.0`；晴 → 1.0；高低差 +1 射程（仍 ≤ 4）。
-   `cas_v = round(500 × 0.10 × 0.36) = 18`，另加高低差對人無乘數 → **18 人**；騎兵 `morale −= round(18/1200 × 25) + 1 = 1`。
-2. 肉搏（騎兵接觸後）：`m_eff = min(1200, 300) = 300`；`atk 16`；`1 + might(85)/250 = 1.34`；`counters`：騎兵 → 已展開（非 Advance 的遠射）= 1.00，但守方地形的話…此例守方為坡地 `hill elev 2` → `def_terrain = 1.00 + 0.10 × 2 = 1.20`；低打高 `elev_mod = 0.90`；守方 `morale_max = 50 + 35 + 5 = 90`，攻方 `= 50 + 27.5 + 8 = 85.5` → `morale_mod = 0.70 + 0.60 × (85.5/85.5) = 1.30`（滿士氣）。
-   `raw = 300 × 16 × 1.34 × 1.00 × 0.90 × 1.30 × 1.00(平) × 1.00(Def 守方不影響攻方) × command(1 + 0.10 − 0.025 = 1.075) = 8090`
-   `def = 12 × prot(長弓)6 × 1.20 × 1 = 86.4` → `cas = round(8090/86.4) = 94`，上限 `0.45 × 600 = 270` → **94 人（15.7%）**；長弓 `morale −= round(94/600 × 25) + 3 = 7`。
-3. 反擊：長弓可反擊 `×0.5`：`raw = 300(守方 m_eff = min(600,500)=500，但反擊用守方 men)` → 以 `m_eff = 500`、`atk 12`、`1 + 70/250 = 1.28`、`counters 1.00`、`elev 1.30`、`morale_mod 1.25`、反擊係數 0.5 → `raw ≈ 500×12×1.28×1.30×1.25×0.5 = 6240`；`def = 12×16×1.0 = 192` → `cas = 33`（騎兵 2.8%）。
-→ 結論：**坡地上的長弓在首次接觸後仍佔優（94 vs 33），但需 3–4 輪才能把 1,200 人打到 rout**；這與史實（克雷西的多次衝鋒）一致。驗收 `F23/F24/F25` 與 `B07` 就用這組數字（§13.3C）。
+1. **接近階段（騎兵行進 5 格進入接觸）**：長弓先發齊射 `m_eff = min(600, 500) = 500`、`cas_v = round(500 × 0.10 × (1 − 16/25)) = 18`；觸發**機會射擊**（§7.5 I）再 `round(18 × 0.6) = 11`。騎兵 1,200 → **1,171**，`morale −1 −1 = 84`。
+2. **第 1 輪接觸（衝鋒）**：`counters = 1.00`（長弓不是 `field_earthwork` 也不是下馬軍陣）；衝鋒 `atk 16 × 1.35`；低打高 `elev_mod = 0.90² = 0.81`；`morale_mod = 1.30`（滿士气）；posture Advance `1.10`；`command = 1 + (0.025 − 0.10) = 0.925`（攻方將領較弱是**減項**）。
+   `raw = 300 × 21.6 × 1.34 × 1.00 × 0.81 × 1.30 × 1.10 × 0.925 = 9,303`；`def = 12 × 6 × 1.20 = 86.4` → `cas = 108`（600 的 18%）。
+   長弓 `morale −(round(108/600 × 25) + 3 + 4衝鋒衝擊) = −12 → 78`。
+   **反擊**（守方存活、Defensive）：以守方 `might 65`（不是 lead）、高打低 `elev = 1.30`、`morale_mod = 0.70 + 0.60 × (78/90) = 1.22`、`command = 1 + (0.10 − 0.025) = 1.075`、反擊係數 0.5：
+   `raw = 500 × 12 × 1.26 × 1.30 × 1.22 × 1.075 × 0.5 = 6,445`；`def = 12 × 16 = 192` → `cas = 34`。騎兵 `morale −4反擊 −6衝鋒失利 = 74`、人數 → 1,137。
+3. **第 2、3 輪（重整攻擊，無衝鋒加成）**：同式逐輪得 `cas ≈ 75、70`（長弓累計 253 → 347 人）；反擊 `≈ 27、22`（騎兵 → 1,088）。三輪後累計：長弓 **−42%**、騎兵 **−9.3%**；士氣：長弓 64、騎兵 54。
+4. **結論**：交換比一邊倒利於守方，但**純長弓線仍會先在約第 5–6 輪崩潰**（每輪 −7 士氣 vs 門檻 19）——長弓單獨擋不住衝鋒，必須有錨定兵力。補上 400 下馬重騎居中（`def = 12 × 16 × 1.2 = 230`，吸收接觸），騎兵每輪掉 `4 −4 −6 ≈ −11` 士氣，**第 6 輪潰逃**——這才是克雷西的形狀。驗收 `F23/F24/F25` 與 `B07/B07b` 用這組數字（§13.3 C）。

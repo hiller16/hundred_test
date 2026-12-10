@@ -1,5 +1,5 @@
 {
-  "note": "三本劇本的領地歸屬與旗標（docs/design/10）。未列齣的據點不屬於任何人。armies/garrisons 由引擎依 scenario 生成。",
+  "note": "三本劇本的領地歸屬與旗標（docs/design/10）。ownership 為完整地圖：91 節點全部列出，§10 的據點數以此檔為準。campaign_targets=戰役爭奪區（docs/design/09 §9.1 Value(s) 引用）。armies/garrisons 由引擎依 scenario 生成。",
   "scenarios": [
     {
       "year": 1337,
@@ -17,8 +17,17 @@
       },
       "objectives": {
         "england": "奪取加萊＋蘭斯＋巴黎，或簽訂繼承型和約",
-        "france": "把英王趕下海（大陸据點=0，加萊除外）並完成蘭斯加冕"
+        "france": "把英王趕下海（大陸據點=0，加萊除外）並完成蘭斯加冕"
       },
+      "campaign_targets": [
+        "CALAIS",
+        "GUIINES",
+        "HARFLEUR",
+        "ARQUES",
+        "BORDEAUX",
+        "BAYONNE",
+        "BERWICK"
+      ],
       "ownership": {
         "LONDON": "england",
         "WINCHESTER": "england",
@@ -50,8 +59,8 @@
         "GHENT": "flanders",
         "BRUGES": "flanders",
         "YPRES": "flanders",
-        "LILLE": "flanders",
         "ARRAS": "flanders",
+        "SLUIS": "flanders",
         "DIJON": "burgundy",
         "SALINS": "burgundy",
         "GRAY": "burgundy",
@@ -69,12 +78,13 @@
         "PAMPELUNE": "navarre",
         "SJPP": "navarre",
         "MONTPELLIER": "aragon",
+        "MARSEILLE": "provence",
         "AVIGNON": "papal",
         "CALAIS": "france",
         "GUIINES": "france",
         "BOULOGNE": "france",
         "SAINTOMER": "france",
-        "SLUIS": "france",
+        "LILLE": "france",
         "AMIENS": "france",
         "ABBEVILLE": "france",
         "SAINTQUENTIN": "france",
@@ -109,8 +119,7 @@
         "TOURS": "france",
         "NEVERS": "france",
         "TOULOUSE": "france",
-        "CARCASSONNE": "france",
-        "MARSEILLE": "france"
+        "CARCASSONNE": "france"
       }
     },
     {
@@ -131,6 +140,15 @@
         "england": "控制諾曼第＋巴黎並迫使瓦盧瓦接受特魯瓦型條約",
         "france": "撐過亨利五世的時間窗口，守住盧瓦爾河並恢復加冕"
       },
+      "campaign_targets": [
+        "HARFLEUR",
+        "ROUEN",
+        "CAEN",
+        "CHARTRES",
+        "PARIS",
+        "REIMS",
+        "BORDEAUX"
+      ],
       "ownership": {
         "LONDON": "england",
         "WINCHESTER": "england",
@@ -184,7 +202,7 @@
         "VITORIA": "castile",
         "PAMPELUNE": "navarre",
         "SJPP": "navarre",
-        "MONTPELLIER": "aragon",
+        "MARSEILLE": "provence",
         "AVIGNON": "papal",
         "BOULOGNE": "france",
         "SLUIS": "france",
@@ -222,7 +240,7 @@
         "NEVERS": "france",
         "TOULOUSE": "france",
         "CARCASSONNE": "france",
-        "MARSEILLE": "france"
+        "MONTPELLIER": "france"
       }
     },
     {
@@ -230,7 +248,7 @@
       "start_season": "spring",
       "T_limit": 96,
       "zh": "奧爾良之圍",
-      "summary": "奧爾良已被圍兩季，貝德福德攝政、勃艮第握有蘭斯，瓦盧瓦只剩盧瓦爾以南。聖女齣現的三條分岔決定正統性走向。",
+      "summary": "奧爾良已被圍兩季，貝德福德攝政、勃艮第握有蘭斯，瓦盧瓦只剩盧瓦爾以南。聖女出現的三條分岔決定正統性走向。",
       "flags": {
         "breton_succession": "off",
         "black_death_window": "closed",
@@ -244,6 +262,15 @@
         "england": "在 1435 之前阻止勃艮第倒戈，並保住雙王政（巴黎＋諾曼第）",
         "france": "解奧爾良之圍 → 蘭斯加冕 → 收復諾曼第"
       },
+      "campaign_targets": [
+        "ORLEANS",
+        "JARGEAU",
+        "MEUNG",
+        "CHARTRES",
+        "REIMS",
+        "PARIS",
+        "TROYES"
+      ],
       "ownership": {
         "LONDON": "england",
         "WINCHESTER": "england",
@@ -278,8 +305,12 @@
         "STLO": "england",
         "COUTANCES": "england",
         "CHERBOURG": "england",
-        "MONTSAINTMICHEL": "england",
         "PARIS": "england",
+        "SAINTDENIS": "england",
+        "JARGEAU": "england",
+        "MEUNG": "england",
+        "CHARTRES": "england",
+        "DREUX": "england",
         "EDINBURGH": "scotland",
         "STIRLING": "scotland",
         "PERTH": "scotland",
@@ -318,15 +349,11 @@
         "VITORIA": "castile",
         "PAMPELUNE": "navarre",
         "SJPP": "navarre",
-        "MONTPELLIER": "aragon",
+        "MARSEILLE": "provence",
         "AVIGNON": "papal",
         "SLUIS": "france",
-        "SAINTDENIS": "france",
+        "MONTSAINTMICHEL": "france",
         "ORLEANS": "france",
-        "JARGEAU": "france",
-        "MEUNG": "france",
-        "CHARTRES": "france",
-        "DREUX": "france",
         "BOURGES": "france",
         "LA ROCHELLE": "france",
         "POITIERS": "france",
@@ -335,7 +362,7 @@
         "NEVERS": "france",
         "TOULOUSE": "france",
         "CARCASSONNE": "france",
-        "MARSEILLE": "france"
+        "MONTPELLIER": "france"
       }
     }
   ]

@@ -308,6 +308,30 @@
       "hist": "史實"
     },
     {
+      "id": "E-1360-routiers",
+      "year": 1360,
+      "zh": "自由團失主劫掠（routiers）",
+      "trigger": "任一主要勢力停戰結束或破產（coin < 200）且軍中有 free_company",
+      "options": [
+        {
+          "zh": "付錢遣散",
+          "effects": [
+            "coin -250、恢復正常"
+          ]
+        },
+        {
+          "zh": "放任",
+          "effects": [
+            "兩城 unrest +8、order -5"
+          ]
+        }
+      ],
+      "effects": [
+        "flag routiers_active=1（規則見 docs/design/04 §4.7）"
+      ],
+      "hist": "史實"
+    },
+    {
       "id": "E-1362-guesclin",
       "year": 1362,
       "zh": "杜·蓋克蘭崛起",
@@ -347,7 +371,7 @@
       "id": "E-1364-charles5",
       "year": 1364,
       "zh": "賢王查理五世",
-      "trigger": "france 君主死亡且繼承者=CHARLES5",
+      "trigger": "france 君主死亡且繼承者=CHARLESV",
       "options": [
         {
           "zh": "稅制改革：tax 免擲定 2 年",
@@ -545,7 +569,7 @@
       "id": "E-1392-insanity",
       "year": 1392,
       "zh": "瘋狂王",
-      "trigger": "CHARLES6 即位且 year>=1392",
+      "trigger": "CHARLESVI 即位且 year>=1392",
       "options": [
         {
           "zh": "legitimacy -10、每季 order -1、STR-SOW 可對攝政使用",
@@ -755,7 +779,7 @@
       "id": "E-1422-dual-monarchy",
       "year": 1422,
       "zh": "雙王政",
-      "trigger": "HENRY5 與 CHARLES6 皆死",
+      "trigger": "HENRY5 與 CHARLESVI 皆死",
       "options": [
         {
           "zh": "england AP -1、legitimacy -5",
@@ -1055,7 +1079,7 @@
       "id": "E-1453-castillon",
       "year": 1453,
       "zh": "卡斯蒂永",
-      "trigger": "france foundry>=1 且Castillon 被圍",
+      "trigger": "france foundry>=1 且 year>=1452 且 BORDEAUX invested",
       "options": [
         {
           "zh": "最後會戰",

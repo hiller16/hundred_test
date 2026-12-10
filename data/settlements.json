@@ -28,7 +28,8 @@
         "SOUTHAMPTON",
         "WINCHESTER",
         "WINDSOR"
-      ]
+      ],
+      "region": "england"
     },
     {
       "id": "WINCHESTER",
@@ -52,7 +53,8 @@
         "GLOUCESTER",
         "LONDON",
         "SOUTHAMPTON"
-      ]
+      ],
+      "region": "england"
     },
     {
       "id": "WINDSOR",
@@ -75,7 +77,8 @@
       "neighbors": [
         "LONDON",
         "OXFORD"
-      ]
+      ],
+      "region": "england"
     },
     {
       "id": "SOUTHAMPTON",
@@ -100,7 +103,8 @@
         "LONDON",
         "PLYMOUTH",
         "WINCHESTER"
-      ]
+      ],
+      "region": "england"
     },
     {
       "id": "PLYMOUTH",
@@ -124,7 +128,8 @@
       "neighbors": [
         "BRISTOL",
         "SOUTHAMPTON"
-      ]
+      ],
+      "region": "england"
     },
     {
       "id": "BRISTOL",
@@ -148,7 +153,8 @@
       "neighbors": [
         "GLOUCESTER",
         "PLYMOUTH"
-      ]
+      ],
+      "region": "england"
     },
     {
       "id": "GLOUCESTER",
@@ -175,7 +181,8 @@
         "OXFORD",
         "WINCHESTER",
         "CHESTER"
-      ]
+      ],
+      "region": "england"
     },
     {
       "id": "OXFORD",
@@ -200,7 +207,8 @@
         "LONDON",
         "NOTTINGHAM",
         "WINDSOR"
-      ]
+      ],
+      "region": "england"
     },
     {
       "id": "HEREFORD",
@@ -224,7 +232,8 @@
       "neighbors": [
         "CHESTER",
         "GLOUCESTER"
-      ]
+      ],
+      "region": "england"
     },
     {
       "id": "CHESTER",
@@ -249,7 +258,8 @@
         "GLOUCESTER",
         "HEREFORD",
         "YORK"
-      ]
+      ],
+      "region": "england"
     },
     {
       "id": "NOTTINGHAM",
@@ -274,7 +284,8 @@
         "NORFOLK",
         "OXFORD",
         "YORK"
-      ]
+      ],
+      "region": "england"
     },
     {
       "id": "NORFOLK",
@@ -298,7 +309,8 @@
       "neighbors": [
         "LONDON",
         "NOTTINGHAM"
-      ]
+      ],
+      "region": "england"
     },
     {
       "id": "YORK",
@@ -323,7 +335,8 @@
         "CHESTER",
         "NEWCASTLE",
         "NOTTINGHAM"
-      ]
+      ],
+      "region": "england"
     },
     {
       "id": "NEWCASTLE",
@@ -349,7 +362,8 @@
         "BERWICK",
         "CARLISLE",
         "YORK"
-      ]
+      ],
+      "region": "england"
     },
     {
       "id": "CARLISLE",
@@ -372,7 +386,8 @@
       "neighbors": [
         "GLASGOW",
         "NEWCASTLE"
-      ]
+      ],
+      "region": "england"
     },
     {
       "id": "BERWICK",
@@ -396,7 +411,8 @@
       "neighbors": [
         "DUNBAR",
         "NEWCASTLE"
-      ]
+      ],
+      "region": "england"
     },
     {
       "id": "DUNBAR",
@@ -419,7 +435,8 @@
       "neighbors": [
         "BERWICK",
         "EDINBURGH"
-      ]
+      ],
+      "region": "scotland"
     },
     {
       "id": "EDINBURGH",
@@ -444,7 +461,8 @@
         "DUNBAR",
         "PERTH",
         "STIRLING"
-      ]
+      ],
+      "region": "scotland"
     },
     {
       "id": "STIRLING",
@@ -468,7 +486,8 @@
         "EDINBURGH",
         "GLASGOW",
         "PERTH"
-      ]
+      ],
+      "region": "scotland"
     },
     {
       "id": "PERTH",
@@ -493,7 +512,8 @@
         "EDINBURGH",
         "INVERNESS",
         "STIRLING"
-      ]
+      ],
+      "region": "scotland"
     },
     {
       "id": "ABERDEEN",
@@ -517,7 +537,8 @@
       "neighbors": [
         "INVERNESS",
         "PERTH"
-      ]
+      ],
+      "region": "scotland"
     },
     {
       "id": "INVERNESS",
@@ -540,7 +561,8 @@
       "neighbors": [
         "ABERDEEN",
         "PERTH"
-      ]
+      ],
+      "region": "scotland"
     },
     {
       "id": "GLASGOW",
@@ -564,7 +586,8 @@
       "neighbors": [
         "CARLISLE",
         "STIRLING"
-      ]
+      ],
+      "region": "scotland"
     },
     {
       "id": "CALAIS",
@@ -590,7 +613,8 @@
         "BOULOGNE",
         "GUIINES",
         "SAINTOMER"
-      ]
+      ],
+      "region": "picardy"
     },
     {
       "id": "GUIINES",
@@ -613,7 +637,8 @@
       "neighbors": [
         "BOULOGNE",
         "CALAIS"
-      ]
+      ],
+      "region": "picardy"
     },
     {
       "id": "BOULOGNE",
@@ -640,7 +665,8 @@
         "GUIINES",
         "SAINTOMER",
         "ABBEVILLE"
-      ]
+      ],
+      "region": "picardy"
     },
     {
       "id": "SAINTOMER",
@@ -666,7 +692,8 @@
         "CALAIS",
         "YPRES",
         "ABBEVILLE"
-      ]
+      ],
+      "region": "picardy"
     },
     {
       "id": "SLUIS",
@@ -690,7 +717,8 @@
       "neighbors": [
         "BRUGES",
         "GHENT"
-      ]
+      ],
+      "region": "lowlands"
     },
     {
       "id": "BRUGES",
@@ -716,7 +744,8 @@
         "GHENT",
         "SLUIS",
         "YPRES"
-      ]
+      ],
+      "region": "lowlands"
     },
     {
       "id": "GHENT",
@@ -743,7 +772,8 @@
         "LILLE",
         "SLUIS",
         "YPRES"
-      ]
+      ],
+      "region": "lowlands"
     },
     {
       "id": "YPRES",
@@ -769,7 +799,8 @@
         "GHENT",
         "LILLE",
         "SAINTOMER"
-      ]
+      ],
+      "region": "lowlands"
     },
     {
       "id": "LILLE",
@@ -795,7 +826,8 @@
         "CAMBRAI",
         "GHENT",
         "YPRES"
-      ]
+      ],
+      "region": "lowlands"
     },
     {
       "id": "AMIENS",
@@ -821,7 +853,8 @@
         "ARRAS",
         "ROUEN",
         "SAINTDENIS"
-      ]
+      ],
+      "region": "picardy"
     },
     {
       "id": "ABBEVILLE",
@@ -846,7 +879,8 @@
         "AMIENS",
         "BOULOGNE",
         "SAINTOMER"
-      ]
+      ],
+      "region": "picardy"
     },
     {
       "id": "SAINTQUENTIN",
@@ -871,7 +905,8 @@
         "ARRAS",
         "CAMBRAI",
         "REIMS"
-      ]
+      ],
+      "region": "picardy"
     },
     {
       "id": "CAMBRAI",
@@ -895,7 +930,8 @@
         "ARRAS",
         "LILLE",
         "SAINTQUENTIN"
-      ]
+      ],
+      "region": "picardy"
     },
     {
       "id": "ARRAS",
@@ -924,7 +960,8 @@
         "LILLE",
         "SAINTOMER",
         "SAINTQUENTIN"
-      ]
+      ],
+      "region": "lowlands"
     },
     {
       "id": "PARIS",
@@ -954,7 +991,8 @@
         "ORLEANS",
         "REIMS",
         "SAINTDENIS"
-      ]
+      ],
+      "region": "iledefrance"
     },
     {
       "id": "SAINTDENIS",
@@ -979,7 +1017,8 @@
         "AMIENS",
         "PARIS",
         "REIMS"
-      ]
+      ],
+      "region": "iledefrance"
     },
     {
       "id": "REIMS",
@@ -1008,7 +1047,8 @@
         "SOISSONS",
         "TROYES",
         "LAON"
-      ]
+      ],
+      "region": "iledefrance"
     },
     {
       "id": "SOISSONS",
@@ -1032,7 +1072,8 @@
       "neighbors": [
         "LAON",
         "REIMS"
-      ]
+      ],
+      "region": "iledefrance"
     },
     {
       "id": "LAON",
@@ -1055,7 +1096,8 @@
       "neighbors": [
         "REIMS",
         "SOISSONS"
-      ]
+      ],
+      "region": "iledefrance"
     },
     {
       "id": "TROYES",
@@ -1081,7 +1123,8 @@
         "DIJON",
         "MONTEREAU",
         "REIMS"
-      ]
+      ],
+      "region": "iledefrance"
     },
     {
       "id": "MONTEREAU",
@@ -1105,7 +1148,8 @@
       "neighbors": [
         "PARIS",
         "TROYES"
-      ]
+      ],
+      "region": "iledefrance"
     },
     {
       "id": "HARFLEUR",
@@ -1129,7 +1173,8 @@
       "neighbors": [
         "ARQUES",
         "ROUEN"
-      ]
+      ],
+      "region": "normandy"
     },
     {
       "id": "ARQUES",
@@ -1152,7 +1197,8 @@
       "neighbors": [
         "HARFLEUR",
         "ROUEN"
-      ]
+      ],
+      "region": "normandy"
     },
     {
       "id": "ROUEN",
@@ -1180,7 +1226,8 @@
         "CAEN",
         "EVREUX",
         "HARFLEUR"
-      ]
+      ],
+      "region": "normandy"
     },
     {
       "id": "EVREUX",
@@ -1205,7 +1252,8 @@
         "DREUX",
         "PARIS",
         "ROUEN"
-      ]
+      ],
+      "region": "normandy"
     },
     {
       "id": "CAEN",
@@ -1232,7 +1280,8 @@
         "EVREUX",
         "ROUEN",
         "STLO"
-      ]
+      ],
+      "region": "normandy"
     },
     {
       "id": "BAYEUX",
@@ -1256,7 +1305,8 @@
       "neighbors": [
         "CAEN",
         "STLO"
-      ]
+      ],
+      "region": "normandy"
     },
     {
       "id": "STLO",
@@ -1283,7 +1333,8 @@
         "COUTANCES",
         "MONTSAINTMICHEL",
         "NANTES"
-      ]
+      ],
+      "region": "normandy"
     },
     {
       "id": "COUTANCES",
@@ -1308,7 +1359,8 @@
         "CHERBOURG",
         "MONTSAINTMICHEL",
         "STLO"
-      ]
+      ],
+      "region": "normandy"
     },
     {
       "id": "CHERBOURG",
@@ -1331,7 +1383,8 @@
       ],
       "neighbors": [
         "COUTANCES"
-      ]
+      ],
+      "region": "normandy"
     },
     {
       "id": "MONTSAINTMICHEL",
@@ -1356,7 +1409,8 @@
         "COUTANCES",
         "NANTES",
         "STLO"
-      ]
+      ],
+      "region": "normandy"
     },
     {
       "id": "ORLEANS",
@@ -1386,7 +1440,8 @@
         "MEUNG",
         "PARIS",
         "TOURS"
-      ]
+      ],
+      "region": "loire"
     },
     {
       "id": "JARGEAU",
@@ -1410,7 +1465,8 @@
       "neighbors": [
         "MEUNG",
         "ORLEANS"
-      ]
+      ],
+      "region": "loire"
     },
     {
       "id": "MEUNG",
@@ -1435,7 +1491,8 @@
         "BOURGES",
         "JARGEAU",
         "ORLEANS"
-      ]
+      ],
+      "region": "loire"
     },
     {
       "id": "CHARTRES",
@@ -1461,7 +1518,8 @@
         "ORLEANS",
         "PARIS",
         "TOURS"
-      ]
+      ],
+      "region": "iledefrance"
     },
     {
       "id": "DREUX",
@@ -1486,7 +1544,8 @@
         "CHARTRES",
         "EVREUX",
         "TOURS"
-      ]
+      ],
+      "region": "iledefrance"
     },
     {
       "id": "BOURGES",
@@ -1514,7 +1573,8 @@
         "NEVERS",
         "ORLEANS",
         "POITIERS"
-      ]
+      ],
+      "region": "loire"
     },
     {
       "id": "NANTES",
@@ -1543,7 +1603,8 @@
         "STLO",
         "VANNES",
         "POITIERS"
-      ]
+      ],
+      "region": "brittany"
     },
     {
       "id": "RENNES",
@@ -1569,7 +1630,8 @@
         "NANTES",
         "SAINTMALO",
         "VANNES"
-      ]
+      ],
+      "region": "brittany"
     },
     {
       "id": "VANNES",
@@ -1594,7 +1656,8 @@
         "GUINGAMP",
         "NANTES",
         "RENNES"
-      ]
+      ],
+      "region": "brittany"
     },
     {
       "id": "SAINTMALO",
@@ -1618,7 +1681,8 @@
       "neighbors": [
         "GUINGAMP",
         "RENNES"
-      ]
+      ],
+      "region": "brittany"
     },
     {
       "id": "GUINGAMP",
@@ -1644,7 +1708,8 @@
         "RENNES",
         "SAINTMALO",
         "VANNES"
-      ]
+      ],
+      "region": "brittany"
     },
     {
       "id": "BREST",
@@ -1667,7 +1732,8 @@
       ],
       "neighbors": [
         "GUINGAMP"
-      ]
+      ],
+      "region": "brittany"
     },
     {
       "id": "LA ROCHELLE",
@@ -1693,7 +1759,8 @@
         "BORDEAUX",
         "NANTES",
         "POITIERS"
-      ]
+      ],
+      "region": "guyenne"
     },
     {
       "id": "POITIERS",
@@ -1720,7 +1787,8 @@
         "LA ROCHELLE",
         "LIMOGES",
         "NANTES"
-      ]
+      ],
+      "region": "guyenne"
     },
     {
       "id": "LIMOGES",
@@ -1747,7 +1815,8 @@
         "BOURGES",
         "PERIGUEUX",
         "POITIERS"
-      ]
+      ],
+      "region": "guyenne"
     },
     {
       "id": "ANGOULEME",
@@ -1772,7 +1841,8 @@
         "BORDEAUX",
         "LIMOGES",
         "PERIGUEUX"
-      ]
+      ],
+      "region": "guyenne"
     },
     {
       "id": "PERIGUEUX",
@@ -1798,7 +1868,8 @@
         "ANGOULEME",
         "BORDEAUX",
         "LIMOGES"
-      ]
+      ],
+      "region": "guyenne"
     },
     {
       "id": "BORDEAUX",
@@ -1826,7 +1897,8 @@
         "ANGOULEME",
         "LA ROCHELLE",
         "PERIGUEUX"
-      ]
+      ],
+      "region": "guyenne"
     },
     {
       "id": "AGEN",
@@ -1853,7 +1925,8 @@
         "BORDEAUX",
         "PERIGUEUX",
         "TOULOUSE"
-      ]
+      ],
+      "region": "guyenne"
     },
     {
       "id": "BAYONNE",
@@ -1878,7 +1951,8 @@
         "AGEN",
         "SANTSEBASTIAN",
         "SJPP"
-      ]
+      ],
+      "region": "guyenne"
     },
     {
       "id": "TOURS",
@@ -1904,7 +1978,8 @@
         "CHARTRES",
         "DREUX",
         "ORLEANS"
-      ]
+      ],
+      "region": "loire"
     },
     {
       "id": "DIJON",
@@ -1932,7 +2007,8 @@
         "NEVERS",
         "SALINS",
         "TROYES"
-      ]
+      ],
+      "region": "burgundy_east"
     },
     {
       "id": "SALINS",
@@ -1956,7 +2032,8 @@
         "BESANCON",
         "DIJON",
         "GRAY"
-      ]
+      ],
+      "region": "burgundy_east"
     },
     {
       "id": "GRAY",
@@ -1982,7 +2059,8 @@
         "DIJON",
         "PONTARLIER",
         "SALINS"
-      ]
+      ],
+      "region": "burgundy_east"
     },
     {
       "id": "BESANCON",
@@ -2008,7 +2086,8 @@
         "DIJON",
         "GRAY",
         "SALINS"
-      ]
+      ],
+      "region": "burgundy_east"
     },
     {
       "id": "PONTARLIER",
@@ -2031,7 +2110,8 @@
       ],
       "neighbors": [
         "GRAY"
-      ]
+      ],
+      "region": "burgundy_east"
     },
     {
       "id": "NEVERS",
@@ -2056,7 +2136,8 @@
         "BOURGES",
         "DIJON",
         "TOULOUSE"
-      ]
+      ],
+      "region": "loire"
     },
     {
       "id": "TOULOUSE",
@@ -2083,7 +2164,8 @@
         "CARCASSONNE",
         "MONTPELLIER",
         "NEVERS"
-      ]
+      ],
+      "region": "languedoc"
     },
     {
       "id": "CARCASSONNE",
@@ -2107,7 +2189,8 @@
       "neighbors": [
         "MONTPELLIER",
         "TOULOUSE"
-      ]
+      ],
+      "region": "languedoc"
     },
     {
       "id": "MONTPELLIER",
@@ -2133,7 +2216,8 @@
         "CARCASSONNE",
         "TOULOUSE",
         "MARSEILLE"
-      ]
+      ],
+      "region": "languedoc"
     },
     {
       "id": "AVIGNON",
@@ -2158,7 +2242,8 @@
       "neighbors": [
         "MARSEILLE",
         "MONTPELLIER"
-      ]
+      ],
+      "region": "languedoc"
     },
     {
       "id": "MARSEILLE",
@@ -2182,7 +2267,8 @@
       "neighbors": [
         "AVIGNON",
         "MONTPELLIER"
-      ]
+      ],
+      "region": "languedoc"
     },
     {
       "id": "SANTSEBASTIAN",
@@ -2206,7 +2292,8 @@
       "neighbors": [
         "BAYONNE",
         "PAMPELUNE"
-      ]
+      ],
+      "region": "iberia"
     },
     {
       "id": "PAMPELUNE",
@@ -2231,7 +2318,8 @@
         "SANTSEBASTIAN",
         "SJPP",
         "VITORIA"
-      ]
+      ],
+      "region": "iberia"
     },
     {
       "id": "SJPP",
@@ -2255,7 +2343,8 @@
       "neighbors": [
         "BAYONNE",
         "PAMPELUNE"
-      ]
+      ],
+      "region": "iberia"
     },
     {
       "id": "BURGOS",
@@ -2279,7 +2368,8 @@
       "neighbors": [
         "PAMPELUNE",
         "VITORIA"
-      ]
+      ],
+      "region": "iberia"
     },
     {
       "id": "VITORIA",
@@ -2303,7 +2393,8 @@
       "neighbors": [
         "BURGOS",
         "PAMPELUNE"
-      ]
+      ],
+      "region": "iberia"
     }
   ]
 }

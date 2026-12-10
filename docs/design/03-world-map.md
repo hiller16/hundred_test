@@ -24,7 +24,7 @@
 
 - **為什麼是 91**：（a）要能容納研究 02 §2.2 的所有歸屬變化，需要**省級顆粒度**（每省 2–4 個節點），否則「諾曼第被切一半」這種史實態勢無法呈現；（b）低於 ~60 個時，補給線與相鄰關係失去意義（從 Paris 到 Bordeaux 只需 3 跳，圍棋感消失）；（c）高於 ~100 時，§4 的每城內政與 §9 的 AI 目標掃描成本上升但決策密度下降（研究 01 §3.1 的「都市太多」教訓）。91 是「每國平均 4–20 個節點、最長內陸路線 14 跳」的折衷。
 - 型別（`kind`）實測：`capital` 20、`city` 28、`port` 19、`castle` 11、`town` 8、`fort` 4、`abbey` 1（合計 91）；型別決定基礎值與可建設施（§4.6）。
-- **無向邊 145 條**、對稱性 0 違反；**最長內陸跳數 14**（Sluis → Burgos）；加上海路後全圖連通（91/91）。以上皆為 `node hundred/tools/checkdata.js` 的實測輸齣。
+- **無向邊 145 條**、對稱性 0 違反；**最長內陸跳數 14**（Sluis → Burgos）；加上海路後全圖連通（91/91）。以上皆為 `node hundred/tools/checkdata.js` 的實測輸出。
 
 
 ### 3.3 相鄰關係
@@ -74,22 +74,25 @@
 
 ### 3.6 海路與渡海規則
 
-航線表（`sea_routes`，共 8 條）：
+航線表（`sea.routes`，共 8 條；成本單位＝金/百人/季）：
 
-| # | 航線 | 基礎成本 | 說明 |
-|---|---|---|---|
-| R1 | London ⇄ Calais | 1 金/百人/季 | 最短路線；1347 後加萊為英方門戶 |
-| R2 | Southampton ⇄ Harfleur | 2 | 1415 登陸路線 |
-| R3 | Southampton ⇄ Bordeaux | 3 | 溫莎—波爾多的酒與糧 |
-| R4 | Bristol ⇄ Bordeaux | 3 | 同上（次要） |
-| R5 | Newcastle ⇄ Sluis/Bruges 口岸 | 2 | 羊毛與煤炭 |
-| R6 | La Rochelle ⇄ Bordeaux | 1 | 沿岸 |
-| R7 | Bayonne ⇄ San Sebastián | 1 | 比斯開灣南岸 |
-| R8 | Saint-Malo ⇄ Southampton | 2 | 私掠與布列塔尼 corsair |
+| # | 航線（`from` ⇄ `to`，括號內為 `settlements.json` 的 id） | zone | 基礎成本 | 說明 |
+|---|---|---|---|---|
+| R1 | Southampton ⇄ Calais（`SOUTHAMPTON` ⇄ `CALAIS`） | `channel` | 1 | 最短路線；1347 後加萊為英方門戶 |
+| R2 | Norfolk ⇄ Sluis（`NORFOLK` ⇄ `SLUIS`） | `channel` | 1 | 羊毛東路 |
+| R3 | Newcastle ⇄ Bruges（`NEWCASTLE` ⇄ `BRUGES`） | `north_sea` | 2 | 羊毛與煤炭（北海航線） |
+| R4 | Harfleur ⇄ Southampton（`HARFLEUR` ⇄ `SOUTHAMPTON`） | `channel` | 2 | 1415 登陸路線 |
+| R5 | Bristol ⇄ Bordeaux（`BRISTOL` ⇄ `BORDEAUX`） | `biscay` | 2 | 酒與糧 |
+| R6 | Saint-Malo ⇄ La Rochelle（`SAINTMALO` ⇄ `LA ROCHELLE`） | `biscay` | 2 | 私掠與布列塔尼 corsair |
+| R7 | La Rochelle ⇄ Bordeaux（`LA ROCHELLE` ⇄ `BORDEAUX`） | `biscay` | 1 | 沿岸 |
+| R8 | Bayonne ⇄ San Sebastián（`BAYONNE` ⇄ `SANTSEBASTIAN`） | `biscay` | 1 | 比斯開灣南岸 |
 
-- **渡海條件**：起訖皆為 `port`；齣發地由己方或盟友控制；`shipping ≥ 需求`（`shipping = Σ ship_cap(己方港口船塢)`，§4.6）。
-- **海權值**：`sea_control(zone) = clamp(0.5 + 0.12 × (own_ships − foe_ships)/max(4, foe_ships + own_ships), 0, 1)`，zone ∈ {`channel`、`biscay`}。
-- **封鎖**：`sea_control < 0.35` 時，跨該區的航線每季有 `blockade_chance = (0.35 − sea_control) × 120`% 檢定失敗（運輸損失 30% 兵力與全部重裝備；將領有 15% 被俘 → 進入 §5.5 流程）。
+（本表與 `rules.json` 的 `sea.routes` **一一對應**，權威值在資料檔；`speccheck` 檢查兩邊一致。）
+
+- **渡海條件**：起訖皆為 `port`；出發地由己方或盟友控制；`shipping ≥ 需求`（`shipping = Σ ship_cap(己方港口船塢)`，§4.6）。
+- **海權值**（值域覆蓋全區間，`rules.json.sea.control_base/control_per_ship = 0.5/0.5`）：
+  `sea_control(zone) = clamp(0.5 + 0.5 × (own_ships − foe_ships)/max(4, own_ships + foe_ships), 0, 1)`；zone ∈ {`channel`、`north_sea`、`biscay`}，各區的港口成員清單在 `rules.json` 的 `sea.zones`（一個港可屬多區）。
+- **封鎖**：門檻 `blockade_threshold = 0.35`（`rules.json.sea.blockade_threshold`）。`sea_control < blockade_threshold` 時，跨該區的航線每季 `blockade_chance = round(120 × (blockade_threshold − sea_control))`%（0–42%）檢定失敗：運輸損失 30% 兵力與全部重裝備；將領 15% 被俘 → 進入 §5.5 流程。25 對 0 艘船時 `sea_control = 1`、0 對 25 時 `= 0`，門檻可實際觸發。
 - 不做海戰戰棋（`trace` 標「原型不做」，只以海權值與封鎖檢定呈現）；史實對照：Sluys 1340 英制海峽、La Rochelle 1372 卡斯提爾奪海權（研究 02 §1，高）。
 
 ### 3.7 補給線（本作的空間核心）
@@ -97,15 +100,15 @@
 對每支軍隊 `A`（位於節點 `n`，隸屬勢力 `f`）：
 
 ```
-path(A)  = 以 dist(含地形成本) 加權的最短路徑，從 n 回到「己方或盟友的 supply_base」
-           （base = 擁有 grain > 0 的據點，或經海路連接之港口）
+path(A)  = 以 dist(含地形成本) 加權的最短路徑，從 n 回到最近的 supply_base
+supply_base = 己方或盟友擁有 grain > 0 的據點（經海路連接之港口也算）
 d(A)     = 該路徑的長度（含地形成本，海路段 ×0.5）
 len_limit = 6 + 2 × (驛站 level)                     # 上限 10
 supply(A) = clamp(round(100 − 9 × max(0, d(A) − len_limit) − 12 × encircled), 5, 100)
 ```
 
 - `encircled = 1` 若所有離開 `n` 的邊都被敵方控制（包圍）→ 補給幾乎歸零，只能突圍或決戰。
-- **補給線在大地圖上直接畫齣**（虛線，顏色依 `supply` 分級）；點擊軍隊可見 `d(A)` 與剩餘糧。
+- **補給線在大地圖上直接畫出**（虛線，顏色依 `supply` 分級）；點擊軍隊可見 `d(A)` 與剩餘糧。
 - `supply` 的下游用途（每處都是公式，不是 flavor）：
   - 行軍：`supply < 40` 時每季額外流失 `round(0.05 × (40 − supply))`% 兵力。
   - 圍城：`siege_timer += 1` 需 `supply ≥ 60`，否則圍城停滯（研究 01 §3.3 的 du Guesclin 打法）。
@@ -115,7 +118,7 @@ supply(A) = clamp(round(100 − 9 × max(0, d(A) − len_limit) − 12 × encirc
 ### 3.8 據點控制與「省」的抽象
 
 - **控制判定**：勢力 `f` 控制節點 `s` ⟺ `f` 為 `s.owner` 且（無敵軍包圍 或 `garrison` 抵擋成功）。
-- **圍困狀態**：敵軍環繞（全部齣口被控）時 `s` 進入 `invested`，每季依 `supply` 與 `dur` 結算（§7.7）。
+- **圍困狀態**：敵軍環繞（全部出口被控）時 `s` 進入 `invested`，每季依 `supply` 與 `dur` 結算（§7.7）。
 - 不實作「省／行政區」層級（91 節點直接是行政單位）；省級名稱只在繪圖與事件文字中使用（例如「諾曼第」「吉耶納」），供 §10 劇本與事件引用。理由：多一層行政會把 §4 的指令翻倍，違反研究 01 §3.1 的教訓。
 
 ### 3.9 地圖的繪製與可讀性要求（連到 §12）

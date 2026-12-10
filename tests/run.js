@@ -32,6 +32,10 @@ const argv = process.argv.slice(2);
 const full = argv.includes('--full');
 const verbose = argv.includes('--verbose') || true;
 const wanted = argv.filter((a) => !a.startsWith('--'));
+/* Current milestone progress: planning = 0, M1 = 1, … Raise this at each
+ * milestone acceptance. A group whose build-milestone has passed but is
+ * still SKIP counts as FAIL (docs/acceptance.md, 里程碑欄). */
+const MILESTONE = 0;
 
 let passed = 0;
 const failures = [];
@@ -44,7 +48,11 @@ function record(id, name, ok, detail) {
   if (ok ? verbose : true) say((ok ? 'PASS ' : 'FAIL ') + id + ' — ' + name + (detail ? ' :: ' + detail : ''));
 }
 
-function skip(id, name, why) {
+function skip(id, name, why, ms) {
+  if (typeof ms === 'number' && MILESTONE >= ms) {
+    record(id, name, false, '已屆 M' + ms + ' 但測試仍 SKIP（' + why + '）');
+    return;
+  }
   skipped.push(id + ' ' + name);
   say('SKIP ' + id + ' — ' + name + ' :: ' + why);
 }
@@ -116,18 +124,18 @@ const groups = {
     record('L01', '文件用字為繁體（Big5 全集掃描）', n === 0,
       n === 0 ? '0 處非繁體字（Big5 外 CJK 全檢）' : n + ' 處（' + out.split('\n')[0].slice(0, 100) + '）');
   },
-  formulas: () => skip('F', '公式單元測試（tests/formulas.js）', 'M1 建立（§4–§7 每條公式 3 個案例）'),
-  battle: () => skip('B', '戰鬥測試（tests/battle.js）', 'M1 建立（B-01…B-13，§13.3C）'),
-  determinism: () => skip('D', '確定性（tests/determinism.js）', 'M1 建立（同種子重播 30 季）'),
-  ai: () => full ? skip('M', 'AI 模擬（tools/sim.js）', 'M3 建立（8 種子 × 120 季）') : null,
-  scenarios: () => full ? skip('S-scen', '劇本長跑（tests/browser.js scenario）', 'M4 建立（玩到 T_limit）') : null,
-  browser: () => full ? skip('U', '畫面進出與點擊數（tests/browser.js）', 'M4 建立（無頭瀏覽器）') : null,
-  build: () => full ? skip('X', '單檔交付體檢（tools/build.js）', 'M5 建立（dist/index.html）') : null,
+  formulas: () => skip('F', '公式單元測試（tests/formulas.js）', 'M1 建立（§4–§7 每條公式 3 個案例）', 1),
+  battle: () => skip('B', '戰鬥測試（tests/battle.js）', 'M1 建立（B-01…B-17，§13.3C）', 1),
+  determinism: () => skip('D', '確定性（tests/determinism.js）', 'M1 建立（同種子重播 30 季）', 1),
+  ai: () => full ? skip('M', 'AI 模擬（tools/sim.js）', 'M3 建立（8 種子 × 120 季）', 3) : null,
+  scenarios: () => full ? skip('S-scen', '劇本長跑（tests/browser.js scenario）', 'M1 起（60 季）／M3 完整（三劇本＋T_limit）', 1) : null,
+  browser: () => full ? skip('U', '畫面進出與點擊數（tests/browser.js）', 'M4 建立（無頭瀏覽器）', 4) : null,
+  build: () => full ? skip('X', '單檔交付體檢（tools/build.js）', 'M5 建立（dist/index.html）', 5) : null,
 };
 
 const order = wanted.length ? wanted : ['spec', 'data', 'lang', 'formulas', 'battle', 'determinism'].concat(full ? ['ai', 'scenarios', 'browser', 'build'] : []);
 for (const g of order) {
-  if (!groups[g]) { say('（unknown group: ' + g + '）'); continue; }
+  if (!groups[g]) { record('GRP', '群組名稱可辨識（' + g + '）', false, 'run.js 不認識此群組（拼錯或尚未實作）'); continue; }
   groups[g]();
 }
 

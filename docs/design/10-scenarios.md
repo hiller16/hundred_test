@@ -40,7 +40,7 @@
 |---|---|---|---|
 | 英格蘭 | 16 | 本島 12 ＋ Calais、Guînes、Bordeaux、Bayonne ※（Harfleur 尚未佔領） | 2 軍：遠征軍 2,600（Southampton，Henry V 親征）／西南 1,400 |
 | 法蘭西 | 37 | 北：Boulogne、Saint-Omer、Amiens、Abbeville、Paris、Saint-Denis、Reims、Soissons、Laon、Troyes、Montereau；諾曼第 10；盧瓦爾 8；西南 4（Poitiers、Angoulême、Limoges、Périgueux）；南 4（Nevers、Toulouse、Carcassonne、Marseille） | 5 軍：王室 3,400（Paris）／諾曼第 2,600（Rouen）／Dauphiné 1,800／南方 1,200／邊境 900；`civil_war = armagnac_burgundy`（Armagnac 派控制政府，`legitimacy −10`） |
-| 勃艮第 | 8（＋5 封臣） | Dijon、Salins、Gray、Besançon、Pontarlier、Arras、Saint-Quentin、Cambrai ＋ 弗蘭德斯 5 城為封臣 | 2 軍：1,600（Lille 一帶）／1,000（Dijon）；`stance = neither`（1419 前不參戰，AI 只在接受 `DIP-SUB` 時齣兵） |
+| 勃艮第 | 8（＋5 封臣） | Dijon、Salins、Gray、Besançon、Pontarlier、Arras、Saint-Quentin、Cambrai ＋ 弗蘭德斯 5 城為封臣 | 2 軍：1,600（Lille 一帶）／1,000（Dijon）；`stance = neither`（1419 前不參戰，AI 只在接受 `DIP-SUB` 時出兵） |
 | 布列塔尼 | 6 | 同 1337（John V，`stance = neither`，1420 後親英） | 900 |
 | 弗蘭德斯 | 5（封臣） | 同 1337，`overlord = burgundy` | 1,200 |
 | 蘇格蘭 | 5 | 同 1337（`auld_alliance = active`，1418–1424 派遠征軍 2,200） | 1,700 |
@@ -68,7 +68,7 @@
 - 特殊開局狀態：**奧爾良處於 `invested`**（圍軍 4,800 vs 守軍 1,200＋市民，`siege_timer = 2`）；巴黎在英軍手中（`owner = england`，`unrest = 55`）；蘭斯在勃艮第 sphere（`owner = burgundy`）→ **法王的加冕必須先打通通往蘭斯的路**（1429 的史實行軍，研究 02 §1，高）。
 - 劇本三的設計意圖：**24 年倒數**（到 1453），法方玩家要在 8–20 季內解奧爾良→加冕→（可選）保住貞德；英方玩家要在 Henry V 已死、貝德福德攝政的限制下（`AP −1`、`legitimacy` 依賴條約）守住雙王政並在 1435 之前讓勃艮第不倒戈。
 
-### 10.4 事件清單（48 條；`data/events.json`）
+### 10.4 事件清單（49 條；`data/events.json`）
 
 每條欄位：`id`、`year`（觸發年／條件）、`title`、`desc`、`options[]`、`effects[]`、`hist`（史實／虛構／改寫）、`branches`。以下為清單（★＝有分岔的chains）：
 
@@ -122,6 +122,9 @@
 | 46 | `E-1440-praguerie` | 1440 | 法王 `legitimacy < 55` | 貴族叛亂：2 城 `unrest +20`、`PER-RAN` 安撫可提前結束 | 史實 |
 | 47 | `E-1444-tours-truce` | 1444 | 雙方 `war_weariness ≥ 65` | 長期停戰（16 季）＋曼恩歸法；英 `legitimacy −5`；破棄者 `prestige −8` | 史實 |
 | 48 | `E-1453-castillon` ★ | 1453 | 法方 `foundry ≥ 1` 且圍 Castillon | 最後會戰（`field_earthwork`＋`handgunner`）；英方敗 → 吉耶納淪陷路徑開啟 | 史實 |
+| 49 | `E-1360-routiers` | 1360 起（系統性） | 任一主要勢力停戰結束或破產（`coin < 200`）且軍中有 `free_company` | 付錢遣散（`coin −250`）或放任（兩城 `unrest +8`、`order −5`）；規則見 §4.7 | 史實 |
+
+> 註：#49 按年代屬 1360–1440 的反覆性系統事件（routiers／écorcheurs），為保留 1–48 的引用編號而列於表尾。
 
 **分岔說明的例子（聖女貞德事件鏈）**：
 - 史實路徑：`38(a) → 39 → 40 → 41(放棄) → 42 → 43`。
@@ -136,3 +139,17 @@
 3. 每個選項都必須有可見結果與 `log`；不得有「按了沒反應」的選項（考題 §2）。
 4. `hist` 欄值為 `史實｜改寫｜虛構`；「改寫」必須附一句改寫理由（例：把 1429 加冕的 7 月壓進同一季）。
 5. 事件可產生：`flag`、數值調整、人物狀態（登場／死亡／關係）、據點狀態（`unrest`、`owner`）、解鎖（兵種／設施）。
+
+### 10.6 戰役階段與戰役目標（`phase`／`campaign_objective`，供 §9.1 的 `Value(s)` 使用）
+
+- **階段**：`phase = 1`（開局起第 1–12 季）｜`2`（第 13–32 季）｜`3`（第 33 季起），以劇本起算的經過季數直接計算。
+- **目標表**：每劇本一列 7 個目標節點（權威值在 `scenarios.json` 的 `campaign_targets`），依序切成 **階段一＝前 3 個、階段二＝中間 2 個、階段三＝最後 2 個**；`campaign_objective(phase)` 即該階段切片。
+- **適用**：任一勢力對「自己不擁有的目標節點」取得時 `Value(s) +2`（§9.1）；已擁有的守方在該節點遭攻時改獲防守加成（`Threat(s) +3`）。目標表以劇本主角視角編列（1337／1415＝英方攻勢、1429＝法方解圍攻勢），但規則對雙方對稱可算。
+
+| 劇本 | 階段一（前 12 季） | 階段二（13–32 季） | 階段三（33 季起） |
+|---|---|---|---|
+| 1337 | Calais、Guînes、Harfleur | Arques、Bordeaux | Bayonne、Berwick |
+| 1415 | Harfleur、Rouen、Caen | Chartres、Paris | Reims、Bordeaux |
+| 1429 | Orléans、Jargeau、Meung | Chartres、Reims | Paris、Troyes |
+
+（地名→id：CALAIS／GUIINES／HARFLEUR／ARQUES／BORDEAUX／BAYONNE／BERWICK／ROUEN／CAEN／CHARTRES／PARIS／REIMS／ORLEANS／JARGEAU／MEUNG／TROYES。）
