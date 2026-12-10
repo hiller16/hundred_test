@@ -1,0 +1,437 @@
+{
+  "note": "公式常數表（docs/design/14 §14.3）：§4 與 §7 的所有係數、兵種表、地形表只存在於此檔；實作不得在程式內寫死。",
+  "unit_system": {
+    "seasons_per_year": 4,
+    "ap_per_season": 8,
+    "ap_regent": 7,
+    "ap_civic_charter": 9,
+    "currency": "£",
+    "grain_unit": "man-season"
+  },
+  "cast_bounds": {
+    "birth_min": 1280,
+    "birth_max": 1445,
+    "death_max": 1490,
+    "appear_offset": 15,
+    "sum_historical": 430,
+    "sum_royal": 435,
+    "sum_fictional": 320,
+    "all_ge_80_max": 0,
+    "all_ge_75_max": 4,
+    "fictional_axis_max": 88
+  },
+  "institutions": [
+    "GARTERH",
+    "GOLDFFLEECE",
+    "STMICHAEL",
+    "AVIZORDER"
+  ],
+  "supply": {
+    "len_base": 6,
+    "len_per_post": 2,
+    "len_max": 10,
+    "decay": 9,
+    "encircled_penalty": 12,
+    "floor": 5,
+    "cap": 100
+  },
+  "econ": {
+    "coin_factor": 12,
+    "grain_factor": 60,
+    "market_bonus_per_level": 0.03,
+    "banking_bonus": 0.1,
+    "tax_levels": [
+      6,
+      10,
+      14,
+      18
+    ],
+    "consent_base": 45,
+    "trade_base": 220,
+    "trade_per_port": 0.12,
+    "upkeep_fort_per_level": 8,
+    "debt_limit_mult": 0.5,
+    "pay_ratio_floor": 0.7,
+    "desert_factor": 120
+  },
+  "levy": {
+    "per_pop": 100,
+    "cap_pop": 50,
+    "order_loss_factor": 6,
+    "garrison_cap": 2500
+  },
+  "arms": {
+    "per_smith": 6,
+    "per_foundry": 4,
+    "per_iron_tag": 8,
+    "ship_per_dock": 12
+  },
+  "siege": {
+    "era_mod": [
+      12,
+      22,
+      36
+    ],
+    "era_split_years": [
+      1380,
+      1436
+    ],
+    "siege_power_gun_base": 6,
+    "mine_dur_damage": 25,
+    "mine_prep_turns": 2,
+    "siege_grain_mult": 1.5,
+    "siege_sick": {
+      "season": "autumn",
+      "min_turns": 2,
+      "loss": 0.05
+    },
+    "surrender_offer": 25,
+    "assault_front_mult": 0.5
+  },
+  "morale": {
+    "rout_base": 26,
+    "rout_loyalty_divisor": 10,
+    "recovery_untouched": 4,
+    "recovery_besieged": 1,
+    "breach_shock": 8,
+    "breach_floor": 10,
+    "relief_field": 6,
+    "relief_besieged": 12,
+    "commander_loss": 12,
+    "army_wide_commander_loss": 6,
+    "overrun_stretch": 8,
+    "late_game_turn": 8
+  },
+  "battle": {
+    "cas_cap_melee": 0.45,
+    "cas_cap_shoot": 0.2,
+    "morale_mod_min": 0.7,
+    "morale_mod_span": 0.6,
+    "command_bonus_max": 0.25,
+    "elevation_step": 0.15,
+    "elevation_up_cap": 1.45,
+    "elevation_down_step": 0.9,
+    "elevation_down_floor": 0.75,
+    "shooting_move_penalty": 0.25,
+    "flanking_morale": 4,
+    "flanking_cap": 12,
+    "encircled_morale": 6,
+    "rout_move_bonus": 1,
+    "pileup_morale": 5,
+    "pileup_cas": 0.03,
+    "max_rounds_field": 12,
+    "max_rounds_siege": 20
+  },
+  "front_terrain": {
+    "open": 1,
+    "wood": 0.5,
+    "bocage": 0.5,
+    "breach": 0.5,
+    "ford": 0.5,
+    "bridge": 0.25,
+    "wall": 0.5
+  },
+  "counters": {
+    "mounted_vs_moving_shooters": 1.8,
+    "mounted_vs_pike": 0.65,
+    "mounted_vs_dismounted": 0.75,
+    "mounted_vs_marsh": 0.5,
+    "bows_vs_unarmored": 1.25,
+    "crossbow_vs_armored": 1.15,
+    "maa_vs_militia": 1.3,
+    "flank_or_rear": 1.25,
+    "bombard_vs_dense": 1.2,
+    "pike_vs_cavalry": 1.5,
+    "freecompany_vs_militia": 1.2
+  },
+  "weather": {
+    "clear": {},
+    "rain": {
+      "longbow": 0.5,
+      "crossbow": 0.75,
+      "handgunner": 0.6
+    },
+    "mud": {
+      "cav_mov_minus": 1,
+      "charge_mult": 0.4,
+      "rout_extra": 0.05
+    },
+    "fog": {
+      "shoot": 0.7,
+      "first_round_actionable": 0.65
+    },
+    "snow": {
+      "mov_minus": 1,
+      "supply_minus": 10,
+      "siege_timer_halt": true
+    },
+    "night": {
+      "first_round_actionable": 0.6
+    }
+  },
+  "sea": {
+    "control_base": 0.5,
+    "control_per_ship": 0.12,
+    "blockade_threshold": 0.35,
+    "blockade_factor": 120,
+    "transport_loss": 0.3,
+    "capture_chance": 0.15,
+    "zones": [
+      {
+        "id": "channel",
+        "ports": [
+          "SOUTHAMPTON",
+          "CALAIS",
+          "GUIINES",
+          "BOULOGNE",
+          "SLUIS",
+          "NORFOLK",
+          "NEWCASTLE",
+          "BRUGES"
+        ]
+      },
+      {
+        "id": "biscay",
+        "ports": [
+          "PLYMOUTH",
+          "BRISTOL",
+          "BORDEAUX",
+          "BAYONNE",
+          "LA ROCHELLE",
+          "SAINTMALO",
+          "BREST",
+          "SANTSEBASTIAN"
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "id": "R1",
+        "from": "SOUTHAMPTON",
+        "to": "CALAIS",
+        "zone": "channel",
+        "cost": 1
+      },
+      {
+        "id": "R2",
+        "from": "NORFOLK",
+        "to": "SLUIS",
+        "zone": "channel",
+        "cost": 1
+      },
+      {
+        "id": "R3",
+        "from": "NEWCASTLE",
+        "to": "BRUGES",
+        "zone": "north_sea",
+        "cost": 2
+      },
+      {
+        "id": "R4",
+        "from": "HARFLEUR",
+        "to": "SOUTHAMPTON",
+        "zone": "channel",
+        "cost": 2
+      },
+      {
+        "id": "R5",
+        "from": "BRISTOL",
+        "to": "BORDEAUX",
+        "zone": "biscay",
+        "cost": 2
+      },
+      {
+        "id": "R6",
+        "from": "SAINTMALO",
+        "to": "LA ROCHELLE",
+        "zone": "biscay",
+        "cost": 2
+      },
+      {
+        "id": "R7",
+        "from": "LA ROCHELLE",
+        "to": "BORDEAUX",
+        "zone": "biscay",
+        "cost": 1
+      },
+      {
+        "id": "R8",
+        "from": "BAYONNE",
+        "to": "SANTSEBASTIAN",
+        "zone": "biscay",
+        "cost": 1
+      }
+    ]
+  },
+  "unit_types": [
+    {
+      "id": "militia",
+      "zh": "鄉兵",
+      "atk": 7,
+      "prot": 6,
+      "mov": 2,
+      "front": 600,
+      "disc": 0,
+      "range": 0,
+      "bow_rate": 0,
+      "field": "medieval",
+      "cost": 0.3,
+      "upkeep": 0.03,
+      "armor": "leather"
+    },
+    {
+      "id": "pike_militia",
+      "zh": "市民長矛",
+      "atk": 9,
+      "prot": 8,
+      "mov": 2,
+      "front": 700,
+      "disc": 2,
+      "range": 0,
+      "bow_rate": 0,
+      "field": "medieval",
+      "cost": 0.38,
+      "upkeep": 0.04,
+      "armor": "leather"
+    },
+    {
+      "id": "serjeant",
+      "zh": "職兵",
+      "atk": 9,
+      "prot": 9,
+      "mov": 2,
+      "front": 600,
+      "disc": 2,
+      "range": 0,
+      "bow_rate": 0,
+      "field": "medieval",
+      "cost": 0.45,
+      "upkeep": 0.05,
+      "armor": "mail"
+    },
+    {
+      "id": "hobelar",
+      "zh": "輕騎",
+      "atk": 9,
+      "prot": 8,
+      "mov": 4,
+      "front": 350,
+      "disc": 2,
+      "range": 0,
+      "bow_rate": 0,
+      "field": "medieval",
+      "cost": 0.6,
+      "upkeep": 0.07,
+      "armor": "leather"
+    },
+    {
+      "id": "longbow",
+      "zh": "長弓",
+      "atk": 12,
+      "prot": 6,
+      "mov": 3,
+      "front": 500,
+      "disc": 5,
+      "range": 4,
+      "bow_rate": 0.1,
+      "armor_div": 25,
+      "field": "english",
+      "cost": 0.85,
+      "upkeep": 0.09,
+      "armor": "leather"
+    },
+    {
+      "id": "crossbow",
+      "zh": "弩",
+      "atk": 13,
+      "prot": 7,
+      "mov": 2,
+      "front": 500,
+      "disc": 3,
+      "range": 3,
+      "bow_rate": 0.075,
+      "armor_div": 32,
+      "field": "genoise",
+      "cost": 0.7,
+      "upkeep": 0.07,
+      "armor": "leather"
+    },
+    {
+      "id": "dismounted_maa",
+      "zh": "下馬重騎",
+      "atk": 14,
+      "prot": 16,
+      "mov": 2,
+      "front": 600,
+      "disc": 8,
+      "range": 0,
+      "bow_rate": 0,
+      "field": "medieval",
+      "cost": 1.3,
+      "upkeep": 0.15,
+      "armor": "plate"
+    },
+    {
+      "id": "knight",
+      "zh": "重騎",
+      "atk": 16,
+      "prot": 16,
+      "mov": 5,
+      "front": 300,
+      "disc": 8,
+      "range": 0,
+      "bow_rate": 0,
+      "field": "medieval",
+      "cost": 2.4,
+      "upkeep": 0.3,
+      "armor": "plate"
+    },
+    {
+      "id": "free_company",
+      "zh": "傭兵團",
+      "atk": 13,
+      "prot": 12,
+      "mov": 3,
+      "front": 500,
+      "disc": 6,
+      "range": 0,
+      "bow_rate": 0,
+      "field": "medieval",
+      "cost": 3,
+      "upkeep": 0.4,
+      "armor": "mail"
+    },
+    {
+      "id": "handgunner",
+      "zh": "火門槍手",
+      "atk": 11,
+      "prot": 6,
+      "mov": 2,
+      "front": 400,
+      "disc": 2,
+      "range": 2,
+      "bow_rate": 0.035,
+      "armor_div": 30,
+      "field": "firearm",
+      "cost": 0.95,
+      "upkeep": 0.1,
+      "armor": "leather"
+    },
+    {
+      "id": "bombard",
+      "zh": "火砲",
+      "atk": 26,
+      "prot": 8,
+      "mov": 1,
+      "front": 150,
+      "disc": -5,
+      "range": 5,
+      "bow_rate": 0,
+      "field": "firearm",
+      "cost": 40,
+      "upkeep": 3.6,
+      "armor": "none",
+      "men_per_gun": 25
+    }
+  ]
+}

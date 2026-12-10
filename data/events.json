@@ -1,0 +1,1079 @@
+{
+  "note": "事件清單（docs/design/10.4）。trigger/options/effects 為規格摘述，引擎於 WP11 實作。",
+  "events": [
+    {
+      "id": "E-1337-confiscation",
+      "year": 1337,
+      "zh": "法王沒收吉耶納",
+      "trigger": "scenario=1337 且玩家=england",
+      "options": [
+        {
+          "zh": "行禮",
+          "effects": [
+            "legitimacy -5, coin +300"
+          ]
+        },
+        {
+          "zh": "宣稱王位",
+          "effects": [
+            "prestige +5, 開戰正當"
+          ]
+        },
+        {
+          "zh": "拖延",
+          "effects": [
+            "rel -5"
+          ]
+        }
+      ],
+      "effects": [
+        "flag war_claim=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1337-auld-alliance",
+      "year": 1337,
+      "zh": "古老同盟",
+      "trigger": "蘇格蘭與法蘭西皆存在且英蘇相鄰",
+      "options": [
+        {
+          "zh": "蘇法同盟自動成立",
+          "effects": [
+            "蘇法同盟自動成立"
+          ]
+        },
+        {
+          "zh": "蘇拒絕則 rel -15",
+          "effects": [
+            "蘇拒絕則 rel -15"
+          ]
+        }
+      ],
+      "effects": [
+        "flag auld_alliance=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1340-subsidies",
+      "year": 1339,
+      "zh": "英格蘭的補助金",
+      "trigger": "玩家=england 且 coin>=600",
+      "options": [
+        {
+          "zh": "對盧森堡",
+          "effects": [
+            "對盧森堡"
+          ]
+        },
+        {
+          "zh": "弗蘭德斯發補助",
+          "effects": [
+            "免費 DIP-SUB 一次"
+          ]
+        },
+        {
+          "zh": "不發",
+          "effects": [
+            "不發"
+          ]
+        }
+      ],
+      "effects": [
+        "debt +1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1340-sluys",
+      "year": 1340,
+      "zh": "斯呂斯海戰",
+      "trigger": "英法交戰且握有海峽航線",
+      "options": [
+        {
+          "zh": "一次性海權轉移",
+          "effects": [
+            "sea_control(channel)=0.8"
+          ]
+        }
+      ],
+      "effects": [
+        "flag sea_england=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1341-succession",
+      "year": 1341,
+      "zh": "布列塔尼繼承戰爭",
+      "trigger": "breton_succession=armed 且公爵死亡",
+      "options": [
+        {
+          "zh": "蒙福爾",
+          "effects": [
+            "蒙福爾"
+          ]
+        },
+        {
+          "zh": "布盧瓦對立；旁觀者 unrest +10",
+          "effects": [
+            "布盧瓦對立；旁觀者 unrest +10"
+          ]
+        }
+      ],
+      "effects": [
+        "flag breton_split=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1346-crecy",
+      "year": 1346,
+      "zh": "克雷西",
+      "trigger": "英軍在皮卡第且法軍主力追擊",
+      "options": [
+        {
+          "zh": "強制會戰地形",
+          "effects": [
+            "斜坡＋狹窄正面"
+          ]
+        }
+      ],
+      "effects": [
+        "loser war_weariness +12"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1347-calais",
+      "year": 1347,
+      "zh": "加萊陷落",
+      "trigger": "CALAIS 被圍 >= 8 季",
+      "options": [
+        {
+          "zh": "dur=0、英方殖民",
+          "effects": [
+            "order +10, pop -20%"
+          ]
+        }
+      ],
+      "effects": [
+        "flag calais_england=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1348-blackdeath",
+      "year": 1348,
+      "zh": "黑死病",
+      "trigger": "year in 1347-1351",
+      "options": [
+        {
+          "zh": "pop ×0.65 分兩季",
+          "effects": [
+            "pop ×0.65 分兩季"
+          ]
+        },
+        {
+          "zh": "wage_inflation",
+          "effects": [
+            "yield_coin ×1.05, upkeep ×1.15"
+          ]
+        },
+        {
+          "zh": "legitimacy -5",
+          "effects": [
+            "legitimacy -5"
+          ]
+        }
+      ],
+      "effects": [
+        "flag black_death=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1351-labourers",
+      "year": 1351,
+      "zh": "勞動者法令",
+      "trigger": "black_death=1 且玩家=england",
+      "options": [
+        {
+          "zh": "頒布",
+          "effects": [
+            "order +6, pop_growth -2"
+          ]
+        },
+        {
+          "zh": "不頒布",
+          "effects": [
+            "unrest -4, coin -40"
+          ]
+        }
+      ],
+      "effects": [
+        "-"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1355-etienne-marcel",
+      "year": 1355,
+      "zh": "三級會議與巴黎市民",
+      "trigger": "france legitimacy<45 且 PARIS 屬 france",
+      "options": [
+        {
+          "zh": "Paris 由市民控制 4 季",
+          "effects": [
+            "order -15"
+          ]
+        }
+      ],
+      "effects": [
+        "-"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1356-poitiers",
+      "year": 1356,
+      "zh": "普瓦捷：法王被俘",
+      "trigger": "法王主力與黑太子在 POITIERS 一带交戰",
+      "options": [
+        {
+          "zh": "JOHN2 被俘→PER-RDM 流程",
+          "effects": [
+            "JOHN2 被俘→PER-RDM 流程"
+          ]
+        },
+        {
+          "zh": "legitimacy -15",
+          "effects": [
+            "legitimacy -15"
+          ]
+        }
+      ],
+      "effects": [
+        "flag john_captured=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1358-jacquerie",
+      "year": 1358,
+      "zh": "札克雷農民起義",
+      "trigger": "法北 unrest>=55",
+      "options": [
+        {
+          "zh": "三城 order -10",
+          "effects": [
+            "三城 order -10"
+          ]
+        },
+        {
+          "zh": "鎮壓或讓步",
+          "effects": [
+            "鎮壓或讓步"
+          ]
+        }
+      ],
+      "effects": [
+        "-"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1360-bretigny",
+      "year": 1360,
+      "zh": "布勒蒂尼條約",
+      "trigger": "john_captured=1 或 france war_weariness>=80",
+      "options": [
+        {
+          "zh": "接受",
+          "effects": [
+            "大阿基坦＋300 萬金分 8 季"
+          ]
+        },
+        {
+          "zh": "拒絕",
+          "effects": [
+            "續戰"
+          ]
+        }
+      ],
+      "effects": [
+        "flag bretigny=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1362-guesclin",
+      "year": 1362,
+      "zh": "杜·蓋克蘭崛起",
+      "trigger": "france 存在且 DIGUESCLIN 登場",
+      "options": [
+        {
+          "zh": "任命大元帥：AP +1",
+          "effects": [
+            "一年"
+          ]
+        }
+      ],
+      "effects": [
+        "-"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1364-auray",
+      "year": 1364,
+      "zh": "歐賴之戰",
+      "trigger": "breton_split=1",
+      "options": [
+        {
+          "zh": "錢多斯勝 → 蒙福爾統一",
+          "effects": [
+            "breton_succession=off"
+          ]
+        }
+      ],
+      "effects": [
+        "flag breton_split=0"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1364-charles5",
+      "year": 1364,
+      "zh": "賢王查理五世",
+      "trigger": "france 君主死亡且繼承者=CHARLES5",
+      "options": [
+        {
+          "zh": "稅制改革：tax 免擲定 2 年",
+          "effects": [
+            "稅制改革：tax 免擲定 2 年"
+          ]
+        }
+      ],
+      "effects": [
+        "-"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1367-najera",
+      "year": 1367,
+      "zh": "納赫拉",
+      "trigger": "castile 內戰且黑太子在吉耶納",
+      "options": [
+        {
+          "zh": "干預",
+          "effects": [
+            "勝則親英"
+          ]
+        },
+        {
+          "zh": "不干涉",
+          "effects": [
+            "Trastámara 上台"
+          ]
+        }
+      ],
+      "effects": [
+        "flag castile_lean=france"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1369-bertrand",
+      "year": 1369,
+      "zh": "避免會戰的戰略",
+      "trigger": "DIGUESCLIN 為元帥",
+      "options": [
+        {
+          "zh": "france 的 MIL-SIG 成本 -20%",
+          "effects": [
+            "8 季"
+          ]
+        }
+      ],
+      "effects": [
+        "-"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1372-larochelle",
+      "year": 1372,
+      "zh": "拉羅謝爾海戰",
+      "trigger": "castile 存在且 sea_control>0.5",
+      "options": [
+        {
+          "zh": "海權翻轉",
+          "effects": [
+            "海權翻轉"
+          ]
+        },
+        {
+          "zh": "英方跨海失敗檢定 ×2",
+          "effects": [
+            "4 季"
+          ]
+        }
+      ],
+      "effects": [
+        "flag sea_castile=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1377-charles6",
+      "year": 1377,
+      "zh": "幼王與攝政",
+      "trigger": "france 双王相繼死",
+      "options": [
+        {
+          "zh": "攝政開始",
+          "effects": [
+            "攝政開始"
+          ]
+        },
+        {
+          "zh": "legitimacy -5",
+          "effects": [
+            "legitimacy -5"
+          ]
+        }
+      ],
+      "effects": [
+        "flag regency=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1378-schism",
+      "year": 1378,
+      "zh": "教會大分裂",
+      "trigger": "papal 存在",
+      "options": [
+        {
+          "zh": "兩個教廷",
+          "effects": [
+            "兩個教廷"
+          ]
+        },
+        {
+          "zh": "DIP-MED 效果減半至 1417",
+          "effects": [
+            "DIP-MED 效果減半至 1417"
+          ]
+        },
+        {
+          "zh": "英方得羅馬系加成",
+          "effects": [
+            "英方得羅馬系加成"
+          ]
+        }
+      ],
+      "effects": [
+        "flag schism=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1381-peasants",
+      "year": 1381,
+      "zh": "瓦特·泰勒起義",
+      "trigger": "england tax>=14",
+      "options": [
+        {
+          "zh": "LONDON order -18",
+          "effects": [
+            "LONDON order -18"
+          ]
+        },
+        {
+          "zh": "讓步或鎮壓",
+          "effects": [
+            "讓步或鎮壓"
+          ]
+        }
+      ],
+      "effects": [
+        "-"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1382-roosebeke",
+      "year": 1382,
+      "zh": "羅塞貝克",
+      "trigger": "flanders unrest>=60",
+      "options": [
+        {
+          "zh": "法軍干涉：公社失敗 → overlord 確立、trade -0.1",
+          "effects": [
+            "法軍干涉：公社失敗 → overlord 確立、trade -0.1"
+          ]
+        }
+      ],
+      "effects": [
+        "-"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1389-depression",
+      "year": 1387,
+      "zh": "經濟衰退",
+      "trigger": "trade_income 連續 4 季下降",
+      "options": [
+        {
+          "zh": "trade_income ×0.8",
+          "effects": [
+            "6 季"
+          ]
+        }
+      ],
+      "effects": [
+        "-"
+      ],
+      "hist": "自身知識(中)"
+    },
+    {
+      "id": "E-1392-insanity",
+      "year": 1392,
+      "zh": "瘋狂王",
+      "trigger": "CHARLES6 即位且 year>=1392",
+      "options": [
+        {
+          "zh": "legitimacy -10、每季 order -1、STR-SOW 可對攝政使用",
+          "effects": [
+            "legitimacy -10、每季 order -1、STR-SOW 可對攝政使用"
+          ]
+        }
+      ],
+      "effects": [
+        "flag insane_king=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1407-orleans",
+      "year": 1407,
+      "zh": "奧爾蒙的路易被刺",
+      "trigger": "burgundy 與 orleans 派同城",
+      "options": [
+        {
+          "zh": "rel -30、內戰旗標、france AP -1",
+          "effects": [
+            "4 季"
+          ]
+        }
+      ],
+      "effects": [
+        "flag civil_war=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1413-cabochiens",
+      "year": 1413,
+      "zh": "卡博尚起義",
+      "trigger": "PARIS 由勃艮第派控制",
+      "options": [
+        {
+          "zh": "PARIS order -12、unrest +15",
+          "effects": [
+            "PARIS order -12、unrest +15"
+          ]
+        }
+      ],
+      "effects": [
+        "-"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1413-henry5",
+      "year": 1413,
+      "zh": "亨利五世即位",
+      "trigger": "england 君主死亡且繼承者=HENRY5",
+      "options": [
+        {
+          "zh": "prestige +8、legitimacy +5、loyalty +3 全體",
+          "effects": [
+            "prestige +8、legitimacy +5、loyalty +3 全體"
+          ]
+        }
+      ],
+      "effects": [
+        "-"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1415-harfleur",
+      "year": 1415,
+      "zh": "圍攻哈弗勒爾",
+      "trigger": "英軍包圍 HARFLEUR",
+      "options": [
+        {
+          "zh": "疫病檢定：圍軍 -8%",
+          "effects": [
+            "疫病檢定：圍軍 -8%"
+          ]
+        },
+        {
+          "zh": "陷落則英方得諾曼第門戶",
+          "effects": [
+            "陷落則英方得諾曼第門戶"
+          ]
+        }
+      ],
+      "effects": [
+        "flag harfleur_england=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1415-agincourt",
+      "year": 1415,
+      "zh": "阿金庫爾",
+      "trigger": "英軍北撤且法軍攔截",
+      "options": [
+        {
+          "zh": "地形 mud＋狹窄正面",
+          "effects": [
+            "地形 mud＋狹窄正面"
+          ]
+        },
+        {
+          "zh": "france levy 上限 -15%",
+          "effects": [
+            "12 季"
+          ]
+        }
+      ],
+      "effects": [
+        "flag agincourt=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1417-normandy",
+      "year": 1417,
+      "zh": "逐城征服諾曼第",
+      "trigger": "英方控制 HARFLEUR 與 CAEN",
+      "options": [
+        {
+          "zh": "英方 MIL-SIG 在諾曼第 -2 AP",
+          "effects": [
+            "英方 MIL-SIG 在諾曼第 -2 AP"
+          ]
+        }
+      ],
+      "effects": [
+        "-"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1418-paris",
+      "year": 1418,
+      "zh": "勃艮第奪巴黎",
+      "trigger": "burgundy 與 france 交戰且 PARIS 屬 france",
+      "options": [
+        {
+          "zh": "france 遷都 BOURGES",
+          "effects": [
+            "france 遷都 BOURGES"
+          ]
+        },
+        {
+          "zh": "legitimacy -5",
+          "effects": [
+            "legitimacy -5"
+          ]
+        }
+      ],
+      "effects": [
+        "flag paris_burgundy=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1419-montereau",
+      "year": 1419,
+      "zh": "蒙特羅之橋",
+      "trigger": "burgundy 與 france 會談於 MONTEREAU",
+      "options": [
+        {
+          "zh": "無畏約翰被刺",
+          "effects": [
+            "rel -50"
+          ]
+        },
+        {
+          "zh": "調查選項",
+          "effects": [
+            "burgundy prestige -5"
+          ]
+        }
+      ],
+      "effects": [
+        "flag john_fearless_dead=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1420-troyes",
+      "year": 1420,
+      "zh": "特魯瓦條約",
+      "trigger": "英方控制 NORMANDY 與 PARIS",
+      "options": [
+        {
+          "zh": "接受",
+          "effects": [
+            "france legitimacy -20、停戰 12 季"
+          ]
+        },
+        {
+          "zh": "拒絕",
+          "effects": [
+            "內戰、英方 claim"
+          ]
+        }
+      ],
+      "effects": [
+        "flag troyes=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1422-dual-monarchy",
+      "year": 1422,
+      "zh": "雙王政",
+      "trigger": "HENRY5 與 CHARLES6 皆死",
+      "options": [
+        {
+          "zh": "england AP -1、legitimacy -5",
+          "effects": [
+            "貝德福德攝政"
+          ]
+        }
+      ],
+      "effects": [
+        "flag dual_monarchy=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1424-verneuil",
+      "year": 1424,
+      "zh": "韋納伊（第二阿金庫爾）",
+      "trigger": "蘇格蘭遠征軍在場且與英軍交戰",
+      "options": [
+        {
+          "zh": "蘇軍指揮官陣亡",
+          "effects": [
+            "蘇軍指揮官陣亡"
+          ]
+        },
+        {
+          "zh": "scotland prestige -8",
+          "effects": [
+            "scotland prestige -8"
+          ]
+        }
+      ],
+      "effects": [
+        "-"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1428-orleans",
+      "year": 1428,
+      "zh": "奧爾良之圍",
+      "trigger": "scenario=1429 或 ORLEANS 被圍",
+      "options": [
+        {
+          "zh": "ORLEANS invested",
+          "effects": [
+            "ORLEANS invested"
+          ]
+        },
+        {
+          "zh": "12 季內失守則 france legitimacy -15 且 T_limit -12",
+          "effects": [
+            "12 季內失守則 france legitimacy -15 且 T_limit -12"
+          ]
+        }
+      ],
+      "effects": [
+        "flag orleans_siege=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1429-joan-arrive",
+      "year": 1429,
+      "zh": "聖女抵達希農",
+      "trigger": "joan_chain=armed 且 france 未加冕",
+      "options": [
+        {
+          "zh": "接見並給兵",
+          "effects": [
+            "接見並給兵"
+          ]
+        },
+        {
+          "zh": "試探後使用",
+          "effects": [
+            "loyalty 檢定"
+          ]
+        },
+        {
+          "zh": "拒絕",
+          "effects": [
+            "拒絕"
+          ]
+        }
+      ],
+      "effects": [
+        "flag joan=1"
+      ],
+      "hist": "史實+分歧"
+    },
+    {
+      "id": "E-1429-liberation",
+      "year": 1429,
+      "zh": "奧爾良解圍",
+      "trigger": "orleans_siege=1 且圍軍被擊退",
+      "options": [
+        {
+          "zh": "france legitimacy +12、全圖法軍 morale +6、解鎖 E-1429-reims",
+          "effects": [
+            "france legitimacy +12、全圖法軍 morale +6、解鎖 E-1429-reims"
+          ]
+        }
+      ],
+      "effects": [
+        "-"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1429-reims",
+      "year": 1429,
+      "zh": "蘭斯加冕",
+      "trigger": "解圍後 12 季內且可到達 REIMS",
+      "options": [
+        {
+          "zh": "MIL-CRN：legitimacy +20、DIP-* 效果 +5",
+          "effects": [
+            "MIL-CRN：legitimacy +20、DIP-* 效果 +5"
+          ]
+        }
+      ],
+      "effects": [
+        "flag crowned=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1430-capture",
+      "year": 1430,
+      "zh": "貢比涅：聖女被俘",
+      "trigger": "joan=1 且與勃艮第軍隊相鄰",
+      "options": [
+        {
+          "zh": "贖回",
+          "effects": [
+            "coin 400"
+          ]
+        },
+        {
+          "zh": "交換",
+          "effects": [
+            "交換"
+          ]
+        },
+        {
+          "zh": "放棄",
+          "effects": [
+            "joan_survives=off"
+          ]
+        }
+      ],
+      "effects": [
+        "flag joan_captured=1"
+      ],
+      "hist": "史實+分歧"
+    },
+    {
+      "id": "E-1431-martyrdom",
+      "year": 1431,
+      "zh": "魯昂火刑",
+      "trigger": "joan_captured=1 且未贖回",
+      "options": [
+        {
+          "zh": "france legitimacy +8、england war_weariness +5",
+          "effects": [
+            "france legitimacy +8、england war_weariness +5"
+          ]
+        }
+      ],
+      "effects": [
+        "flag joan_martyr=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1435-arras",
+      "year": 1435,
+      "zh": "阿拉斯條約",
+      "trigger": "burgundy prestige>=60 且 england war_weariness>=55",
+      "options": [
+        {
+          "zh": "勃艮第倒向法",
+          "effects": [
+            "rel +40、england legitimacy -10"
+          ]
+        },
+        {
+          "zh": "英方加價 600 金延後 8 季",
+          "effects": [
+            "英方加價 600 金延後 8 季"
+          ]
+        }
+      ],
+      "effects": [
+        "flag arras=1"
+      ],
+      "hist": "史實+分歧"
+    },
+    {
+      "id": "E-1436-artillery",
+      "year": 1436,
+      "zh": "布拉爾兄弟的火砲",
+      "trigger": "foundry>=1 且 year>=1436",
+      "options": [
+        {
+          "zh": "era_mod 22→36、bombard 徵募上限 ×1.5",
+          "effects": [
+            "era_mod 22→36、bombard 徵募上限 ×1.5"
+          ]
+        }
+      ],
+      "effects": [
+        "flag artillery_reform=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1439-francsarchers",
+      "year": 1439,
+      "zh": "法蘭克弓箭手與常備稅",
+      "trigger": "france 控制 >= 8 據點",
+      "options": [
+        {
+          "zh": "解鎖 francs-archer",
+          "effects": [
+            "mov 3"
+          ]
+        },
+        {
+          "zh": "tax 免擲定但 unrest +5",
+          "effects": [
+            "tax 免擲定但 unrest +5"
+          ]
+        }
+      ],
+      "effects": [
+        "-"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1440-praguerie",
+      "year": 1440,
+      "zh": "布拉格裡叛亂",
+      "trigger": "france legitimacy<55",
+      "options": [
+        {
+          "zh": "兩城 unrest +20",
+          "effects": [
+            "兩城 unrest +20"
+          ]
+        },
+        {
+          "zh": "PER-RAN 可提前安撫",
+          "effects": [
+            "PER-RAN 可提前安撫"
+          ]
+        }
+      ],
+      "effects": [
+        "-"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1444-tours-truce",
+      "year": 1444,
+      "zh": "圖爾停戰",
+      "trigger": "雙方 war_weariness>=65",
+      "options": [
+        {
+          "zh": "停戰 16 季＋曼恩歸法",
+          "effects": [
+            "停戰 16 季＋曼恩歸法"
+          ]
+        },
+        {
+          "zh": "england legitimacy -5",
+          "effects": [
+            "england legitimacy -5"
+          ]
+        },
+        {
+          "zh": "破棄者 prestige -8",
+          "effects": [
+            "破棄者 prestige -8"
+          ]
+        }
+      ],
+      "effects": [
+        "flag tours_truce=1"
+      ],
+      "hist": "史實"
+    },
+    {
+      "id": "E-1453-castillon",
+      "year": 1453,
+      "zh": "卡斯蒂永",
+      "trigger": "france foundry>=1 且Castillon 被圍",
+      "options": [
+        {
+          "zh": "最後會戰",
+          "effects": [
+            "field_earthwork＋handgunner"
+          ]
+        },
+        {
+          "zh": "英敗則吉耶納淪陷路徑開啟",
+          "effects": [
+            "英敗則吉耶納淪陷路徑開啟"
+          ]
+        }
+      ],
+      "effects": [
+        "flag castillon=1"
+      ],
+      "hist": "史實"
+    }
+  ]
+}

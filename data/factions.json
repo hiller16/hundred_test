@@ -1,0 +1,171 @@
+{
+  "note": "《百合與雄獅》勢力表（設計依據见 docs/design/01、02、06、10）。playable=可玩。",
+  "factions": [
+    {
+      "id": "england",
+      "zh": "英格蘭王國",
+      "en": "Kingdom of England",
+      "playable": true,
+      "color": "#8c2f2f",
+      "emblem": "lion3",
+      "group": "claimant",
+      "victory": "ENG_CLAIM",
+      "personality": {
+        "aggression": 0.75,
+        "caution": 0.35,
+        "greed": 0.55,
+        "pride": 0.6
+      }
+    },
+    {
+      "id": "france",
+      "zh": "法蘭西王國",
+      "en": "Kingdom of France",
+      "playable": true,
+      "color": "#2f4a8c",
+      "emblem": "lys",
+      "group": "incumbent",
+      "victory": "FRA_RECONQUEST",
+      "personality": {
+        "aggression": 0.55,
+        "caution": 0.55,
+        "greed": 0.4,
+        "pride": 0.75
+      }
+    },
+    {
+      "id": "burgundy",
+      "zh": "勃艮第公爵國",
+      "en": "Duchy of Burgundy",
+      "playable": true,
+      "color": "#6b1f33",
+      "emblem": "bend",
+      "group": "balancer",
+      "victory": "BUR_ARBITER",
+      "personality": {
+        "aggression": 0.45,
+        "caution": 0.7,
+        "greed": 0.75,
+        "pride": 0.55
+      }
+    },
+    {
+      "id": "brittany",
+      "zh": "布列塔尼公爵國",
+      "en": "Duchy of Brittany",
+      "playable": true,
+      "color": "#5a3c6b",
+      "emblem": "ermine",
+      "group": "pendulant",
+      "victory": "BRI_SURVIVE",
+      "personality": {
+        "aggression": 0.35,
+        "caution": 0.65,
+        "greed": 0.4,
+        "pride": 0.45
+      }
+    },
+    {
+      "id": "scotland",
+      "zh": "蘇格蘭王國",
+      "en": "Kingdom of Scotland",
+      "playable": true,
+      "color": "#2f6b4a",
+      "emblem": "lionramp",
+      "group": "auld",
+      "victory": "SCO_INDEPENDENT",
+      "personality": {
+        "aggression": 0.65,
+        "caution": 0.4,
+        "greed": 0.3,
+        "pride": 0.5
+      }
+    },
+    {
+      "id": "castile",
+      "zh": "卡斯提爾王國",
+      "en": "Kingdom of Castile",
+      "playable": true,
+      "color": "#a86a1f",
+      "emblem": "castleq",
+      "group": "maritime",
+      "victory": "CAS_MARITIME",
+      "personality": {
+        "aggression": 0.55,
+        "caution": 0.5,
+        "greed": 0.6,
+        "pride": 0.45
+      }
+    },
+    {
+      "id": "flanders",
+      "zh": "弗蘭德斯公社",
+      "en": "Countdom of Flanders",
+      "playable": true,
+      "color": "#3f5668",
+      "emblem": "lionfl",
+      "group": "commune",
+      "victory": "FLA_CHARTER",
+      "personality": {
+        "aggression": 0.3,
+        "caution": 0.75,
+        "greed": 0.85,
+        "pride": 0.35
+      }
+    },
+    {
+      "id": "navarre",
+      "zh": "納瓦拉王國",
+      "en": "Kingdom of Navarre",
+      "playable": false,
+      "color": "#7a5c3b",
+      "emblem": "chain",
+      "group": "minor",
+      "victory": "NAF_SURVIVE",
+      "personality": {
+        "aggression": 0.4,
+        "caution": 0.6,
+        "greed": 0.55,
+        "pride": 0.4
+      }
+    },
+    {
+      "id": "aragon",
+      "zh": "阿拉貢王國",
+      "en": "Crown of Aragon",
+      "playable": false,
+      "color": "#9a4a1f",
+      "emblem": "bars",
+      "group": "minor",
+      "victory": "ARA_MEDITERRANEAN",
+      "personality": {
+        "aggression": 0.5,
+        "caution": 0.5,
+        "greed": 0.6,
+        "pride": 0.45
+      }
+    },
+    {
+      "id": "papal",
+      "zh": "亞維儂教廷",
+      "en": "Papacy (Avignon)",
+      "playable": false,
+      "color": "#4a4a55",
+      "emblem": "tiara",
+      "group": "curia",
+      "victory": "PAP_COURT",
+      "personality": null
+    },
+    {
+      "id": "wild",
+      "zh": "在野（無主）",
+      "en": "Wild / landless",
+      "playable": false,
+      "color": "#6b6b6b",
+      "emblem": "none",
+      "group": "pool",
+      "victory": "WILD_POOL",
+      "personality": null
+    }
+  ]
+}

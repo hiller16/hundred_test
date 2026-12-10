@@ -1,0 +1,2309 @@
+{
+  "note": "《百合與雄獅》據點表（91 個節點）。座標為工作值：只要求相對位置正確。座標來源：自身知識（中）；重要港口/戰場另見 docs/research/02。dur 由 60+8*fort 生成。neighbors 已由工具對稱化。",
+  "settlements": [
+    {
+      "id": "LONDON",
+      "zh": "倫敦",
+      "en": "London",
+      "kind": "capital",
+      "lat": 51.51,
+      "lon": -0.13,
+      "terrain": "plain",
+      "pop": 14000,
+      "devA": 35,
+      "devC": 95,
+      "order": 75,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 1,
+      "tags": [
+        "wool",
+        "banking",
+        "parliament_seat",
+        "maritime"
+      ],
+      "neighbors": [
+        "NORFOLK",
+        "OXFORD",
+        "SOUTHAMPTON",
+        "WINCHESTER",
+        "WINDSOR"
+      ]
+    },
+    {
+      "id": "WINCHESTER",
+      "zh": "溫徹斯特",
+      "en": "Winchester",
+      "kind": "city",
+      "lat": 51.06,
+      "lon": -1.31,
+      "terrain": "plain",
+      "pop": 5000,
+      "devA": 55,
+      "devC": 45,
+      "order": 75,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "wine"
+      ],
+      "neighbors": [
+        "GLOUCESTER",
+        "LONDON",
+        "SOUTHAMPTON"
+      ]
+    },
+    {
+      "id": "WINDSOR",
+      "zh": "溫莎",
+      "en": "Windsor",
+      "kind": "castle",
+      "lat": 51.48,
+      "lon": -0.61,
+      "terrain": "plain",
+      "pop": 1200,
+      "devA": 30,
+      "devC": 20,
+      "order": 85,
+      "fort": 4,
+      "dur": 92,
+      "harbor": 0,
+      "tags": [
+        "shrine"
+      ],
+      "neighbors": [
+        "LONDON",
+        "OXFORD"
+      ]
+    },
+    {
+      "id": "SOUTHAMPTON",
+      "zh": "南安普敦",
+      "en": "Southampton",
+      "kind": "port",
+      "lat": 50.9,
+      "lon": -1.4,
+      "terrain": "coast",
+      "pop": 3500,
+      "devA": 25,
+      "devC": 60,
+      "order": 75,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 1,
+      "tags": [
+        "maritime",
+        "shipbuilding"
+      ],
+      "neighbors": [
+        "LONDON",
+        "PLYMOUTH",
+        "WINCHESTER"
+      ]
+    },
+    {
+      "id": "PLYMOUTH",
+      "zh": "普利茅斯",
+      "en": "Plymouth",
+      "kind": "port",
+      "lat": 50.37,
+      "lon": -4.14,
+      "terrain": "coast",
+      "pop": 2500,
+      "devA": 20,
+      "devC": 45,
+      "order": 70,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 1,
+      "tags": [
+        "maritime",
+        "privateers"
+      ],
+      "neighbors": [
+        "BRISTOL",
+        "SOUTHAMPTON"
+      ]
+    },
+    {
+      "id": "BRISTOL",
+      "zh": "布里斯托",
+      "en": "Bristol",
+      "kind": "port",
+      "lat": 51.45,
+      "lon": -2.59,
+      "terrain": "coast",
+      "pop": 5000,
+      "devA": 30,
+      "devC": 70,
+      "order": 75,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 1,
+      "tags": [
+        "wine",
+        "maritime"
+      ],
+      "neighbors": [
+        "GLOUCESTER",
+        "PLYMOUTH"
+      ]
+    },
+    {
+      "id": "GLOUCESTER",
+      "zh": "格洛斯特",
+      "en": "Gloucester",
+      "kind": "city",
+      "lat": 51.86,
+      "lon": -2.24,
+      "terrain": "hill",
+      "pop": 3200,
+      "devA": 50,
+      "devC": 45,
+      "order": 70,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "cattle",
+        "march"
+      ],
+      "neighbors": [
+        "BRISTOL",
+        "HEREFORD",
+        "OXFORD",
+        "WINCHESTER",
+        "CHESTER"
+      ]
+    },
+    {
+      "id": "OXFORD",
+      "zh": "牛津",
+      "en": "Oxford",
+      "kind": "city",
+      "lat": 51.75,
+      "lon": -1.26,
+      "terrain": "plain",
+      "pop": 3800,
+      "devA": 55,
+      "devC": 45,
+      "order": 80,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "university"
+      ],
+      "neighbors": [
+        "GLOUCESTER",
+        "LONDON",
+        "NOTTINGHAM",
+        "WINDSOR"
+      ]
+    },
+    {
+      "id": "HEREFORD",
+      "zh": "赫里福德",
+      "en": "Hereford",
+      "kind": "city",
+      "lat": 52.06,
+      "lon": -2.72,
+      "terrain": "hill",
+      "pop": 2600,
+      "devA": 45,
+      "devC": 35,
+      "order": 65,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "march",
+        "longbow"
+      ],
+      "neighbors": [
+        "CHESTER",
+        "GLOUCESTER"
+      ]
+    },
+    {
+      "id": "CHESTER",
+      "zh": "切斯特",
+      "en": "Chester",
+      "kind": "fort",
+      "lat": 53.19,
+      "lon": -2.89,
+      "terrain": "plain",
+      "pop": 3000,
+      "devA": 45,
+      "devC": 55,
+      "order": 70,
+      "fort": 4,
+      "dur": 92,
+      "harbor": 1,
+      "tags": [
+        "march",
+        "maritime"
+      ],
+      "neighbors": [
+        "GLOUCESTER",
+        "HEREFORD",
+        "YORK"
+      ]
+    },
+    {
+      "id": "NOTTINGHAM",
+      "zh": "諾丁罕",
+      "en": "Nottingham",
+      "kind": "castle",
+      "lat": 52.95,
+      "lon": -1.15,
+      "terrain": "plain",
+      "pop": 2800,
+      "devA": 50,
+      "devC": 40,
+      "order": 70,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "forest",
+        "longbow"
+      ],
+      "neighbors": [
+        "NORFOLK",
+        "OXFORD",
+        "YORK"
+      ]
+    },
+    {
+      "id": "NORFOLK",
+      "zh": "諾福克（諾威奇）",
+      "en": "Norfolk (Norwich)",
+      "kind": "port",
+      "lat": 52.63,
+      "lon": 1.3,
+      "terrain": "plain",
+      "pop": 4200,
+      "devA": 65,
+      "devC": 65,
+      "order": 75,
+      "fort": 1,
+      "dur": 68,
+      "harbor": 1,
+      "tags": [
+        "wool",
+        "maritime"
+      ],
+      "neighbors": [
+        "LONDON",
+        "NOTTINGHAM"
+      ]
+    },
+    {
+      "id": "YORK",
+      "zh": "約克",
+      "en": "York",
+      "kind": "capital",
+      "lat": 53.96,
+      "lon": -1.08,
+      "terrain": "plain",
+      "pop": 6000,
+      "devA": 60,
+      "devC": 50,
+      "order": 70,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "wool",
+        "parliament_seat"
+      ],
+      "neighbors": [
+        "CHESTER",
+        "NEWCASTLE",
+        "NOTTINGHAM"
+      ]
+    },
+    {
+      "id": "NEWCASTLE",
+      "zh": "紐卡斯爾",
+      "en": "Newcastle upon Tyne",
+      "kind": "port",
+      "lat": 54.97,
+      "lon": -1.61,
+      "terrain": "coast",
+      "pop": 3000,
+      "devA": 35,
+      "devC": 45,
+      "order": 65,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 1,
+      "tags": [
+        "coal",
+        "maritime",
+        "march"
+      ],
+      "neighbors": [
+        "BERWICK",
+        "CARLISLE",
+        "YORK"
+      ]
+    },
+    {
+      "id": "CARLISLE",
+      "zh": "卡萊爾",
+      "en": "Carlisle",
+      "kind": "city",
+      "lat": 54.89,
+      "lon": -2.94,
+      "terrain": "hill",
+      "pop": 2000,
+      "devA": 35,
+      "devC": 30,
+      "order": 60,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "march"
+      ],
+      "neighbors": [
+        "GLASGOW",
+        "NEWCASTLE"
+      ]
+    },
+    {
+      "id": "BERWICK",
+      "zh": "貝里克",
+      "en": "Berwick-upon-Tweed",
+      "kind": "fort",
+      "lat": 55.77,
+      "lon": -2.01,
+      "terrain": "coast",
+      "pop": 1800,
+      "devA": 30,
+      "devC": 35,
+      "order": 55,
+      "fort": 5,
+      "dur": 100,
+      "harbor": 1,
+      "tags": [
+        "march",
+        "maritime"
+      ],
+      "neighbors": [
+        "DUNBAR",
+        "NEWCASTLE"
+      ]
+    },
+    {
+      "id": "DUNBAR",
+      "zh": "鄧巴",
+      "en": "Dunbar",
+      "kind": "castle",
+      "lat": 56,
+      "lon": -2.52,
+      "terrain": "coast",
+      "pop": 1200,
+      "devA": 35,
+      "devC": 25,
+      "order": 60,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 1,
+      "tags": [
+        "march"
+      ],
+      "neighbors": [
+        "BERWICK",
+        "EDINBURGH"
+      ]
+    },
+    {
+      "id": "EDINBURGH",
+      "zh": "愛丁堡",
+      "en": "Edinburgh",
+      "kind": "capital",
+      "lat": 55.95,
+      "lon": -3.19,
+      "terrain": "coast",
+      "pop": 4000,
+      "devA": 40,
+      "devC": 50,
+      "order": 70,
+      "fort": 4,
+      "dur": 92,
+      "harbor": 1,
+      "tags": [
+        "maritime",
+        "parliament_seat"
+      ],
+      "neighbors": [
+        "DUNBAR",
+        "PERTH",
+        "STIRLING"
+      ]
+    },
+    {
+      "id": "STIRLING",
+      "zh": "斯特靈",
+      "en": "Stirling",
+      "kind": "castle",
+      "lat": 56.12,
+      "lon": -3.94,
+      "terrain": "hill",
+      "pop": 1800,
+      "devA": 45,
+      "devC": 30,
+      "order": 70,
+      "fort": 5,
+      "dur": 100,
+      "harbor": 0,
+      "tags": [
+        "shrine"
+      ],
+      "neighbors": [
+        "EDINBURGH",
+        "GLASGOW",
+        "PERTH"
+      ]
+    },
+    {
+      "id": "PERTH",
+      "zh": "珀斯",
+      "en": "Perth",
+      "kind": "city",
+      "lat": 56.4,
+      "lon": -3.43,
+      "terrain": "plain",
+      "pop": 2200,
+      "devA": 50,
+      "devC": 35,
+      "order": 65,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "river"
+      ],
+      "neighbors": [
+        "ABERDEEN",
+        "EDINBURGH",
+        "INVERNESS",
+        "STIRLING"
+      ]
+    },
+    {
+      "id": "ABERDEEN",
+      "zh": "亞伯丁",
+      "en": "Aberdeen",
+      "kind": "port",
+      "lat": 57.15,
+      "lon": -2.09,
+      "terrain": "coast",
+      "pop": 2500,
+      "devA": 45,
+      "devC": 45,
+      "order": 65,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 1,
+      "tags": [
+        "maritime",
+        "granite"
+      ],
+      "neighbors": [
+        "INVERNESS",
+        "PERTH"
+      ]
+    },
+    {
+      "id": "INVERNESS",
+      "zh": "因弗內斯",
+      "en": "Inverness",
+      "kind": "town",
+      "lat": 57.48,
+      "lon": -4.22,
+      "terrain": "hill",
+      "pop": 900,
+      "devA": 25,
+      "devC": 20,
+      "order": 55,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "highland"
+      ],
+      "neighbors": [
+        "ABERDEEN",
+        "PERTH"
+      ]
+    },
+    {
+      "id": "GLASGOW",
+      "zh": "格拉斯哥",
+      "en": "Glasgow",
+      "kind": "city",
+      "lat": 55.86,
+      "lon": -4.25,
+      "terrain": "plain",
+      "pop": 3200,
+      "devA": 45,
+      "devC": 50,
+      "order": 65,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "university",
+        "river"
+      ],
+      "neighbors": [
+        "CARLISLE",
+        "STIRLING"
+      ]
+    },
+    {
+      "id": "CALAIS",
+      "zh": "加萊",
+      "en": "Calais",
+      "kind": "port",
+      "lat": 50.95,
+      "lon": 1.85,
+      "terrain": "coast",
+      "pop": 6000,
+      "devA": 15,
+      "devC": 80,
+      "order": 70,
+      "fort": 5,
+      "dur": 100,
+      "harbor": 1,
+      "tags": [
+        "wool",
+        "maritime",
+        "staple"
+      ],
+      "neighbors": [
+        "BOULOGNE",
+        "GUIINES",
+        "SAINTOMER"
+      ]
+    },
+    {
+      "id": "GUIINES",
+      "zh": "吉斯內斯",
+      "en": "Guînes",
+      "kind": "castle",
+      "lat": 50.87,
+      "lon": 1.92,
+      "terrain": "plain",
+      "pop": 900,
+      "devA": 35,
+      "devC": 20,
+      "order": 60,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "march"
+      ],
+      "neighbors": [
+        "BOULOGNE",
+        "CALAIS"
+      ]
+    },
+    {
+      "id": "BOULOGNE",
+      "zh": "布洛涅",
+      "en": "Boulogne",
+      "kind": "port",
+      "lat": 50.72,
+      "lon": 1.61,
+      "terrain": "coast",
+      "pop": 3000,
+      "devA": 30,
+      "devC": 55,
+      "order": 65,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 1,
+      "tags": [
+        "maritime",
+        "privateers"
+      ],
+      "neighbors": [
+        "ARRAS",
+        "CALAIS",
+        "GUIINES",
+        "SAINTOMER",
+        "ABBEVILLE"
+      ]
+    },
+    {
+      "id": "SAINTOMER",
+      "zh": "聖奧梅爾",
+      "en": "Saint-Omer",
+      "kind": "city",
+      "lat": 50.75,
+      "lon": 2.26,
+      "terrain": "plain",
+      "pop": 2600,
+      "devA": 45,
+      "devC": 50,
+      "order": 60,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "cloth"
+      ],
+      "neighbors": [
+        "ARRAS",
+        "BOULOGNE",
+        "CALAIS",
+        "YPRES",
+        "ABBEVILLE"
+      ]
+    },
+    {
+      "id": "SLUIS",
+      "zh": "斯呂斯",
+      "en": "Sluis",
+      "kind": "port",
+      "lat": 51.36,
+      "lon": 3.4,
+      "terrain": "coast",
+      "pop": 2000,
+      "devA": 20,
+      "devC": 60,
+      "order": 60,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 1,
+      "tags": [
+        "maritime",
+        "wool"
+      ],
+      "neighbors": [
+        "BRUGES",
+        "GHENT"
+      ]
+    },
+    {
+      "id": "BRUGES",
+      "zh": "布魯日",
+      "en": "Bruges",
+      "kind": "port",
+      "lat": 51.21,
+      "lon": 3.22,
+      "terrain": "coast",
+      "pop": 9000,
+      "devA": 20,
+      "devC": 95,
+      "order": 70,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 1,
+      "tags": [
+        "wool",
+        "banking",
+        "maritime"
+      ],
+      "neighbors": [
+        "GHENT",
+        "SLUIS",
+        "YPRES"
+      ]
+    },
+    {
+      "id": "GHENT",
+      "zh": "根特",
+      "en": "Ghent",
+      "kind": "city",
+      "lat": 51.05,
+      "lon": 3.72,
+      "terrain": "plain",
+      "pop": 8000,
+      "devA": 45,
+      "devC": 85,
+      "order": 55,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "cloth",
+        "commune",
+        "wool"
+      ],
+      "neighbors": [
+        "BRUGES",
+        "LILLE",
+        "SLUIS",
+        "YPRES"
+      ]
+    },
+    {
+      "id": "YPRES",
+      "zh": "伊普爾",
+      "en": "Ypres",
+      "kind": "city",
+      "lat": 50.85,
+      "lon": 2.89,
+      "terrain": "plain",
+      "pop": 5000,
+      "devA": 40,
+      "devC": 70,
+      "order": 60,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "cloth",
+        "commune"
+      ],
+      "neighbors": [
+        "BRUGES",
+        "GHENT",
+        "LILLE",
+        "SAINTOMER"
+      ]
+    },
+    {
+      "id": "LILLE",
+      "zh": "里耳",
+      "en": "Lille",
+      "kind": "capital",
+      "lat": 50.63,
+      "lon": 3.06,
+      "terrain": "plain",
+      "pop": 5500,
+      "devA": 40,
+      "devC": 75,
+      "order": 65,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "cloth",
+        "commune"
+      ],
+      "neighbors": [
+        "ARRAS",
+        "CAMBRAI",
+        "GHENT",
+        "YPRES"
+      ]
+    },
+    {
+      "id": "AMIENS",
+      "zh": "亞眠",
+      "en": "Amiens",
+      "kind": "capital",
+      "lat": 49.89,
+      "lon": 2.3,
+      "terrain": "plain",
+      "pop": 7000,
+      "devA": 65,
+      "devC": 60,
+      "order": 70,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "cloth",
+        "grain"
+      ],
+      "neighbors": [
+        "ABBEVILLE",
+        "ARRAS",
+        "ROUEN",
+        "SAINTDENIS"
+      ]
+    },
+    {
+      "id": "ABBEVILLE",
+      "zh": "阿布維爾",
+      "en": "Abbeville",
+      "kind": "port",
+      "lat": 50.11,
+      "lon": 1.83,
+      "terrain": "river",
+      "pop": 3000,
+      "devA": 40,
+      "devC": 45,
+      "order": 65,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 1,
+      "tags": [
+        "river",
+        "wool"
+      ],
+      "neighbors": [
+        "AMIENS",
+        "BOULOGNE",
+        "SAINTOMER"
+      ]
+    },
+    {
+      "id": "SAINTQUENTIN",
+      "zh": "聖康坦",
+      "en": "Saint-Quentin",
+      "kind": "fort",
+      "lat": 49.85,
+      "lon": 3.29,
+      "terrain": "plain",
+      "pop": 3200,
+      "devA": 50,
+      "devC": 45,
+      "order": 65,
+      "fort": 4,
+      "dur": 92,
+      "harbor": 0,
+      "tags": [
+        "river",
+        "march"
+      ],
+      "neighbors": [
+        "ARRAS",
+        "CAMBRAI",
+        "REIMS"
+      ]
+    },
+    {
+      "id": "CAMBRAI",
+      "zh": "康布雷",
+      "en": "Cambrai",
+      "kind": "city",
+      "lat": 50.18,
+      "lon": 3.24,
+      "terrain": "plain",
+      "pop": 3400,
+      "devA": 55,
+      "devC": 50,
+      "order": 65,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "cloth"
+      ],
+      "neighbors": [
+        "ARRAS",
+        "LILLE",
+        "SAINTQUENTIN"
+      ]
+    },
+    {
+      "id": "ARRAS",
+      "zh": "阿拉斯",
+      "en": "Arras",
+      "kind": "city",
+      "lat": 50.29,
+      "lon": 2.78,
+      "terrain": "plain",
+      "pop": 4200,
+      "devA": 50,
+      "devC": 60,
+      "order": 60,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "law",
+        "commune",
+        "march"
+      ],
+      "neighbors": [
+        "AMIENS",
+        "BOULOGNE",
+        "CAMBRAI",
+        "LILLE",
+        "SAINTOMER",
+        "SAINTQUENTIN"
+      ]
+    },
+    {
+      "id": "PARIS",
+      "zh": "巴黎",
+      "en": "Paris",
+      "kind": "capital",
+      "lat": 48.86,
+      "lon": 2.35,
+      "terrain": "plain",
+      "pop": 28000,
+      "devA": 60,
+      "devC": 90,
+      "order": 65,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "university",
+        "banking",
+        "parliament_seat",
+        "grain"
+      ],
+      "neighbors": [
+        "CHARTRES",
+        "EVREUX",
+        "MONTEREAU",
+        "ORLEANS",
+        "REIMS",
+        "SAINTDENIS"
+      ]
+    },
+    {
+      "id": "SAINTDENIS",
+      "zh": "聖但尼",
+      "en": "Saint-Denis",
+      "kind": "abbey",
+      "lat": 48.94,
+      "lon": 2.36,
+      "terrain": "plain",
+      "pop": 1500,
+      "devA": 40,
+      "devC": 30,
+      "order": 75,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "shrine",
+        "royal_abbey"
+      ],
+      "neighbors": [
+        "AMIENS",
+        "PARIS",
+        "REIMS"
+      ]
+    },
+    {
+      "id": "REIMS",
+      "zh": "蘭斯",
+      "en": "Reims",
+      "kind": "capital",
+      "lat": 49.26,
+      "lon": 4.03,
+      "terrain": "plain",
+      "pop": 7000,
+      "devA": 60,
+      "devC": 60,
+      "order": 70,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "coronation",
+        "wine",
+        "shrine"
+      ],
+      "neighbors": [
+        "PARIS",
+        "SAINTDENIS",
+        "SAINTQUENTIN",
+        "SOISSONS",
+        "TROYES",
+        "LAON"
+      ]
+    },
+    {
+      "id": "SOISSONS",
+      "zh": "蘇瓦松",
+      "en": "Soissons",
+      "kind": "city",
+      "lat": 49.38,
+      "lon": 3.32,
+      "terrain": "plain",
+      "pop": 2600,
+      "devA": 55,
+      "devC": 40,
+      "order": 70,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "river",
+        "grain"
+      ],
+      "neighbors": [
+        "LAON",
+        "REIMS"
+      ]
+    },
+    {
+      "id": "LAON",
+      "zh": "拉翁",
+      "en": "Laon",
+      "kind": "city",
+      "lat": 49.56,
+      "lon": 3.62,
+      "terrain": "hill",
+      "pop": 2800,
+      "devA": 50,
+      "devC": 40,
+      "order": 70,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "grain"
+      ],
+      "neighbors": [
+        "REIMS",
+        "SOISSONS"
+      ]
+    },
+    {
+      "id": "TROYES",
+      "zh": "特魯瓦",
+      "en": "Troyes",
+      "kind": "city",
+      "lat": 48.3,
+      "lon": 4.08,
+      "terrain": "plain",
+      "pop": 4500,
+      "devA": 55,
+      "devC": 65,
+      "order": 70,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "fair",
+        "cloth",
+        "wine"
+      ],
+      "neighbors": [
+        "DIJON",
+        "MONTEREAU",
+        "REIMS"
+      ]
+    },
+    {
+      "id": "MONTEREAU",
+      "zh": "蒙托羅",
+      "en": "Montereau",
+      "kind": "town",
+      "lat": 48.38,
+      "lon": 2.95,
+      "terrain": "river",
+      "pop": 1100,
+      "devA": 40,
+      "devC": 30,
+      "order": 60,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "river",
+        "ford"
+      ],
+      "neighbors": [
+        "PARIS",
+        "TROYES"
+      ]
+    },
+    {
+      "id": "HARFLEUR",
+      "zh": "哈佛勒弗（感恩港）",
+      "en": "Le Havre de Grâce",
+      "kind": "port",
+      "lat": 49.49,
+      "lon": 0.11,
+      "terrain": "coast",
+      "pop": 2200,
+      "devA": 15,
+      "devC": 55,
+      "order": 60,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 1,
+      "tags": [
+        "maritime",
+        "shipbuilding"
+      ],
+      "neighbors": [
+        "ARQUES",
+        "ROUEN"
+      ]
+    },
+    {
+      "id": "ARQUES",
+      "zh": "阿爾克",
+      "en": "Arques",
+      "kind": "castle",
+      "lat": 49.8,
+      "lon": 1.19,
+      "terrain": "marsh",
+      "pop": 900,
+      "devA": 30,
+      "devC": 25,
+      "order": 60,
+      "fort": 4,
+      "dur": 92,
+      "harbor": 0,
+      "tags": [
+        "marsh"
+      ],
+      "neighbors": [
+        "HARFLEUR",
+        "ROUEN"
+      ]
+    },
+    {
+      "id": "ROUEN",
+      "zh": "魯昂",
+      "en": "Rouen",
+      "kind": "capital",
+      "lat": 49.44,
+      "lon": 1.1,
+      "terrain": "river",
+      "pop": 8000,
+      "devA": 60,
+      "devC": 85,
+      "order": 70,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "drapery",
+        "river",
+        "parliament_seat"
+      ],
+      "neighbors": [
+        "AMIENS",
+        "ARQUES",
+        "CAEN",
+        "EVREUX",
+        "HARFLEUR"
+      ]
+    },
+    {
+      "id": "EVREUX",
+      "zh": "埃夫勒",
+      "en": "Évreux",
+      "kind": "city",
+      "lat": 49.03,
+      "lon": 1.15,
+      "terrain": "plain",
+      "pop": 2800,
+      "devA": 55,
+      "devC": 45,
+      "order": 70,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "grain"
+      ],
+      "neighbors": [
+        "CAEN",
+        "DREUX",
+        "PARIS",
+        "ROUEN"
+      ]
+    },
+    {
+      "id": "CAEN",
+      "zh": "卡昂",
+      "en": "Caen",
+      "kind": "city",
+      "lat": 49.18,
+      "lon": -0.37,
+      "terrain": "plain",
+      "pop": 5000,
+      "devA": 60,
+      "devC": 55,
+      "order": 70,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "university",
+        "abbey",
+        "grain"
+      ],
+      "neighbors": [
+        "BAYEUX",
+        "EVREUX",
+        "ROUEN",
+        "STLO"
+      ]
+    },
+    {
+      "id": "BAYEUX",
+      "zh": "巴約",
+      "en": "Bayeux",
+      "kind": "city",
+      "lat": 49.28,
+      "lon": -0.7,
+      "terrain": "plain",
+      "pop": 2600,
+      "devA": 60,
+      "devC": 40,
+      "order": 70,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "tapestry",
+        "agriculture"
+      ],
+      "neighbors": [
+        "CAEN",
+        "STLO"
+      ]
+    },
+    {
+      "id": "STLO",
+      "zh": "聖洛",
+      "en": "Saint-Lô",
+      "kind": "town",
+      "lat": 49.05,
+      "lon": -1.09,
+      "terrain": "bocage",
+      "pop": 1800,
+      "devA": 50,
+      "devC": 30,
+      "order": 60,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "bocage",
+        "horse"
+      ],
+      "neighbors": [
+        "BAYEUX",
+        "CAEN",
+        "COUTANCES",
+        "MONTSAINTMICHEL",
+        "NANTES"
+      ]
+    },
+    {
+      "id": "COUTANCES",
+      "zh": "庫唐斯",
+      "en": "Coutances",
+      "kind": "city",
+      "lat": 49.04,
+      "lon": -1.44,
+      "terrain": "bocage",
+      "pop": 2400,
+      "devA": 50,
+      "devC": 35,
+      "order": 65,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "bocage",
+        "shrine"
+      ],
+      "neighbors": [
+        "CHERBOURG",
+        "MONTSAINTMICHEL",
+        "STLO"
+      ]
+    },
+    {
+      "id": "CHERBOURG",
+      "zh": "謝爾堡",
+      "en": "Cherbourg",
+      "kind": "port",
+      "lat": 49.64,
+      "lon": -1.62,
+      "terrain": "coast",
+      "pop": 2000,
+      "devA": 25,
+      "devC": 45,
+      "order": 60,
+      "fort": 4,
+      "dur": 92,
+      "harbor": 1,
+      "tags": [
+        "maritime",
+        "fortress"
+      ],
+      "neighbors": [
+        "COUTANCES"
+      ]
+    },
+    {
+      "id": "MONTSAINTMICHEL",
+      "zh": "聖米歇爾山",
+      "en": "Mont-Saint-Michel",
+      "kind": "castle",
+      "lat": 48.64,
+      "lon": -1.51,
+      "terrain": "marsh",
+      "pop": 400,
+      "devA": 15,
+      "devC": 15,
+      "order": 80,
+      "fort": 5,
+      "dur": 100,
+      "harbor": 0,
+      "tags": [
+        "shrine",
+        "marvel"
+      ],
+      "neighbors": [
+        "COUTANCES",
+        "NANTES",
+        "STLO"
+      ]
+    },
+    {
+      "id": "ORLEANS",
+      "zh": "奧爾良",
+      "en": "Orléans",
+      "kind": "capital",
+      "lat": 47.9,
+      "lon": 1.9,
+      "terrain": "river",
+      "pop": 11000,
+      "devA": 60,
+      "devC": 70,
+      "order": 70,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "river",
+        "university",
+        "grain",
+        "bridge"
+      ],
+      "neighbors": [
+        "BOURGES",
+        "CHARTRES",
+        "JARGEAU",
+        "MEUNG",
+        "PARIS",
+        "TOURS"
+      ]
+    },
+    {
+      "id": "JARGEAU",
+      "zh": "雅爾若",
+      "en": "Jargeau",
+      "kind": "town",
+      "lat": 47.82,
+      "lon": 2.19,
+      "terrain": "river",
+      "pop": 900,
+      "devA": 50,
+      "devC": 25,
+      "order": 60,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "river",
+        "bridge"
+      ],
+      "neighbors": [
+        "MEUNG",
+        "ORLEANS"
+      ]
+    },
+    {
+      "id": "MEUNG",
+      "zh": "勒芒（米恩）",
+      "en": "Meung-sur-Loire",
+      "kind": "castle",
+      "lat": 47.82,
+      "lon": 1.67,
+      "terrain": "river",
+      "pop": 1000,
+      "devA": 50,
+      "devC": 30,
+      "order": 60,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "river",
+        "bridge"
+      ],
+      "neighbors": [
+        "BOURGES",
+        "JARGEAU",
+        "ORLEANS"
+      ]
+    },
+    {
+      "id": "CHARTRES",
+      "zh": "沙托魯",
+      "en": "Chartres",
+      "kind": "city",
+      "lat": 48.45,
+      "lon": 1.49,
+      "terrain": "plain",
+      "pop": 5000,
+      "devA": 70,
+      "devC": 55,
+      "order": 75,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "grain",
+        "shrine"
+      ],
+      "neighbors": [
+        "DREUX",
+        "ORLEANS",
+        "PARIS",
+        "TOURS"
+      ]
+    },
+    {
+      "id": "DREUX",
+      "zh": "德勒",
+      "en": "Dreux",
+      "kind": "castle",
+      "lat": 48.73,
+      "lon": 1.37,
+      "terrain": "plain",
+      "pop": 1600,
+      "devA": 50,
+      "devC": 30,
+      "order": 70,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "march",
+        "river"
+      ],
+      "neighbors": [
+        "CHARTRES",
+        "EVREUX",
+        "TOURS"
+      ]
+    },
+    {
+      "id": "BOURGES",
+      "zh": "布爾日",
+      "en": "Bourges",
+      "kind": "capital",
+      "lat": 47.08,
+      "lon": 2.4,
+      "terrain": "plain",
+      "pop": 8000,
+      "devA": 60,
+      "devC": 65,
+      "order": 70,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "royal_seat",
+        "printing",
+        "iron"
+      ],
+      "neighbors": [
+        "LIMOGES",
+        "MEUNG",
+        "NEVERS",
+        "ORLEANS",
+        "POITIERS"
+      ]
+    },
+    {
+      "id": "NANTES",
+      "zh": "南特",
+      "en": "Nantes",
+      "kind": "capital",
+      "lat": 47.22,
+      "lon": -1.55,
+      "terrain": "river",
+      "pop": 7000,
+      "devA": 55,
+      "devC": 70,
+      "order": 70,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 1,
+      "tags": [
+        "river",
+        "maritime",
+        "wine"
+      ],
+      "neighbors": [
+        "LA ROCHELLE",
+        "MONTSAINTMICHEL",
+        "RENNES",
+        "STLO",
+        "VANNES",
+        "POITIERS"
+      ]
+    },
+    {
+      "id": "RENNES",
+      "zh": "雷恩",
+      "en": "Rennes",
+      "kind": "capital",
+      "lat": 48.11,
+      "lon": -1.68,
+      "terrain": "plain",
+      "pop": 6000,
+      "devA": 60,
+      "devC": 55,
+      "order": 75,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "parliament_seat",
+        "university"
+      ],
+      "neighbors": [
+        "GUINGAMP",
+        "NANTES",
+        "SAINTMALO",
+        "VANNES"
+      ]
+    },
+    {
+      "id": "VANNES",
+      "zh": "瓦納",
+      "en": "Vannes",
+      "kind": "city",
+      "lat": 47.66,
+      "lon": -2.76,
+      "terrain": "coast",
+      "pop": 3000,
+      "devA": 45,
+      "devC": 45,
+      "order": 65,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 1,
+      "tags": [
+        "maritime",
+        "port"
+      ],
+      "neighbors": [
+        "GUINGAMP",
+        "NANTES",
+        "RENNES"
+      ]
+    },
+    {
+      "id": "SAINTMALO",
+      "zh": "聖馬洛",
+      "en": "Saint-Malo",
+      "kind": "port",
+      "lat": 48.65,
+      "lon": -2.02,
+      "terrain": "coast",
+      "pop": 2500,
+      "devA": 20,
+      "devC": 60,
+      "order": 70,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 1,
+      "tags": [
+        "maritime",
+        "privateers"
+      ],
+      "neighbors": [
+        "GUINGAMP",
+        "RENNES"
+      ]
+    },
+    {
+      "id": "GUINGAMP",
+      "zh": "甘岡",
+      "en": "Guingamp",
+      "kind": "town",
+      "lat": 48.56,
+      "lon": -3.15,
+      "terrain": "hill",
+      "pop": 1600,
+      "devA": 40,
+      "devC": 30,
+      "order": 65,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "hill",
+        "forest"
+      ],
+      "neighbors": [
+        "BREST",
+        "RENNES",
+        "SAINTMALO",
+        "VANNES"
+      ]
+    },
+    {
+      "id": "BREST",
+      "zh": "布雷斯特",
+      "en": "Brest",
+      "kind": "port",
+      "lat": 48.39,
+      "lon": -4.49,
+      "terrain": "coast",
+      "pop": 2000,
+      "devA": 20,
+      "devC": 40,
+      "order": 65,
+      "fort": 4,
+      "dur": 92,
+      "harbor": 1,
+      "tags": [
+        "maritime",
+        "fortress"
+      ],
+      "neighbors": [
+        "GUINGAMP"
+      ]
+    },
+    {
+      "id": "LA ROCHELLE",
+      "zh": "拉羅謝爾",
+      "en": "La Rochelle",
+      "kind": "port",
+      "lat": 46.16,
+      "lon": -1.15,
+      "terrain": "coast",
+      "pop": 6000,
+      "devA": 20,
+      "devC": 80,
+      "order": 70,
+      "fort": 4,
+      "dur": 92,
+      "harbor": 1,
+      "tags": [
+        "wine",
+        "maritime",
+        "commune"
+      ],
+      "neighbors": [
+        "BORDEAUX",
+        "NANTES",
+        "POITIERS"
+      ]
+    },
+    {
+      "id": "POITIERS",
+      "zh": "普瓦捷",
+      "en": "Poitiers",
+      "kind": "capital",
+      "lat": 46.58,
+      "lon": 0.34,
+      "terrain": "plain",
+      "pop": 7000,
+      "devA": 65,
+      "devC": 60,
+      "order": 70,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "university",
+        "grain",
+        "river"
+      ],
+      "neighbors": [
+        "BOURGES",
+        "LA ROCHELLE",
+        "LIMOGES",
+        "NANTES"
+      ]
+    },
+    {
+      "id": "LIMOGES",
+      "zh": "利摩日",
+      "en": "Limoges",
+      "kind": "city",
+      "lat": 45.83,
+      "lon": 1.26,
+      "terrain": "hill",
+      "pop": 4500,
+      "devA": 50,
+      "devC": 55,
+      "order": 65,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "porcelain",
+        "iron",
+        "march"
+      ],
+      "neighbors": [
+        "ANGOULEME",
+        "BOURGES",
+        "PERIGUEUX",
+        "POITIERS"
+      ]
+    },
+    {
+      "id": "ANGOULEME",
+      "zh": "安古蘭",
+      "en": "Angoulême",
+      "kind": "city",
+      "lat": 45.65,
+      "lon": 0.16,
+      "terrain": "river",
+      "pop": 3000,
+      "devA": 55,
+      "devC": 45,
+      "order": 65,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "wine",
+        "river"
+      ],
+      "neighbors": [
+        "BORDEAUX",
+        "LIMOGES",
+        "PERIGUEUX"
+      ]
+    },
+    {
+      "id": "PERIGUEUX",
+      "zh": "佩里格",
+      "en": "Périgueux",
+      "kind": "city",
+      "lat": 45.18,
+      "lon": 0.72,
+      "terrain": "hill",
+      "pop": 2600,
+      "devA": 50,
+      "devC": 40,
+      "order": 60,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "river",
+        "fortress"
+      ],
+      "neighbors": [
+        "AGEN",
+        "ANGOULEME",
+        "BORDEAUX",
+        "LIMOGES"
+      ]
+    },
+    {
+      "id": "BORDEAUX",
+      "zh": "波爾多",
+      "en": "Bordeaux",
+      "kind": "capital",
+      "lat": 44.84,
+      "lon": -0.58,
+      "terrain": "river",
+      "pop": 14000,
+      "devA": 45,
+      "devC": 95,
+      "order": 70,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 1,
+      "tags": [
+        "wine",
+        "maritime",
+        "banking",
+        "parliament_seat"
+      ],
+      "neighbors": [
+        "AGEN",
+        "ANGOULEME",
+        "LA ROCHELLE",
+        "PERIGUEUX"
+      ]
+    },
+    {
+      "id": "AGEN",
+      "zh": "阿讓",
+      "en": "Agen",
+      "kind": "city",
+      "lat": 44.2,
+      "lon": 0.62,
+      "terrain": "river",
+      "pop": 3200,
+      "devA": 60,
+      "devC": 45,
+      "order": 65,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "plum",
+        "river",
+        "bridge"
+      ],
+      "neighbors": [
+        "BAYONNE",
+        "BORDEAUX",
+        "PERIGUEUX",
+        "TOULOUSE"
+      ]
+    },
+    {
+      "id": "BAYONNE",
+      "zh": "巴約納",
+      "en": "Bayonne",
+      "kind": "port",
+      "lat": 43.49,
+      "lon": -1.48,
+      "terrain": "coast",
+      "pop": 3000,
+      "devA": 35,
+      "devC": 55,
+      "order": 65,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 1,
+      "tags": [
+        "maritime",
+        "border"
+      ],
+      "neighbors": [
+        "AGEN",
+        "SANTSEBASTIAN",
+        "SJPP"
+      ]
+    },
+    {
+      "id": "TOURS",
+      "zh": "圖爾",
+      "en": "Tours",
+      "kind": "city",
+      "lat": 47.39,
+      "lon": 0.69,
+      "terrain": "river",
+      "pop": 6000,
+      "devA": 65,
+      "devC": 60,
+      "order": 75,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "river",
+        "silk",
+        "royal_seat"
+      ],
+      "neighbors": [
+        "CHARTRES",
+        "DREUX",
+        "ORLEANS"
+      ]
+    },
+    {
+      "id": "DIJON",
+      "zh": "第戎",
+      "en": "Dijon",
+      "kind": "capital",
+      "lat": 47.32,
+      "lon": 5.04,
+      "terrain": "plain",
+      "pop": 6000,
+      "devA": 55,
+      "devC": 65,
+      "order": 75,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "capital_seat",
+        "wine",
+        "law"
+      ],
+      "neighbors": [
+        "BESANCON",
+        "GRAY",
+        "NEVERS",
+        "SALINS",
+        "TROYES"
+      ]
+    },
+    {
+      "id": "SALINS",
+      "zh": "索蘭",
+      "en": "Salins-les-Bains",
+      "kind": "town",
+      "lat": 47.01,
+      "lon": 6.09,
+      "terrain": "hill",
+      "pop": 1400,
+      "devA": 25,
+      "devC": 50,
+      "order": 65,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "salt"
+      ],
+      "neighbors": [
+        "BESANCON",
+        "DIJON",
+        "GRAY"
+      ]
+    },
+    {
+      "id": "GRAY",
+      "zh": "格雷",
+      "en": "Gray",
+      "kind": "castle",
+      "lat": 47.44,
+      "lon": 5.59,
+      "terrain": "river",
+      "pop": 1600,
+      "devA": 40,
+      "devC": 35,
+      "order": 65,
+      "fort": 4,
+      "dur": 92,
+      "harbor": 0,
+      "tags": [
+        "river",
+        "fortress"
+      ],
+      "neighbors": [
+        "BESANCON",
+        "DIJON",
+        "PONTARLIER",
+        "SALINS"
+      ]
+    },
+    {
+      "id": "BESANCON",
+      "zh": "貝桑松",
+      "en": "Besançon",
+      "kind": "capital",
+      "lat": 47.24,
+      "lon": 6.02,
+      "terrain": "river",
+      "pop": 5000,
+      "devA": 45,
+      "devC": 60,
+      "order": 70,
+      "fort": 4,
+      "dur": 92,
+      "harbor": 0,
+      "tags": [
+        "university",
+        "river",
+        "capital_seat"
+      ],
+      "neighbors": [
+        "DIJON",
+        "GRAY",
+        "SALINS"
+      ]
+    },
+    {
+      "id": "PONTARLIER",
+      "zh": "蓬塔利耶",
+      "en": "Pontarlier",
+      "kind": "town",
+      "lat": 46.9,
+      "lon": 6.35,
+      "terrain": "hill",
+      "pop": 1100,
+      "devA": 25,
+      "devC": 35,
+      "order": 65,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "pass",
+        "jura"
+      ],
+      "neighbors": [
+        "GRAY"
+      ]
+    },
+    {
+      "id": "NEVERS",
+      "zh": "納韋爾",
+      "en": "Nevers",
+      "kind": "city",
+      "lat": 46.99,
+      "lon": 3.16,
+      "terrain": "river",
+      "pop": 3000,
+      "devA": 55,
+      "devC": 45,
+      "order": 70,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "river",
+        "iron"
+      ],
+      "neighbors": [
+        "BOURGES",
+        "DIJON",
+        "TOULOUSE"
+      ]
+    },
+    {
+      "id": "TOULOUSE",
+      "zh": "圖盧茲",
+      "en": "Toulouse",
+      "kind": "capital",
+      "lat": 43.6,
+      "lon": 1.44,
+      "terrain": "plain",
+      "pop": 9000,
+      "devA": 65,
+      "devC": 70,
+      "order": 60,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "pastoral",
+        "wine",
+        "parliament_seat"
+      ],
+      "neighbors": [
+        "AGEN",
+        "CARCASSONNE",
+        "MONTPELLIER",
+        "NEVERS"
+      ]
+    },
+    {
+      "id": "CARCASSONNE",
+      "zh": "卡爾卡松",
+      "en": "Carcassonne",
+      "kind": "fort",
+      "lat": 43.21,
+      "lon": 2.35,
+      "terrain": "plain",
+      "pop": 3000,
+      "devA": 50,
+      "devC": 40,
+      "order": 60,
+      "fort": 5,
+      "dur": 100,
+      "harbor": 0,
+      "tags": [
+        "border",
+        "fortress"
+      ],
+      "neighbors": [
+        "MONTPELLIER",
+        "TOULOUSE"
+      ]
+    },
+    {
+      "id": "MONTPELLIER",
+      "zh": "蒙彼利埃",
+      "en": "Montpellier",
+      "kind": "city",
+      "lat": 43.61,
+      "lon": 3.88,
+      "terrain": "plain",
+      "pop": 5000,
+      "devA": 50,
+      "devC": 70,
+      "order": 65,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "university",
+        "medicine"
+      ],
+      "neighbors": [
+        "AVIGNON",
+        "CARCASSONNE",
+        "TOULOUSE",
+        "MARSEILLE"
+      ]
+    },
+    {
+      "id": "AVIGNON",
+      "zh": "亞維儂",
+      "en": "Avignon",
+      "kind": "capital",
+      "lat": 43.95,
+      "lon": 4.81,
+      "terrain": "river",
+      "pop": 6000,
+      "devA": 45,
+      "devC": 70,
+      "order": 75,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "papal",
+        "banking",
+        "shrine"
+      ],
+      "neighbors": [
+        "MARSEILLE",
+        "MONTPELLIER"
+      ]
+    },
+    {
+      "id": "MARSEILLE",
+      "zh": "馬賽",
+      "en": "Marseille",
+      "kind": "port",
+      "lat": 43.3,
+      "lon": 5.37,
+      "terrain": "coast",
+      "pop": 7000,
+      "devA": 25,
+      "devC": 80,
+      "order": 60,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 1,
+      "tags": [
+        "maritime",
+        "port"
+      ],
+      "neighbors": [
+        "AVIGNON",
+        "MONTPELLIER"
+      ]
+    },
+    {
+      "id": "SANTSEBASTIAN",
+      "zh": "聖塞巴斯蒂安",
+      "en": "San Sebastián",
+      "kind": "port",
+      "lat": 43.32,
+      "lon": -1.98,
+      "terrain": "coast",
+      "pop": 2200,
+      "devA": 25,
+      "devC": 50,
+      "order": 65,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 1,
+      "tags": [
+        "maritime",
+        "wool"
+      ],
+      "neighbors": [
+        "BAYONNE",
+        "PAMPELUNE"
+      ]
+    },
+    {
+      "id": "PAMPELUNE",
+      "zh": "潘普洛納",
+      "en": "Pampelune",
+      "kind": "capital",
+      "lat": 42.82,
+      "lon": -1.64,
+      "terrain": "hill",
+      "pop": 3500,
+      "devA": 45,
+      "devC": 45,
+      "order": 70,
+      "fort": 3,
+      "dur": 84,
+      "harbor": 0,
+      "tags": [
+        "navarre_seat"
+      ],
+      "neighbors": [
+        "BURGOS",
+        "SANTSEBASTIAN",
+        "SJPP",
+        "VITORIA"
+      ]
+    },
+    {
+      "id": "SJPP",
+      "zh": "龍塞斯瓦爾斯",
+      "en": "Saint-Jean-Pied-de-Port",
+      "kind": "castle",
+      "lat": 43.16,
+      "lon": -1.24,
+      "terrain": "hill",
+      "pop": 700,
+      "devA": 25,
+      "devC": 20,
+      "order": 70,
+      "fort": 4,
+      "dur": 92,
+      "harbor": 0,
+      "tags": [
+        "pass",
+        "border"
+      ],
+      "neighbors": [
+        "BAYONNE",
+        "PAMPELUNE"
+      ]
+    },
+    {
+      "id": "BURGOS",
+      "zh": "布爾戈斯",
+      "en": "Burgos",
+      "kind": "capital",
+      "lat": 42.34,
+      "lon": -3.7,
+      "terrain": "plain",
+      "pop": 5000,
+      "devA": 60,
+      "devC": 55,
+      "order": 70,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "castile_seat",
+        "wool"
+      ],
+      "neighbors": [
+        "PAMPELUNE",
+        "VITORIA"
+      ]
+    },
+    {
+      "id": "VITORIA",
+      "zh": "維多利亞",
+      "en": "Vitoria",
+      "kind": "town",
+      "lat": 42.85,
+      "lon": -2.67,
+      "terrain": "plain",
+      "pop": 1800,
+      "devA": 45,
+      "devC": 35,
+      "order": 65,
+      "fort": 2,
+      "dur": 76,
+      "harbor": 0,
+      "tags": [
+        "wool",
+        "road"
+      ],
+      "neighbors": [
+        "BURGOS",
+        "PAMPELUNE"
+      ]
+    }
+  ]
+}
