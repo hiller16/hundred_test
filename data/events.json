@@ -239,7 +239,7 @@
       "id": "E-1356-poitiers",
       "year": 1356,
       "zh": "普瓦捷：法王被俘",
-      "trigger": "法王主力與黑太子在 POITIERS 一带交戰",
+      "trigger": "法王主力與黑太子在 POITIERS 一帶交戰",
       "options": [
         {
           "zh": "JOHN2 被俘→PER-RDM 流程",
@@ -431,7 +431,7 @@
       "id": "E-1377-charles6",
       "year": 1377,
       "zh": "幼王與攝政",
-      "trigger": "france 双王相繼死",
+      "trigger": "france 雙王相繼死",
       "options": [
         {
           "zh": "攝政開始",

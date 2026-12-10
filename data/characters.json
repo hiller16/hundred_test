@@ -796,7 +796,7 @@
       "home": "WINCHESTER",
       "seat": "",
       "level": 4,
-      "deeds": "理财大臣，贝德福德死後掌权",
+      "deeds": "理財大臣，貝德福德死後掌權",
       "era": "B",
       "notes": "",
       "port": {
@@ -848,7 +848,7 @@
       "home": "BORDEAUX",
       "seat": "",
       "level": 5,
-      "deeds": "1442 gascony 遠征司令，1444 死於贖金交渉",
+      "deeds": "1442 gascony 遠征司令，1444 死於贖金交涉",
       "era": "C",
       "notes": "",
       "port": {
@@ -1186,7 +1186,7 @@
     },
     {
       "id": "SUFFOLKW",
-      "zh": "萨福克伯爵威廉",
+      "zh": "薩福克伯爵威廉",
       "en": "William de la Pole, Earl of Suffolk",
       "historical": true,
       "faction": "england",
@@ -1239,7 +1239,7 @@
     },
     {
       "id": "SCALESB",
-      "zh": "斯卡莱斯勋爵托馬斯",
+      "zh": "斯卡萊斯勳爵托馬斯",
       "en": "Thomas de Scales, Baron Scales",
       "historical": true,
       "faction": "england",
@@ -1438,7 +1438,7 @@
     },
     {
       "id": "GOUGHM",
-      "zh": "马修·高夫爵士",
+      "zh": "馬修·高夫爵士",
       "en": "Sir Matthew Gough",
       "historical": true,
       "faction": "england",
@@ -1485,7 +1485,7 @@
     },
     {
       "id": "REMPTST",
-      "zh": "雷姆普斯顿爵士",
+      "zh": "雷姆普斯頓爵士",
       "en": "Sir Thomas Rempston",
       "historical": true,
       "faction": "england",
@@ -1628,7 +1628,7 @@
     },
     {
       "id": "ROBESSART",
-      "zh": "罗贝萨爾爵士",
+      "zh": "羅貝薩爾爵士",
       "en": "Sir Lewis Robessart",
       "historical": true,
       "faction": "england",
@@ -1659,7 +1659,7 @@
       "home": "CALAIS",
       "seat": "ROBESSART",
       "level": 3,
-      "deeds": "1429 魯弗莱戰役重傷致死",
+      "deeds": "1429 魯弗萊戰役重傷致死",
       "era": "C",
       "notes": "",
       "port": {
@@ -1828,7 +1828,7 @@
     },
     {
       "id": "MOHUNJ",
-      "zh": "莫恩勋爵約翰",
+      "zh": "莫恩勳爵約翰",
       "en": "John de Mohun, 2nd Baron Mohun",
       "historical": true,
       "faction": "england",
@@ -1875,7 +1875,7 @@
     },
     {
       "id": "COBHAMJ",
-      "zh": "科巴姆勋爵約翰",
+      "zh": "科巴姆勳爵約翰",
       "en": "John de Cobham, 3rd Baron Cobham",
       "historical": true,
       "faction": "england",
@@ -1905,7 +1905,7 @@
       "home": "WINCHESTER",
       "seat": "",
       "level": 3,
-      "deeds": "1340s 英吉利海峡與布列塔尼指揮官",
+      "deeds": "1340s 英吉利海峽與布列塔尼指揮官",
       "era": "A",
       "notes": "",
       "port": {
@@ -1922,7 +1922,7 @@
     },
     {
       "id": "MAYOWILL",
-      "zh": "梅休勋爵威廉",
+      "zh": "梅休勳爵威廉",
       "en": "William de May, Baron May",
       "historical": true,
       "faction": "england",
@@ -1963,7 +1963,7 @@
     },
     {
       "id": "PERROTY",
-      "zh": "佩罗特·德·杜兰",
+      "zh": "佩羅特·德·杜蘭",
       "en": "Perrot Degruson, captain of Bergerac",
       "historical": true,
       "faction": "england",
@@ -1993,7 +1993,7 @@
       "home": "PERIGUEUX",
       "seat": "",
       "level": 2,
-      "deeds": "1377 贝爾熱拉克夜袭的組織者",
+      "deeds": "1377 貝爾熱拉克夜襲的組織者",
       "era": "A",
       "notes": "",
       "port": {
@@ -2041,7 +2041,7 @@
       "home": "NORFOLK",
       "seat": "SUFFOLD",
       "level": 4,
-      "deeds": "1350s 摄政與羊毛税改革",
+      "deeds": "1350s 攝政與羊毛稅改革",
       "era": "A",
       "notes": "",
       "port": {
@@ -2058,7 +2058,7 @@
     },
     {
       "id": "NEVILLEH",
-      "zh": "內维爾勋爵亞歷山大",
+      "zh": "內維爾勳爵亞歷山大",
       "en": "Alexander Neville, Archbishop of York",
       "historical": true,
       "faction": "england",
@@ -2105,7 +2105,7 @@
     },
     {
       "id": "WYVILLJ",
-      "zh": "維維爾勋爵托马斯",
+      "zh": "維維爾勳爵托馬斯",
       "en": "Thomas Wyville, Baron Wyville",
       "historical": true,
       "faction": "england",
@@ -2129,7 +2129,7 @@
       "home": "OXFORD",
       "seat": "WYVILL",
       "level": 3,
-      "deeds": "1370s 對卡斯提爾與法蘭西的外交使节",
+      "deeds": "1370s 對卡斯提爾與法蘭西的外交使節",
       "era": "A",
       "notes": "",
       "port": {
@@ -2604,7 +2604,7 @@
       "home": "LILLE",
       "seat": "",
       "level": 6,
-      "deeds": "創金羊毛騎士團，低地文化的赞助者",
+      "deeds": "創金羊毛騎士團，低地文化的贊助者",
       "era": "C",
       "notes": "",
       "port": {
@@ -3001,7 +3001,7 @@
     },
     {
       "id": "BOCICAUJ",
-      "zh": "布锡科翁（J.）",
+      "zh": "布錫科翁（J.）",
       "en": "Jean II Le Maingre, dit Boucicaut",
       "historical": true,
       "faction": "france",
@@ -3131,7 +3131,7 @@
       "home": "PARIS",
       "seat": "MONTMORE",
       "level": 4,
-      "deeds": "1411 任元帥，1417 被英軍逐出諾曼第",
+      "deeds": "1411 任元帥，1417 被英軍逐齣諾曼第",
       "era": "B",
       "notes": "",
       "port": {
@@ -3237,7 +3237,7 @@
       "home": "BOURGES",
       "seat": "BERRYDU",
       "level": 5,
-      "deeds": "貝里公爵，藝術赞助者與調停人",
+      "deeds": "貝里公爵，藝術贊助者與調停人",
       "era": "A",
       "notes": "",
       "port": {
@@ -3342,7 +3342,7 @@
     },
     {
       "id": "BOUCICAUJ",
-      "zh": "儒弗鲁瓦·布锡科翁（J. le M.）",
+      "zh": "儒弗魯瓦·布錫科翁（J. le M.）",
       "en": "Jean Le Maingre",
       "historical": true,
       "faction": "france",
@@ -3572,7 +3572,7 @@
     },
     {
       "id": "BERTRGAT",
-      "zh": "蓋兰（贝特朗·卡特兰）",
+      "zh": "蓋蘭（貝特朗·卡特蘭）",
       "en": "Bertrand Catelan",
       "historical": true,
       "faction": "france",
@@ -3613,7 +3613,7 @@
     },
     {
       "id": "BOUCICAUI",
-      "zh": "布锡科翁（I. le M.）",
+      "zh": "布錫科翁（I. le M.）",
       "en": "Jean I Le Maingre",
       "historical": true,
       "faction": "france",
@@ -3754,7 +3754,7 @@
     },
     {
       "id": "LAVALGU",
-      "zh": "拉瓦爾勋爵（G. de）",
+      "zh": "拉瓦爾勳爵（G. de）",
       "en": "Guy XII de Laval",
       "historical": true,
       "faction": "france",
@@ -3801,7 +3801,7 @@
     },
     {
       "id": "POIXJ",
-      "zh": "瓦卢瓦的路易（Poix）",
+      "zh": "瓦盧瓦的路易（Poix）",
       "en": "Louis de Sancerre, Marshal of France",
       "historical": true,
       "faction": "france",
@@ -3937,7 +3937,7 @@
     },
     {
       "id": "CHERTONW",
-      "zh": "切爾頓勋爵",
+      "zh": "切爾頓勳爵",
       "en": "John Chedworth, treasurer of Calais",
       "historical": true,
       "faction": "england",
@@ -4031,7 +4031,7 @@
     },
     {
       "id": "BEAUCHJ",
-      "zh": "比夏姆勋爵約翰",
+      "zh": "比夏姆勳爵約翰",
       "en": "John Beauchamp of Holt",
       "historical": true,
       "faction": "england",
@@ -4079,7 +4079,7 @@
     },
     {
       "id": "BERGFORD",
-      "zh": "伯吉斯福德勋爵",
+      "zh": "伯吉斯福德勳爵",
       "en": "John Bergavenny, Baron Bergavenny",
       "historical": true,
       "faction": "england",
@@ -4120,7 +4120,7 @@
     },
     {
       "id": "HUNGERF",
-      "zh": "洪子奇勋爵",
+      "zh": "洪子奇勳爵",
       "en": "Walter Hungerford, Baron Hungerford",
       "historical": true,
       "faction": "england",
@@ -4161,7 +4161,7 @@
     },
     {
       "id": "CAMOISJ",
-      "zh": "卡莫伊斯勋爵",
+      "zh": "卡莫伊斯勳爵",
       "en": "John Camoys, Baron Camoys",
       "historical": true,
       "faction": "england",
@@ -4273,7 +4273,7 @@
       "home": "TOULOUSE",
       "seat": "SORZCAST",
       "level": 2,
-      "deeds": "吉耶納邊境的傭兵隊長出身",
+      "deeds": "吉耶納邊境的傭兵隊長齣身",
       "era": "C",
       "notes": "",
       "port": {
@@ -4331,7 +4331,7 @@
     },
     {
       "id": "FITSRICH",
-      "zh": "菲茨阿兰（R）",
+      "zh": "菲茨阿蘭（R）",
       "en": "John FitzAlan, Baron Arundel",
       "historical": true,
       "faction": "england",
@@ -4414,7 +4414,7 @@
     },
     {
       "id": "STAFFO",
-      "zh": "斯塔福德勋爵（H）",
+      "zh": "斯塔福德勳爵（H）",
       "en": "Hugh Stafford, Baron Stafford",
       "historical": true,
       "faction": "england",
@@ -4998,7 +4998,7 @@
     },
     {
       "id": "XAINTR",
-      "zh": "赞特雷耶斯（P. de）",
+      "zh": "贊特雷耶斯（P. de）",
       "en": "Poton de Xaintrailles",
       "historical": true,
       "faction": "france",
@@ -5046,7 +5046,7 @@
     },
     {
       "id": "GSALL",
-      "zh": "萨illana? — see notes",
+      "zh": "薩illana? — see notes",
       "en": "Gérard de Roussillon? — see notes",
       "historical": true,
       "faction": "france",
@@ -5615,7 +5615,7 @@
     },
     {
       "id": "ROBERTIII",
-      "zh": "罗伯特三世",
+      "zh": "羅伯特三世",
       "en": "Robert III of Scotland",
       "historical": true,
       "faction": "scotland",
@@ -5750,7 +5750,7 @@
       "home": "EDINBURGH",
       "seat": "",
       "level": 6,
-      "deeds": "被俘 18 年後回國集權，1437 遇弑",
+      "deeds": "被俘 18 年後回國集權，1437 遇弒",
       "era": "C",
       "notes": "",
       "port": {
@@ -5803,7 +5803,7 @@
       "home": "LA ROCHELLE",
       "seat": "STJOHN",
       "level": 4,
-      "deeds": "詹姆斯遇弑後攝政",
+      "deeds": "詹姆斯遇弒後攝政",
       "era": "C",
       "notes": "",
       "port": {
@@ -5850,7 +5850,7 @@
       "home": "STIRLING",
       "seat": "FALKLAND",
       "level": 4,
-      "deeds": "1437 弑君叛亂的主謀",
+      "deeds": "1437 弒君叛亂的主謀",
       "era": "C",
       "notes": "",
       "port": {
@@ -5867,7 +5867,7 @@
     },
     {
       "id": "LORNJOH",
-      "zh": "約翰·麦克唐纳（Lord of the Isles）",
+      "zh": "約翰·麥克唐納（Lord of the Isles）",
       "en": "John McDonald, Lord of the Isles",
       "historical": true,
       "faction": "scotland",
@@ -6342,7 +6342,7 @@
     },
     {
       "id": "BLANCHE2",
-      "zh": "納瓦拉的布兰卡",
+      "zh": "納瓦拉的布蘭卡",
       "en": "Blanche I of Navarre",
       "historical": true,
       "faction": "navarre",
@@ -7357,7 +7357,7 @@
       "home": "ORLEANS",
       "seat": "",
       "level": 2,
-      "deeds": "奧爾良家的成員，迪努瓦的出身來源",
+      "deeds": "奧爾良家的成員，迪努瓦的齣身來源",
       "era": "C",
       "notes": "",
       "port": {
@@ -7859,7 +7859,7 @@
     },
     {
       "id": "COUCYE",
-      "zh": "庫西勋爵昂格拉斯七世",
+      "zh": "庫西勳爵昂格拉斯七世",
       "en": "Enguerrand VII de Coucy",
       "historical": true,
       "faction": "france",
@@ -8340,7 +8340,7 @@
       "home": "REIMS",
       "seat": "",
       "level": 3,
-      "deeds": "1429 解奧爾良之圍並护送國王至蘭斯加冕",
+      "deeds": "1429 解奧爾良之圍並護送國王至蘭斯加冕",
       "era": "C",
       "notes": "事件鏈 E-1429-joan-arrive 的對象",
       "port": {
@@ -8507,7 +8507,7 @@
     },
     {
       "id": "GAUCHERV",
-      "zh": "沙蒂永勋爵戈歇六世",
+      "zh": "沙蒂永勳爵戈歇六世",
       "en": "Gaucher VI de Châtillon",
       "historical": true,
       "faction": "france",
@@ -8636,7 +8636,7 @@
       "home": "YORK",
       "seat": "LANCAST",
       "level": 5,
-      "deeds": "克雷西與加萊的實際指揮、吉耶納统帥",
+      "deeds": "克雷西與加萊的實際指揮、吉耶納統帥",
       "era": "A",
       "notes": "",
       "port": {
@@ -8737,7 +8737,7 @@
       "home": "WINCHESTER",
       "seat": "WINCHB",
       "level": 5,
-      "deeds": "1337–46 摄政與税制的設計者",
+      "deeds": "1337–46 攝政與稅制的設計者",
       "era": "A",
       "notes": "",
       "port": {
@@ -8754,7 +8754,7 @@
     },
     {
       "id": "EDINGTO",
-      "zh": "温徹斯特主教威廉·艾丁顿",
+      "zh": "溫徹斯特主教威廉·艾丁頓",
       "en": "William Edington, Bishop of Winchester",
       "historical": true,
       "faction": "england",
@@ -8785,7 +8785,7 @@
       "home": "WINCHESTER",
       "seat": "WINCHB",
       "level": 4,
-      "deeds": "1345 起主持王室财政與羊毛贷款",
+      "deeds": "1345 起主持王室財政與羊毛貸款",
       "era": "A",
       "notes": "",
       "port": {
@@ -8833,7 +8833,7 @@
       "home": "CHESTER",
       "seat": "DENBIGH",
       "level": 3,
-      "deeds": "威爾士贵族，随愛德华三世征戰",
+      "deeds": "威爾士貴族，隨愛德華三世征戰",
       "era": "B",
       "notes": "",
       "port": {
@@ -8956,7 +8956,7 @@
     },
     {
       "id": "JOANBUR",
-      "zh": "勃艮第女伯爵琼三世",
+      "zh": "勃艮第女伯爵瓊三世",
       "en": "Joan III, Countess of Burgundy",
       "historical": true,
       "faction": "burgundy",
@@ -8992,7 +8992,7 @@
       "home": "DIJON",
       "seat": "",
       "level": 6,
-      "deeds": "把自由伯國带入勃艮第家的女伯爵",
+      "deeds": "把自由伯國帶入勃艮第家的女伯爵",
       "era": "A",
       "notes": "",
       "port": {
@@ -9045,7 +9045,7 @@
       "home": "SAINTOMER",
       "seat": "",
       "level": 4,
-      "deeds": "1346 克雷西指挥法军左翼陣亡",
+      "deeds": "1346 克雷西指揮法軍左翼陣亡",
       "era": "A",
       "notes": "",
       "port": {
@@ -9062,7 +9062,7 @@
     },
     {
       "id": "MARGFR1",
-      "zh": "法蘭西的玛格丽特（佛兰德斯摄政）",
+      "zh": "法蘭西的瑪格麗特（佛蘭德斯攝政）",
       "en": "Margaret of France, Regent of Flanders",
       "historical": true,
       "faction": "flanders",
@@ -9098,7 +9098,7 @@
       "home": "LILLE",
       "seat": "",
       "level": 6,
-      "deeds": "幼子路易一世摄政，周旋于根特與法王之間",
+      "deeds": "幼子路易一世攝政，周旋于根特與法王之間",
       "era": "A",
       "notes": "",
       "port": {
@@ -9164,7 +9164,7 @@
     },
     {
       "id": "JUANNU",
-      "zh": "拉罗伯爵胡安·努涅斯",
+      "zh": "拉羅伯爵胡安·努涅斯",
       "en": "Juan Núñez III de Lara, Lord of Lara",
       "historical": true,
       "faction": "castile",
@@ -9195,7 +9195,7 @@
       "home": "VITORIA",
       "seat": "",
       "level": 5,
-      "deeds": "卡斯提爾反對派贵族的首領",
+      "deeds": "卡斯提爾反對派貴族的首領",
       "era": "A",
       "notes": "",
       "port": {
@@ -9212,7 +9212,7 @@
     },
     {
       "id": "PHILIII",
-      "zh": "纳瓦拉王腓力三世",
+      "zh": "納瓦拉王腓力三世",
       "en": "Philip III of Navarre",
       "historical": true,
       "faction": "navarre",
@@ -9248,7 +9248,7 @@
       "home": "PAMPELUNE",
       "seat": "PAMPPEL",
       "level": 6,
-      "deeds": "以埃夫勒系入主纳瓦拉",
+      "deeds": "以埃夫勒系入主納瓦拉",
       "era": "A",
       "notes": "",
       "port": {
@@ -9265,7 +9265,7 @@
     },
     {
       "id": "JOANNAV",
-      "zh": "纳瓦拉女王胡安娜二世",
+      "zh": "納瓦拉女王胡安娜二世",
       "en": "Joanna II of Navarre",
       "historical": true,
       "faction": "navarre",
@@ -9301,7 +9301,7 @@
       "home": "PAMPELUNE",
       "seat": "PAMPPEL",
       "level": 6,
-      "deeds": "在英法之間维持纳瓦拉的王位",
+      "deeds": "在英法之間維持納瓦拉的王位",
       "era": "A",
       "notes": "",
       "port": {
@@ -9350,7 +9350,7 @@
       "home": "MONTPELLIER",
       "seat": "",
       "level": 6,
-      "deeds": "吞並马略卡，與法蘭西—卡斯提爾周旋",
+      "deeds": "吞並馬略卡，與法蘭西—卡斯提爾周旋",
       "era": "A",
       "notes": "",
       "port": {
@@ -9367,7 +9367,7 @@
     },
     {
       "id": "BENEDIX",
-      "zh": "教宗本笃十二世",
+      "zh": "教宗本篤十二世",
       "en": "Benedict XII, pope",
       "historical": true,
       "faction": "papal",
@@ -9398,7 +9398,7 @@
       "home": "AVIGNON",
       "seat": "",
       "level": 6,
-      "deeds": "改革修會與教廷账目",
+      "deeds": "改革修會與教廷帳目",
       "era": "A",
       "notes": "",
       "port": {
@@ -9415,7 +9415,7 @@
     },
     {
       "id": "CLEMVI",
-      "zh": "教宗克莱孟六世",
+      "zh": "教宗克萊孟六世",
       "en": "Clement VI, pope",
       "historical": true,
       "faction": "papal",
@@ -9447,7 +9447,7 @@
       "home": "AVIGNON",
       "seat": "",
       "level": 6,
-      "deeds": "购置亞维農，批驳开戰理由",
+      "deeds": "購置亞維農，批駁開戰理由",
       "era": "A",
       "notes": "",
       "port": {
@@ -9464,7 +9464,7 @@
     },
     {
       "id": "ANDRMOR",
-      "zh": "苏格兰护國安德鲁·莫瑞",
+      "zh": "蘇格蘭護國安德魯·莫瑞",
       "en": "Andrew Moray of Bothwell, Guardian of Scotland",
       "historical": true,
       "faction": "scotland",
@@ -9495,7 +9495,7 @@
       "home": "EDINBURGH",
       "seat": "",
       "level": 5,
-      "deeds": "哈利顿山與斯坦霍普的胜將，1338 去世",
+      "deeds": "哈利頓山與斯坦霍普的胜將，1338 去世",
       "era": "A",
       "notes": "",
       "port": {
@@ -9512,7 +9512,7 @@
     },
     {
       "id": "STEWROB2",
-      "zh": "苏格兰大司马罗伯特·斯圖亞特",
+      "zh": "蘇格蘭大司馬羅伯特·斯圖亞特",
       "en": "Robert the Steward of Scotland",
       "historical": true,
       "faction": "scotland",
@@ -9596,7 +9596,7 @@
       "home": "NANTES",
       "seat": "",
       "level": 4,
-      "deeds": "1341 起爭夺布列塔尼，1345 病死獄中",
+      "deeds": "1341 起爭奪布列塔尼，1345 病死獄中",
       "era": "A",
       "notes": "",
       "port": {
@@ -9613,7 +9613,7 @@
     },
     {
       "id": "JOANFLAM",
-      "zh": "火焰琼",
+      "zh": "火焰瓊",
       "en": "Joanna \"la Flamme\" de Montfort",
       "historical": true,
       "faction": "brittany",
@@ -9649,7 +9649,7 @@
       "home": "NANTES",
       "seat": "",
       "level": 4,
-      "deeds": "1345 守埃內邦城，激励蒙福爾派",
+      "deeds": "1345 守埃內邦城，激勵蒙福爾派",
       "era": "A",
       "notes": "",
       "port": {
@@ -9666,7 +9666,7 @@
     },
     {
       "id": "CHARBLIS",
-      "zh": "夏爾（布卢瓦）",
+      "zh": "夏爾（布盧瓦）",
       "en": "Charles of Blois, Duke of Brittany",
       "historical": true,
       "faction": "brittany",
@@ -9720,7 +9720,7 @@
     },
     {
       "id": "JOANBLIS",
-      "zh": "布列塔尼女公爵琼（德洛瓦）",
+      "zh": "布列塔尼女公爵瓊（德洛瓦）",
       "en": "Joanna of Drogo, Duchess of Brittany",
       "historical": true,
       "faction": "brittany",
@@ -9751,7 +9751,7 @@
       "home": "RENNES",
       "seat": "",
       "level": 6,
-      "deeds": "以潘西厄特系宣称布列塔尼",
+      "deeds": "以潘西厄特系宣稱布列塔尼",
       "era": "A",
       "notes": "",
       "port": {
@@ -9768,7 +9768,7 @@
     },
     {
       "id": "EUSTACHE2",
-      "zh": "吉斯內斯勋爵尤斯塔什三世",
+      "zh": "吉斯內斯勳爵尤斯塔什三世",
       "en": "Eustache III, lord of Guînes",
       "historical": true,
       "faction": "flanders",
@@ -9816,7 +9816,7 @@
     },
     {
       "id": "BOHUNH2",
-      "zh": "赫里福德伯爵漢弗莱·德·波虹",
+      "zh": "赫里福德伯爵漢弗萊·德·波虹",
       "en": "Humphrey de Bohun, Earl of Hereford",
       "historical": true,
       "faction": "england",
@@ -9847,7 +9847,7 @@
       "home": "HEREFORD",
       "seat": "",
       "level": 5,
-      "deeds": "邊区贵族，1340 年代主持苏格兰戰線",
+      "deeds": "邊區貴族，1340 年代主持蘇格蘭戰線",
       "era": "A",
       "notes": "",
       "port": {
@@ -9864,7 +9864,7 @@
     },
     {
       "id": "AUBETER",
-      "zh": "贝里大法官巴纳贝·德奧贝爾",
+      "zh": "貝里大法官巴納貝·德奧貝爾",
       "en": "Barnabé d'Aubeterre, seneschal of Berry",
       "historical": true,
       "faction": "france",
@@ -9895,7 +9895,7 @@
       "home": "BOURGES",
       "seat": "",
       "level": 3,
-      "deeds": "卢瓦爾以南的行政長官",
+      "deeds": "盧瓦爾以南的行政長官",
       "era": "B",
       "notes": "",
       "port": {
@@ -9912,7 +9912,7 @@
     },
     {
       "id": "ROBERTST",
-      "zh": "奇chester主教罗伯特·斯特拉福德",
+      "zh": "奇chester主教羅伯特·斯特拉福德",
       "en": "Robert Stratford, Bishop of Chichester",
       "historical": true,
       "faction": "england",
@@ -9943,7 +9943,7 @@
       "home": "WINCHESTER",
       "seat": "WINCHB",
       "level": 4,
-      "deeds": "以金融與教廷事务支援愛德华三世的同盟",
+      "deeds": "以金融與教廷事務支援愛德華三世的同盟",
       "era": "A",
       "notes": "",
       "port": {
@@ -9960,7 +9960,7 @@
     },
     {
       "id": "ALBURQ1",
-      "zh": "阿爾布开克的胡安·阿方索",
+      "zh": "阿爾布開克的胡安·阿方索",
       "en": "Juan Alfonso de Alburquerque",
       "historical": true,
       "faction": "castile",
@@ -9996,7 +9996,7 @@
       "home": "VITORIA",
       "seat": "",
       "level": 5,
-      "deeds": "阿方索十一世的表親，主持邊境政务",
+      "deeds": "阿方索十一世的表親，主持邊境政務",
       "era": "B",
       "notes": "",
       "port": {
@@ -10013,7 +10013,7 @@
     },
     {
       "id": "WILARL",
-      "zh": "自由伯國總理紀尧姆·德阿爾莱",
+      "zh": "自由伯國總理紀堯姆·德阿爾萊",
       "en": "Guillaume d'Arlay, chancellor of Burgundy",
       "historical": true,
       "faction": "burgundy",
@@ -10109,7 +10109,7 @@
     },
     {
       "id": "FIC_BRUGHC",
-      "zh": "布鲁日港長扬·范德布鲁日",
+      "zh": "布魯日港長揚·范德布魯日",
       "en": "Jan van Brugge, captain of the port",
       "historical": false,
       "faction": "flanders",
@@ -10140,7 +10140,7 @@
       "home": "BRUGES",
       "seat": "",
       "level": 2,
-      "deeds": "佛兰德斯伯爵的口岸船長",
+      "deeds": "佛蘭德斯伯爵的口岸船長",
       "era": "F",
       "notes": "",
       "port": {
@@ -10157,7 +10157,7 @@
     },
     {
       "id": "FIC_FORGE",
-      "zh": "比斯开铁匠會長埃斯特班",
+      "zh": "比斯開鐵匠會長埃斯特班",
       "en": "Esteban de la Fuente, master of the Biscay forges",
       "historical": false,
       "faction": "castile",
@@ -10188,7 +10188,7 @@
       "home": "VITORIA",
       "seat": "",
       "level": 2,
-      "deeds": "為艦队供應铁件與锚链",
+      "deeds": "為艦隊供應鐵件與錨鏈",
       "era": "F",
       "notes": "",
       "port": {
@@ -10205,7 +10205,7 @@
     },
     {
       "id": "FIC_ORREAG",
-      "zh": "龙塞斯瓦莱斯城主罗德里戈",
+      "zh": "龍塞斯瓦萊斯城主羅德里戈",
       "en": "Rodrigo de Orreaga, castellan of Roncesvalles",
       "historical": false,
       "faction": "navarre",
@@ -10253,7 +10253,7 @@
     },
     {
       "id": "FIC_GIRON",
-      "zh": "潘普洛纳公證人雅烏梅",
+      "zh": "潘普洛納公證人雅烏梅",
       "en": "Jaume Giron, notary of Pamplona",
       "historical": false,
       "faction": "navarre",
@@ -10284,7 +10284,7 @@
       "home": "PAMPELUNE",
       "seat": "PAMPPEL",
       "level": 2,
-      "deeds": "登记王室領地與關税的书记官",
+      "deeds": "登記王室領地與關稅的書記官",
       "era": "F",
       "notes": "",
       "port": {
@@ -10301,7 +10301,7 @@
     },
     {
       "id": "FIC_HAYME",
-      "zh": "根特书记官海梅·范德佩內",
+      "zh": "根特書記官海梅·范德佩內",
       "en": "Jaime van der Pene, clerk of the countess",
       "historical": false,
       "faction": "flanders",
@@ -10332,7 +10332,7 @@
       "home": "LILLE",
       "seat": "",
       "level": 2,
-      "deeds": "摄政政府的书记與信使",
+      "deeds": "攝政政府的書記與信使",
       "era": "F",
       "notes": "",
       "port": {
@@ -10380,7 +10380,7 @@
       "home": "LONDON",
       "seat": "",
       "level": 2,
-      "deeds": "倫敦塔軍械坊的主事，供應長弓與板甲",
+      "deeds": "倫敦塔軍械坊的主事，供應長弓與闆甲",
       "era": "F",
       "notes": "",
       "port": {
@@ -10877,7 +10877,7 @@
     },
     {
       "id": "FIC_LOCHET",
-      "zh": "弩手隊長馬蒂兰·洛榭",
+      "zh": "弩手隊長馬蒂蘭·洛榭",
       "en": "Mathurin Lochet, master of arbalesters",
       "historical": false,
       "faction": "france",
@@ -11117,7 +11117,7 @@
     },
     {
       "id": "FIC_COUART",
-      "zh": "圍城工兵柯亞爾·德穆斯兰",
+      "zh": "圍城工兵柯亞爾·德穆斯蘭",
       "en": "Colart Desmoulins, siege engineer",
       "historical": false,
       "faction": "france",
@@ -11964,7 +11964,7 @@
       "home": "YPRES",
       "seat": "",
       "level": 2,
-      "deeds": "纺織业公會的首領，掌握市民的投票",
+      "deeds": "紡織業公會的首領，掌握市民的投票",
       "era": "F",
       "notes": "",
       "port": {
@@ -12221,7 +12221,7 @@
     },
     {
       "id": "FIC_GOVACHE",
-      "zh": "公證人大使阿兰·戈瓦什",
+      "zh": "公證人大使阿蘭·戈瓦什",
       "en": "Alain Govache, notary-ambassador",
       "historical": false,
       "faction": "brittany",
@@ -12348,7 +12348,7 @@
       "home": "REIMS",
       "seat": "",
       "level": 2,
-      "deeds": "随軍醫者，降低戰後傷亡的規則來源",
+      "deeds": "隨軍醫者，降低戰後傷亡的規則來源",
       "era": "F",
       "notes": "",
       "port": {
@@ -12396,7 +12396,7 @@
       "home": "AVIGNON",
       "seat": "",
       "level": 3,
-      "deeds": "兩邊之間兜售調停與赦免的托鉢修士",
+      "deeds": "兩邊之間兜售調停與赦免的托缽修士",
       "era": "F",
       "notes": "",
       "port": {
@@ -12413,7 +12413,7 @@
     },
     {
       "id": "FIC_ROSSI",
-      "zh": "銀行家薩利姆贝內·德羅西",
+      "zh": "銀行家薩利姆貝內·德羅西",
       "en": "Salimbene de' Rossi, banker of Avignon",
       "historical": false,
       "faction": "papal",
@@ -12461,7 +12461,7 @@
     },
     {
       "id": "FIC_DRAPIERE",
-      "zh": "布商兼密探玛格丽特",
+      "zh": "布商兼密探瑪格麗特",
       "en": "Marguerite la Drapière",
       "historical": false,
       "faction": "france",

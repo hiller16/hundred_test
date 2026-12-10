@@ -4,14 +4,14 @@
 
 | 工具 | 結果 | 用途 |
 |---|---|---|
-| `fetch_web_content`（內建抓取＋摘要） | 成功抓到 8 個英文 Wikipedia 條目（系列總覽＋IV/V/VI/VII/VIII/IX/X） | 《三國志》各代的發行年、剧本數量、PUK 內容、Metacritic／Famitsu 分數、IX「一律扮演君主」、X「RPG 化」等**可引證事實** |
+| `fetch_web_content`（內建抓取＋摘要） | 成功抓到 8 個英文 Wikipedia 條目（系列總覽＋IV/V/VI/VII/VIII/IX/X） | 《三國志》各代的發行年、劇本數量、PUK 內容、Metacritic／Famitsu 分數、IX「一律扮演君主」、X「RPG 化」等**可引證事實** |
 | `windows-mcp__Scrape` | **失敗**（Wikipedia 回 403，裸 HTTP 沒有可用的 User-Agent） | — |
 | `tools/fetchwiki.ps1`（本輪新增，呼叫 Wikipedia `action=query&prop=extracts&explaintext&exintro`） | 成功取得 **約 70 條** intros（戰役、條約、人物），但同一 IP 未登入狀態下反覆回 **429 Too Many Requests**，最終以「單 process ＋ 每題 0.3–0.6 s 間隔 ＋ 三次退避重試」穩定 | 02 §1 時間軸與 §4.2 生卒年的引證來源 |
 
 ### 1.1 查證到的關鍵點（摘錄，完整清單見 02 §1、§4.2）
 
 - IX 的設定：**一律扮演君主**、30 種行軍陣形、人格依賴系統、PUK 的 weak-kingdoms 自動同盟（`https://en.wikipedia.org/wiki/Romance_of_the_Three_Kingdoms_IX`，高）。
-- X 抛弃 IX 概念、回到 VII/VIII 並採《太閤立志傳》式 RPG 結構；武將可被擄、貶、自立（`..._X`，高）。
+- X 拋棄 IX 概念、回到 VII/VIII 並採《太閤立志傳》式 RPG 結構；武將可被擄、貶、自立（`..._X`，高）。
 - VIII／X 的婚姻與子女（PUK）（各自條目，高）→ 01 §2 判定「武將扮演世代」的依據之一。
 - Crécy 1346-08-26、Poitiers 1356-09-19（法王被俘）、Agincourt 1415-10-25、Verneuil 1424-08-17、Patay 1429-06-18、Formigny 1450-04-15、Castillon 1453-07-17、Sluys 1340-06-24、La Rochelle 1372-06-22（各戰役條目，高）。
 - Brétigny 起草 1360-05-08／批准 10-24；Troyes 1420-05-21；Arras 1435（條約條目，高）。

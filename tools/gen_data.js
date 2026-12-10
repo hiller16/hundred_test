@@ -34,7 +34,7 @@ const FACTION_LINES = [
 ];
 
 const factions = {
-  note: '《百合與雄獅》勢力表（設計依據见 docs/design/01、02、06、10）。playable=可玩。',
+  note: '《百合與雄獅》勢力表（設計依據見 docs/design/01、02、06、10）。playable=可玩。',
   factions: FACTION_LINES.map((l) => {
     const [id, zh, en, playable, color, emblem, group, victory, personality] = l.split('|');
     const p = personality ? personality.split(',') : null;
@@ -203,21 +203,21 @@ const SCENARIOS = [
     zh: '開戰：封建糾紛變成王位戰爭',
     summary: '腓力六世沒收吉耶納，愛德華三世主張法國王位。英王必須跨海投送並用補助金買同盟；法王人口與歲入最厚但封建徵召難號召。',
     flags: { breton_succession: 'armed', black_death_window: '1347-1351', dual_monarchy: 'off', joan_chain: 'off', great_schism: 'armed_1378', papal_schism: 'single' },
-    objectives: { england: '夺取加萊＋兰斯＋巴黎，或签訂繼承型和約', france: '把英王赶下海（大陆据點=0，加莱除外）並完成兰斯加冕' },
+    objectives: { england: '奪取加萊＋蘭斯＋巴黎，或簽訂繼承型和約', france: '把英王趕下海（大陸据點=0，加萊除外）並完成蘭斯加冕' },
   },
   {
     year: 1415, start_season: 'summer', T_limit: 120,
     zh: '阿金庫爾前夕',
     summary: '亨利五世在南安普敦登船；法蘭西處於阿馬尼亞克／勃艮第內戰。英王有 12 季的時間窗口；法王的勝負手是 1420 之後的正統性反撲。',
     flags: { breton_succession: 'off', black_death_window: 'closed', dual_monarchy: 'armed', joan_chain: 'off', great_schism: 'healed_1417', paris_uprising_1436: 'armed' },
-    objectives: { england: '控制諾曼第＋巴黎並迫使瓦卢瓦接受特鲁瓦型條約', france: '撑过亨利五世的時間窗口，守住卢瓦爾河並恢復加冕' },
+    objectives: { england: '控制諾曼第＋巴黎並迫使瓦盧瓦接受特魯瓦型條約', france: '撐過亨利五世的時間窗口，守住盧瓦爾河並恢復加冕' },
   },
   {
     year: 1429, start_season: 'spring', T_limit: 96,
     zh: '奧爾良之圍',
-    summary: '奧爾良已被圍两季，貝德福德攝政、勃艮第握有蘭斯，瓦卢瓦只剩盧瓦爾以南。聖女出現的三條分岔決定正統性走向。',
+    summary: '奧爾良已被圍兩季，貝德福德攝政、勃艮第握有蘭斯，瓦盧瓦只剩盧瓦爾以南。聖女齣現的三條分岔決定正統性走向。',
     flags: { breton_succession: 'off', black_death_window: 'closed', dual_monarchy: 'on', joan_chain: 'armed', great_schism: 'healed_1417', coronation_objective: 'on', artillery_era: '1436_upgraded_1436' },
-    objectives: { england: '在 1435 之前阻止勃艮第倒戈，並保住双王政（巴黎＋諾曼第）', france: '解奧爾良之圍 → 兰斯加冕 → 收復諾曼第' },
+    objectives: { england: '在 1435 之前阻止勃艮第倒戈，並保住雙王政（巴黎＋諾曼第）', france: '解奧爾良之圍 → 蘭斯加冕 → 收復諾曼第' },
   },
 ];
 
@@ -234,7 +234,7 @@ const EVENT_LINES = [
   'E-1348-blackdeath|1348|黑死病|year in 1347-1351|pop ×0.65 分兩季；wage_inflation（yield_coin ×1.05, upkeep ×1.15）；legitimacy -5|flag black_death=1|史實',
   'E-1351-labourers|1351|勞動者法令|black_death=1 且玩家=england|頒布（order +6, pop_growth -2）／不頒布（unrest -4, coin -40）|-|史實',
   'E-1355-etienne-marcel|1355|三級會議與巴黎市民|france legitimacy<45 且 PARIS 屬 france|Paris 由市民控制 4 季（order -15）|-|史實',
-  'E-1356-poitiers|1356|普瓦捷：法王被俘|法王主力與黑太子在 POITIERS 一带交戰|JOHN2 被俘→PER-RDM 流程；legitimacy -15|flag john_captured=1|史實',
+  'E-1356-poitiers|1356|普瓦捷：法王被俘|法王主力與黑太子在 POITIERS 一帶交戰|JOHN2 被俘→PER-RDM 流程；legitimacy -15|flag john_captured=1|史實',
   'E-1358-jacquerie|1358|札克雷農民起義|法北 unrest>=55|三城 order -10；鎮壓或讓步|-|史實',
   'E-1360-bretigny|1360|布勒蒂尼條約|john_captured=1 或 france war_weariness>=80|接受（大阿基坦＋300 萬金分 8 季）／拒絕（續戰）|flag bretigny=1|史實',
   'E-1362-guesclin|1362|杜·蓋克蘭崛起|france 存在且 DIGUESCLIN 登場|任命大元帥：AP +1（一年）、MIL-SIG 評分 +10|-|史實',
@@ -243,7 +243,7 @@ const EVENT_LINES = [
   'E-1367-najera|1367|納赫拉|castile 內戰且黑太子在吉耶納|干預（勝則親英）／不干涉（Trastámara 上台）|flag castile_lean=france|史實',
   'E-1369-bertrand|1369|避免會戰的戰略|DIGUESCLIN 為元帥|france 的 MIL-SIG 成本 -20%（8 季）|-|史實',
   'E-1372-larochelle|1372|拉羅謝爾海戰|castile 存在且 sea_control>0.5|海權翻轉；英方跨海失敗檢定 ×2（4 季）|flag sea_castile=1|史實',
-  'E-1377-charles6|1377|幼王與攝政|france 双王相繼死|攝政開始；legitimacy -5|flag regency=1|史實',
+  'E-1377-charles6|1377|幼王與攝政|france 雙王相繼死|攝政開始；legitimacy -5|flag regency=1|史實',
   'E-1378-schism|1378|教會大分裂|papal 存在|兩個教廷；DIP-MED 效果減半至 1417；英方得羅馬系加成|flag schism=1|史實',
   'E-1381-peasants|1381|瓦特·泰勒起義|england tax>=14|LONDON order -18；讓步或鎮壓|-|史實',
   'E-1382-roosebeke|1382|羅塞貝克|flanders unrest>=60|法軍干涉：公社失敗 → overlord 確立、trade -0.1|-|史實',
@@ -441,7 +441,7 @@ const RULES = {
 write('rules.json', RULES);
 write('factions.json', factions);
 write('settlements.json', { note: '《百合與雄獅》據點表（' + settlements.length + ' 個節點）。座標為工作值：只要求相對位置正確。座標來源：自身知識（中）；重要港口/戰場另見 docs/research/02。dur 由 60+8*fort 生成。neighbors 已由工具對稱化。', settlements });
-write('scenarios.json', { note: '三本劇本的領地歸屬與旗標（docs/design/10）。未列出的據點不屬於任何人。armies/garrisons 由引擎依 scenario 生成。', scenarios: SCENARIOS.map((sc) => Object.assign({}, sc, { ownership: OWNERSHIP[sc.year] })) });
+write('scenarios.json', { note: '三本劇本的領地歸屬與旗標（docs/design/10）。未列齣的據點不屬於任何人。armies/garrisons 由引擎依 scenario 生成。', scenarios: SCENARIOS.map((sc) => Object.assign({}, sc, { ownership: OWNERSHIP[sc.year] })) });
 write('events.json', { note: '事件清單（docs/design/10.4）。trigger/options/effects 為規格摘述，引擎於 WP11 實作。', events });
 
 const groups = {};

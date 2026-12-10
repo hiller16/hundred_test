@@ -87,11 +87,11 @@ item('V05', '劇本檔：3 本、領地無重疊、事件旗標可解析', () =>
 });
 
 /* V6: writing language (traditional Chinese only in the docs) */
-item('V06', '文件用字：無簡體字', () => {
-  const out = run('langcheck.js');
-  const m = out.match(/occurrences: (\d+)/);
+item('V06', '文件用字：無簡體字（Big5 全集掃描）', () => {
+  const out = run('big5check.js');
+  const m = out.match(/big5check: (\d+) problem chars/);
   const n = m ? parseInt(m[1], 10) : -1;
-  return { ok: n === 0, detail: n === 0 ? '0 處' : n + ' 處：' + out.split('\n')[0].slice(0, 120) };
+  return { ok: n === 0, detail: n === 0 ? '0 處（Big5 外 CJK 全檢）' : n + ' 處：' + out.split('\n')[0].slice(0, 120) };
 });
 
 /* Groups that need a browser: declared, not silently missing */

@@ -11,7 +11,7 @@
  * Groups and where they live:
  *   spec        speccheck S/A/M/C/T/G/E  (tools/speccheck.js)
  *   data        casting + map graph invariants (tools/charstats.js, tools/checkdata.js, tools/check_scen.js)
- *   lang        writing system of the docs (tools/langcheck.js)
+ *   lang        writing system of the docs (tools/big5check.js)
  *   formulas    F 組（tests/formulas.js）        —— built in M1
  *   battle      B 組（tests/battle.js）          —— built in M1
  *   determinism D 組（tests/determinism.js）     —— built in M1
@@ -110,10 +110,11 @@ const groups = {
       scBad ? String(scBad.message).split('\n')[0] : '陸地分量 ' + comps + '（島＋大陸，由海路相連）');
   },
   lang: () => {
-    const out = tool('langcheck.js');
-    const m = out.match(/occurrences: (\d+)/);
+    const out = tool('big5check.js');
+    const m = out.match(/big5check: (\d+) problem chars across (\d+) files/);
     const n = m ? parseInt(m[1], 10) : -1;
-    record('L01', '文件用字為繁體', n === 0, n === 0 ? '0 處簡體字' : n + ' 處（' + out.split('\n')[0].slice(0, 100) + '）');
+    record('L01', '文件用字為繁體（Big5 全集掃描）', n === 0,
+      n === 0 ? '0 處非繁體字（Big5 外 CJK 全檢）' : n + ' 處（' + out.split('\n')[0].slice(0, 100) + '）');
   },
   formulas: () => skip('F', '公式單元測試（tests/formulas.js）', 'M1 建立（§4–§7 每條公式 3 個案例）'),
   battle: () => skip('B', '戰鬥測試（tests/battle.js）', 'M1 建立（B-01…B-13，§13.3C）'),

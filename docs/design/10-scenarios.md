@@ -40,7 +40,7 @@
 |---|---|---|---|
 | 英格蘭 | 16 | 本島 12 ＋ Calais、Guînes、Bordeaux、Bayonne ※（Harfleur 尚未佔領） | 2 軍：遠征軍 2,600（Southampton，Henry V 親征）／西南 1,400 |
 | 法蘭西 | 37 | 北：Boulogne、Saint-Omer、Amiens、Abbeville、Paris、Saint-Denis、Reims、Soissons、Laon、Troyes、Montereau；諾曼第 10；盧瓦爾 8；西南 4（Poitiers、Angoulême、Limoges、Périgueux）；南 4（Nevers、Toulouse、Carcassonne、Marseille） | 5 軍：王室 3,400（Paris）／諾曼第 2,600（Rouen）／Dauphiné 1,800／南方 1,200／邊境 900；`civil_war = armagnac_burgundy`（Armagnac 派控制政府，`legitimacy −10`） |
-| 勃艮第 | 8（＋5 封臣） | Dijon、Salins、Gray、Besançon、Pontarlier、Arras、Saint-Quentin、Cambrai ＋ 弗蘭德斯 5 城為封臣 | 2 軍：1,600（Lille 一帶）／1,000（Dijon）；`stance = neither`（1419 前不參戰，AI 只在接受 `DIP-SUB` 時出兵） |
+| 勃艮第 | 8（＋5 封臣） | Dijon、Salins、Gray、Besançon、Pontarlier、Arras、Saint-Quentin、Cambrai ＋ 弗蘭德斯 5 城為封臣 | 2 軍：1,600（Lille 一帶）／1,000（Dijon）；`stance = neither`（1419 前不參戰，AI 只在接受 `DIP-SUB` 時齣兵） |
 | 布列塔尼 | 6 | 同 1337（John V，`stance = neither`，1420 後親英） | 900 |
 | 弗蘭德斯 | 5（封臣） | 同 1337，`overlord = burgundy` | 1,200 |
 | 蘇格蘭 | 5 | 同 1337（`auld_alliance = active`，1418–1424 派遠征軍 2,200） | 1,700 |
@@ -84,7 +84,7 @@
 | 8 | `E-1348-blackdeath` ★ | 1347–1351 | 全局 | `pop ×0.65` 分兩季；`wage_inflation`（物價/工資上升，`yield_coin ×1.05` 但 `upkeep ×1.15`）；`legitimacy −5`（教會無力） | 史實 |
 | 9 | `E-1351-labourers` | 1351 | 黑死病後且英王存在 | 法令：（a）頒布（`order +6`、`pop_growth −2`）（b）不頒布（`unrest −4`、`coin −40`） | 史實 |
 | 10 | `E-1355-etienne-marcel` | 1355–58 | 法王 `legitimacy < 45` 且 Paris 在法 | 三級會議：Paris 由市民控制（`order −15`、法王不得在 Paris 徵稅 4 季） | 史實 |
-| 11 | `E-1356-poitiers` ★ | 1356 | 黑太子在普瓦捷一带與法軍主力相遇 | 法王被俘（進入 §5.5）；`legitimacy −15`、`war_weariness +15` | 史實 |
+| 11 | `E-1356-poitiers` ★ | 1356 | 黑太子在普瓦捷一帶與法軍主力相遇 | 法王被俘（進入 §5.5）；`legitimacy −15`、`war_weariness +15` | 史實 |
 | 12 | `E-1358-jacquerie` | 1358 | 法北 `unrest ≥ 55` | 農民起義：3 城 `order −10`；鎮壓或讓步 | 史實 |
 | 13 | `E-1360-bretigny` ★ | 1360 | 法王被俘或 `war_weariness ≥ 80` | 條約：（a）接受（大阿基坦＋300 萬金分 8 季入帳，法 `legitimacy −10`）（b）拒絕（繼續戰爭，俘虜贖金膨脹） | 史實 |
 | 14 | `E-1362-guesclin` | 1362–70 | 法王存在且 du Guesclin 登場 | 任命大元帥：`AP +1`（一年）、所有 `MIL-SIG` 分數 ＋10 | 史實 |
@@ -98,7 +98,7 @@
 | 22 | `E-1381-peasants` | 1381 | 英王 `tax ≥ 14` | 農民起義（London `order −18`，`poll tax` 失敗） | 史實 |
 | 23 | `E-1382-roosebeke` | 1382 | 弗蘭德斯 `unrest ≥ 60` | 法軍干涉：公社失敗 → `overlord` 強制確立、`trade −0.1` | 史實 |
 | 24 | `E-1389-depression` | 1387–92 | 經濟事件 | 物價與貿易衰退（`trade_income ×0.8`，6 季） | 自身知識（中） |
-| 25 | `E-1392-insanity` | 1392 | 查理六世 | 「瘋狂王」：`legitimacy −10`、每季 `order −1`、允許 `STR-SOW` 對摄政 | 史實 |
+| 25 | `E-1392-insanity` | 1392 | 查理六世 | 「瘋狂王」：`legitimacy −10`、每季 `order −1`、允許 `STR-SOW` 對攝政 | 史實 |
 | 26 | `E-1407-orleans` | 1407 | 勃艮第與奧爾良同城 | 刺殺：`rel −30`、內戰旗標、法方 `AP −1`（4 季） | 史實 |
 | 27 | `E-1413-cabochiens` | 1413 | Paris 由勃艮第派 | Paris `order −12`、`unrest +15` | 史實 |
 | 28 | `E-1413-henry5` | 1413 | 亨利四世死 | 新王：`prestige +8`、`legitimacy +5`、赦免政策（`loyalty +3` 全體） | 史實 |
@@ -108,7 +108,7 @@
 | 32 | `E-1418-paris` | 1418 | 勃艮第派在 Paris | 巴黎易手（法王流亡 Bourges，`legitimacy −5`） | 史實 |
 | 33 | `E-1419-montereau` | 1419 | 勃艮第與法王會談於 Montereau | 無畏約翰被刺（`rel(burg,fr) = −50`）；可選「調查」（勃方 `prestige −5`） | 史實 |
 | 34 | `E-1420-troyes` ★★ | 1420 | 英王控制 Normandy＋Paris | 繼承型和約：英王為繼承人；（a）法王接受（`legitimacy −20`、停戰 12 季）（b）拒絕（內戰狀態、英方 `claim`） | 史實 |
-| 35 | `E-1422-dual-monarchy` | 1422 | 雙王死 | 嬰孩亨利六世＋Bedford 摄政（英 `AP −1`、`legitimacy −5`） | 史實 |
+| 35 | `E-1422-dual-monarchy` | 1422 | 雙王死 | 嬰孩亨利六世＋Bedford 攝政（英 `AP −1`、`legitimacy −5`） | 史實 |
 | 36 | `E-1424-verneuil` | 1424 | 蘇格蘭遠征軍在場 | 「second Agincourt」：蘇軍指揮官陣亡、蘇 `prestige −8` | 史實 |
 | 37 | `E-1428-orleans` ★★ | 1428 秋 | 劇本三開局 | 奧爾良進入 `invested`；法方若 12 季內失守 → `legitimacy −15` 且 `T_limit` 提前 12 季 | 史實 |
 | 38 | `E-1429-joan-arrive` ★★★ | 1429 春 | `joan_chain` 且法王未加冕 | （a）接見並給兵（史實：解圍加成）（b）試探後使用（`loyalty` 檢定）（c）拒絕（分歧：無解圍、Orléans 淪陷機率 ↑） | 史實＋分歧 |

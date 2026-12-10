@@ -1,6 +1,6 @@
 # hundred 規劃期工作計畫（docs/plan.md）
 
-> 本檔在**規劃階段**記錄「怎麼把考題做完」的高階步骤與產物清單；
+> 本檔在**規劃階段**記錄「怎麼把考題做完」的高階步驟與產物清單；
 > 實作階段的工作包（WP）拆解見文末「實作工作包（初版）」，正式版本會在企劃核准後依 plan 的 WP 表執行。
 
 ## 1. 產物清單（規劃階段）
@@ -27,7 +27,7 @@
 - 15 章的章名（speccheck 逐字比對，標題行需以 `## ` 開頭）：
   1 `專案概述`｜2 `核心循環`｜3 `世界與地圖`｜4 `內政與經濟`｜5 `人物系統`｜6 `外交與計略`｜7 `戰鬥系統`｜8 `指令總表`｜9 `AI 決策邏輯`｜10 `劇本與事件`｜11 `人物資料`｜12 `美術與介面`｜13 `數值平衡`｜14 `技術架構`｜15 `開發里程碑與風險控管`
 - 章節「不只有標題」門檻：去掉標題行、空行與 `|` 開頭的表格分隔列後，剩餘文字 ≥ 25 行且 ≥ 1200 bytes（第 11 章因以資料檔為主，放寬為 ≥ 800 bytes）。
-- 研究檔門檻：每檔 ≥ 25 行且 ≥ 3000 bytes，且每檔至少出現一處 `來源：` 與一處確信度標記（`（高）`／`（中）`／`（低）`）。
+- 研究檔門檻：每檔 ≥ 25 行且 ≥ 3000 bytes，且每檔至少齣現一處 `來源：` 與一處確信度標記（`（高）`／`（中）`／`（低）`）。
 - 指令代號（**權威清單在企劃書 §8，共 38 個**；`trace.md` 與 `speccheck.js` 以此為準）：
 
 | 分類 | 代號 |
@@ -35,7 +35,7 @@
 | 內政（INT，9） | `INT-TAX` 稅率、`INT-AGR` 開墾、`INT-COM` 興商、`INT-ORD` 巡視安民、`INT-FOR` 修城、`INT-BLD` 建設施、`INT-LEV` 徵兵、`INT-SHP` 造船、`INT-CRV` 劫掠（chevauchée） |
 | 人事（PER，9） | `PER-SCP` 搜索在野、`PER-REC` 登用、`PER-IMP` 賞賜、`PER-APP` 任命、`PER-RAN` 敘任、`PER-RSD` 流放、`PER-EXE` 處斬、`PER-REL` 釋放、`PER-RDM` 索贖 |
 | 外交（DIP，8） | `DIP-CEA` 停戰、`DIP-PEA` 講和、`DIP-ALL` 同盟、`DIP-AID` 求援、`DIP-MAT` 聯姻、`DIP-HOM` 要求行禮（宗主）、`DIP-MED` 教廷調停、`DIP-SUB` 補助金 |
-| 軍事（MIL，6） | `MIL-MOV` 移動、`MIL-INV` 出征、`MIL-SIG` 圍城／攻城、`MIL-BTL` 會戰、`MIL-RET` 撤退、`MIL-CRN` 加冕 |
+| 軍事（MIL，6） | `MIL-MOV` 移動、`MIL-INV` 齣征、`MIL-SIG` 圍城／攻城、`MIL-BTL` 會戰、`MIL-RET` 撤退、`MIL-CRN` 加冕 |
 | 計略（STR，6） | `STR-SED` 勸降、`STR-SOW` 離間、`STR-COU` 反間、`STR-RUM` 流言、`STR-INC` 煽動、`STR-NIT` 夜襲 |
 
 > 數量子集（原型只驗收其中一部分，其餘以「指令存在且回饋非空」驗收）：內政代表 `INT-AGR`／`INT-COM`／`INT-ORD`／`INT-LEV`／`INT-FOR`／`INT-CRV`；外交代表 `DIP-ALL`／`DIP-CEA`／`DIP-MAT`／`DIP-SUB`／`DIP-MED`／`DIP-HOM`；計略代表 `STR-SOW`／`STR-INC`／`STR-RUM`／`STR-SED`；人事全部 9 個。
@@ -45,7 +45,7 @@
 
 ## 3. 實作工作包（初版順序，含依賴）
 
-| WP | 名稱 | 產出檔案 | 依賴 | 對應企劃 |
+| WP | 名稱 | 產齣檔案 | 依賴 | 對應企劃 |
 |---|---|---|---|---|
 | WP1 | 資料層與載入 | `src/data.js`、`src/rng.js`（mulberry32）、`data/*.json` | — | §14 |
 | WP2 | 六角戰場＋兵種／地形／士氣 | `src/battle.js`、`tests/battle.js` | WP1 | §7 |

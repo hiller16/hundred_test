@@ -1,5 +1,5 @@
 {
-  "note": "《百合與雄獅》勢力表（設計依據见 docs/design/01、02、06、10）。playable=可玩。",
+  "note": "《百合與雄獅》勢力表（設計依據見 docs/design/01、02、06、10）。playable=可玩。",
   "factions": [
     {
       "id": "england",

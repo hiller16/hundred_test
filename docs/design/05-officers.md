@@ -8,8 +8,8 @@
 |---|---|---|---|
 | `lead` | 統率 | leadership | 率兵上限 `cmd_cap`、部隊 `morale_max`、戰場指揮減損、AI 將領挑選、`def_factor`（守將） |
 | `might` | 武勇 | prowess | 近戰傷害 `dmg` 的 `1 + might/250`、突圍、被俘時敵方損失、追殺傷害 |
-| `wit` | 智謀 | cunning | 計略成功率（執行者與目標双方）、戰場先手、伏兵／夜襲、偵察範圍 |
-| `admin` | 政務 | governance | 內政執行者公式（§4.8）、稅收與設施、圍城消耗折減、摄政品質 |
+| `wit` | 智謀 | cunning | 計略成功率（執行者與目標雙方）、戰場先手、伏兵／夜襲、偵察範圍 |
+| `admin` | 政務 | governance | 內政執行者公式（§4.8）、稅收與設施、圍城消耗折減、攝政品質 |
 | `charm` | 魅力 | charisma | 登用／勸降／釋放效果、駐地 `order`、財政長加成、聯姻接受率、 loyalty 維持 |
 | `loyalty` | 忠誠 | loyalty | 登用成功率、叛離檢定、被俘後勸降抵抗、陣亡時士氣加值 |
 | `ambition` | 野心 | ambition | 賞賜需求、自立／叛離傾向、AI 對任命不滿的幅度、流放後的去向 |
@@ -35,7 +35,7 @@ court_value(o)  = level × 100 + max(lead, admin, charm) × 2   # AI 的「值�
 | 五軸全部 ≥ 80 的人數（`all_ge_80_max`） | 0（沒有人樣樣 80＋） |
 | 五軸全部 ≥ 75 的人數（`all_ge_75_max`） | 4（最多四位「全才」，必須是史實名將） |
 
-260 位人物的實測值：五軸全 ≥ 80 的人數 0、全 ≥ 75 的人數 4（見 `node hundred/tools/gen_chars.js` 輸出的 `hero budget`）。
+260 位人物的實測值：五軸全 ≥ 80 的人數 0、全 ≥ 75 的人數 4（見 `node hundred/tools/gen_chars.js` 輸齣的 `hero budget`）。
 
 ### 5.2 身分等級 `level`（0–6）與職務 `role`
 
@@ -53,17 +53,17 @@ court_value(o)  = level × 100 + max(lead, admin, charm) × 2   # AI 的「值�
 | `admiral` | 提督 | `INT-SHP`、海權與封鎖檢定 | 8 |
 | `engineer` | 營繕／砲兵 | `INT-FOR/BLD`、`siege_power` | 9 |
 | `chronicler` | 編年史家 | `scriptorium` 效果、事件的史實／虛構標記加成 | 3 |
-| `regent` | 摄政 | 君主幼年／缺席時的 `AP` 與 `legitimacy` 減損（§5.7） | 4 |
+| `regent` | 攝政 | 君主幼年／缺席時的 `AP` 與 `legitimacy` 減損（§5.7） | 4 |
 | `dynasty` | 王室（不擔職務） | 只作聯姻、繼承、正統性與 `claim` 的載體 | 53 |
 - `PER-RAN`（敘任）：升 `level`（每年每人最多一次），效果 `loyalty +8`、`court_value ×1.2`；被越級者若 `ambition > 60` 則 `loyalty −6`（「為什麼是他不是我」）。
 
 ### 5.3 人際關係
 
-關係存於資料檔的 `rel:` 列表（`["型別", "目標 id", 強度 1–3]`）。**目標 id 的解析規則**：`kin`/`spouse`/`liege`/`vassal`/`rival`/`patron` 必須是 `characters.json` 的人物 id；`order` 必須是 `rules.json` 的 `institutions`（`GARTERH`、`GOLDFFLEECE`、`STMICHAEL`、`AVIZORDER`）；`church` 必須是 `factions.json` 的勢力 id（`papal`）。`speccheck` 按此分别驗證（A06a）。型別與遊戲效果：
+關係存於資料檔的 `rel:` 列表（`["型別", "目標 id", 強度 1–3]`）。**目標 id 的解析規則**：`kin`/`spouse`/`liege`/`vassal`/`rival`/`patron` 必須是 `characters.json` 的人物 id；`order` 必須是 `rules.json` 的 `institutions`（`GARTERH`、`GOLDFFLEECE`、`STMICHAEL`、`AVIZORDER`）；`church` 必須是 `factions.json` 的勢力 id（`papal`）。`speccheck` 按此分別驗證（A06a）。型別與遊戲效果：
 
 | 型別 | 例 | 效果（公式化） |
 |---|---|---|
-| `kin`（血親） | 父子、兄弟 | 同隊時 `morale +3`；死亡時親属 `loyalty −10`、`ambition +5`；繼承順位的依據（§5.7） |
+| `kin`（血親） | 父子、兄弟 | 同隊時 `morale +3`；死亡時親屬 `loyalty −10`、`ambition +5`；繼承順位的依據（§5.7） |
 | `spouse`（婚姻） | 聯姻 | 勢力間 `rel +15` 且 8 季內不得攻擊（§6.4）；所生子女加入本勢力池（§5.7） |
 | `liege`／`vassal`（主從） | 封臣 | 忠誠漂移公式（§5.4）；`DIP-HOM` 的目標 |
 | `rival`（宿敵） | Armagnac ↔ Burgundy | 同隊 `morale −5`；不同隊時 `battle_bonus +0.05`；`STR-SOW` 對其成功率 ×1.3 |
@@ -114,7 +114,7 @@ P_capture = clamp(35 + (win_margin − 50)/2 + (cavalry_pursuit ? +12 : 0) + (en
 
 | 處置（指令） | 立即效果 | 長期效果 |
 |---|---|---|
-| **索贖 `PER-RDM`** | 得 `ransom = ransom_base × (1 + level/6)`，`ransom_base = 60 + might/2 + lead/3 + admin/4`；需 4 季入帳；付款前其勢力 `rel +?` 視付款而定 | 延遲付款事件（10% 违約）、其勢力 `prestige −3`；付款後 `rel +10` |
+| **索贖 `PER-RDM`** | 得 `ransom = ransom_base × (1 + level/6)`，`ransom_base = 60 + might/2 + lead/3 + admin/4`；需 4 季入帳；付款前其勢力 `rel +?` 視付款而定 | 延遲付款事件（10% 違約）、其勢力 `prestige −3`；付款後 `rel +10` |
 | **釋放 `PER-REL`** | 無金錢；`rel(target faction) +12`、`prestige +3`、我方 `legitimacy +2` | 30% 機率轉為「感恩效忠」（`loyalty +15`，若之後再次被俘則登用 +15） |
 | **處斬 `PER-EXE`** | `prestige +1`、`legitimacy −4`（殺貴族之醜名）、對方 `war_weariness +5` | 對方所有 `kin(死者)` 的 `loyalty −8`，並與我方結 `rival`（強度 = 2）；處斬王族 → `legitimacy −10` 且觸發報復事件 |
 | **羈縻／招降** | 進入我方，`loyalty = clamp(35 + charm/3 − ambition/4, 10, 70)` | 若其主君仍在世且之後被救回，則 `loyalty −10` |
@@ -134,16 +134,16 @@ P_natural = 2 + max(0, (age − 50)) × 1.4 + (health_penalty)   # health_penalt
 - 上限年齡 90；`age > 70` 的將領 `lead/admin` 每年 −1（最低不低於原值的 80%）。
 - **登場**：資料檔的 `appear` 欄（年份或事件）；未登場者不可被搜索到（避免貞德在 1337 就被挖走）。
 
-### 5.7 繼承、摄政、王位聲領
+### 5.7 繼承、攝政、王位聲領
 
 - **君主死亡**：依 `heir` 欄（父死子繼→長子；無子則依 `kin` 距離與 `level`；女性繼承允許，但 `legitimacy −5` 開局修正，對應薩利克式爭議）。
-- **摄政**：繼承人 `age < 14` → 摄政期；摄政者由 `regent` 欄或「`level` 最高且無 `rival(王室)` 者」自動決定；效果：`AP −1`、`legitimacy −3/年`、`loyalty` 漂移 ×0.8（研究 02 §1：Bedford 攝政、1380 前後攝政爭議）。
+- **攝政**：繼承人 `age < 14` → 攝政期；攝政者由 `regent` 欄或「`level` 最高且無 `rival(王室)` 者」自動決定；效果：`AP −1`、`legitimacy −3/年`、`loyalty` 漂移 ×0.8（研究 02 §1：Bedford 攝政、1380 前後攝政爭議）。
 - **王位聲領人 `claimant`**：同一勢力可有 ≥ 1 位聲領人；若聲領人控制 ≥ 2 據點則為「內戰狀態」→ `legitimacy −3`、AI 優先進攻（§9.1 的 `threat` 計算會減半）。
-- **子女出生**：`spouse` 關係且母 `age ∈ [14, 42]`，每年 12% 出生；子女 14 歲入池（繼承父母的 `level` 與 30% 的能力期望）。
+- **子女齣生**：`spouse` 關係且母 `age ∈ [14, 42]`，每年 12% 齣生；子女 14 歲入池（繼承父母的 `level` 與 30% 的能力期望）。
 
 ### 5.8 人物與戰爭的接口（避免「人物只是數字」）
 
-1. **一人一軍**：每支軍隊需 1 位 `level ≥ 2` 的指揮官；無將領的軍隊不可出征。
+1. **一人一軍**：每支軍隊需 1 位 `level ≥ 2` 的指揮官；無將領的軍隊不可齣征。
 2. **副將**：可加 1 位 `level ≥ 1` 副將，其 `might` 提供 `+might/400` 傷害（騎兵加倍），其 `wit` 提高反擊階段先手。
 3. **將領被俘/陣亡 → 軍隊即時 `morale −12`（士氣崩潰連鎖，§7.5）**。
 4. **在野者**：佔領某據點後可搜索（`PER-SCP`）該地 `home = 該據點` 的在野人物——把「人才的地圖分布」變成佔領的附加價值。

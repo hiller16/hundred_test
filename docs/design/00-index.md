@@ -31,17 +31,17 @@
 | `data/characters.json` | 260 位人物（含肖像參數、人際、生卒年、五軸、特技） |
 | `data/settlements.json` | 91 據點節點（座標、類型、地形、基礎值、相鄰） |
 | `data/factions.json` | 11 個勢力（7 可玩＋4 次要）與外交初始值 |
-| `data/scenarios.json` | 3 劇本：領地、初始將領、初始军队、事件旗標 |
+| `data/scenarios.json` | 3 劇本：領地、初始將領、初始軍隊、事件旗標 |
 | `data/events.json` | 事件清單（觸發、選項、結果、史實標記） |
 | `docs/research/` | 階段一研究（《三國志》4–10、百年戰爭、結論、查證紀錄） |
 | `docs/plan.md`／`trace.md`／`acceptance.md` | 工作計畫、追溯表、驗收標準 |
 
-## 全域約定（所有章节共用）
+## 全域約定（所有章節共用）
 
 1. **回合 = 一季**（春／夏／秋／冬），4 回合 = 1 年；`T` 表示回合序（1337 春 = T1）。
 2. **行動點 AP**：君主每季 8 點（可被改革／議會撥款提高）；指令的 AP 見 §8。
 3. **貨幣與計量**：`金（£）`＝100 livres tournois 的抽象單位；`糧`＝一兵一季口糧；`人`＝戰鬥人員（不含隨軍人員）。
-4. **機率一律為整數百分比**，除非另有說明，結果先算後 `clamp(x, 5, 95)`（§2.6 服從規則），**公式內部不出現負數**（先減後 `max(0, …)`）。
+4. **機率一律為整數百分比**，除非另有說明，結果先算後 `clamp(x, 5, 95)`（§2.6 服從規則），**公式內部不齣現負數**（先減後 `max(0, …)`）。
 5. **能力值範圍 1–100**；`level(o)` 為人物的社會等級（0 在野／1 騎士／2 旗手／3 男爵／4 伯爵／5 公爵／6 王室），定義見 §5.1。
-6. 所有公式中的識別字（`lead`、`might`、`wit`、`admin`、`charm`、`loyalty`、`ambition`、`pop`、`dev_a`、`dev_c`、`order`、`fort`、`dur`、`supply`、`morale`、`threat`、`prestige`、`legitimacy`、`unrest`、`rel`、`war_weariness`）在 §4／§5／§6／§7 首次出現處定義，`speccheck` 會反查「有定義無使用」與「有使用無定義」。
+6. 所有公式中的識別字（`lead`、`might`、`wit`、`admin`、`charm`、`loyalty`、`ambition`、`pop`、`dev_a`、`dev_c`、`order`、`fort`、`dur`、`supply`、`morale`、`threat`、`prestige`、`legitimacy`、`unrest`、`rel`、`war_weariness`）在 §4／§5／§6／§7 首次齣現處定義，`speccheck` 會反查「有定義無使用」與「有使用無定義」。
 7. 「原型不做」的需求在 `trace.md` 標明，不在企劃書裡刪條。

@@ -18,7 +18,7 @@
 | 1338–1340 | 愛德華三世與盧森堡、弗蘭德斯、納瓦拉結盟並支付補助金 | `DIP-SUB`（補助金）與反法同盟 |
 | 1340-06-24 | **斯呂斯（Sluys）海戰**：英艦隊殲滅法艦隊（來源：同上，高） | 海權規則；英吉利海峽制海權 |
 | 1333-07-19 | 哈利頓山（Halidon Hill）：英長弓擊退蘇軍（來源：同上，高） | 長弓對長矛的早期範例 |
-| 1346-08-26 | **克雷西（Crécy）**：英軍以長弓＋下馬重騎擊潰法軍（來源：`https://en.wikipedia.org/wiki/Battle_of_Cr%C3%A9cy`，高）；同日 **內維爾十字**：蘇軍入侵英格蘭被殲（來源：`https://en.wikipedia.org/wiki/Battle_of_Neville%27s_Cross`，高） | 戰場範式：斜坡＋圍籬＋射擊階段；蘇格蘭出兵的時機 |
+| 1346-08-26 | **克雷西（Crécy）**：英軍以長弓＋下馬重騎擊潰法軍（來源：`https://en.wikipedia.org/wiki/Battle_of_Cr%C3%A9cy`，高）；同日 **內維爾十字**：蘇軍入侵英格蘭被殲（來源：`https://en.wikipedia.org/wiki/Battle_of_Neville%27s_Cross`，高） | 戰場範式：斜坡＋圍籬＋射擊階段；蘇格蘭齣兵的時機 |
 | 1347-08-03 | **加萊（Calais）陷落**，之後成為英國在大陸的釘子與羊毛口岸 | 圍城長度（11 個月）與港口規則的原型 |
 | 1347–1351 | **黑死病**自 Marseille 進入法國、1348 夏到英格蘭；歐洲死亡約三分之一到一半（來源：自身知識（中），Wikipedia `Black Death` 條目本輪因 rate limit 未取到 intros） | 事件：人口 −35%、稅基崩、Statute of Labourers |
 | 1351 | 英《勞動者法令》管制工資與流動（來源：`https://en.wikipedia.org/wiki/Statute_of_Labourers_1351`，高） | 「人口下降但物價與工資上升」的經濟事件 |
@@ -54,7 +54,7 @@
 | 1438 | 布爾國用詔書（Pragmatic Sanction）：法蘭西教會授權（來源：自身知識（中）） | 教會關係指令 |
 | 1439/1440 | 法蘭西**常備軍（compagnies d'ordonnance）**與 **francs-archers** 徵兵制（來源：`https://en.wikipedia.org/wiki/Francs-archers`（中），本輪 intros 未取得；自身知識（高）） | 兵種解鎖與軍事改革事件 |
 | 1440 | 布拉格裡叛亂（Praguerie）；亨利六世親政 | 貴族叛亂事件 |
-| 1444-05 | **圖爾停戰**（Treaty of Tours，亨利六世娶安茹的瑪格麗特）（來源：`https://en.wikipedia.org/wiki/Treaty_of_Tours_(1444)`（中）） | 長期停戰的代價（放弃曼恩） |
+| 1444-05 | **圖爾停戰**（Treaty of Tours，亨利六世娶安茹的瑪格麗特）（來源：`https://en.wikipedia.org/wiki/Treaty_of_Tours_(1444)`（中）） | 長期停戰的代價（放棄曼恩） |
 | 1449-11 | 法軍收復魯昂；**Normandie 戰役** | 圍城＋火炮的節奏 |
 | 1450-04-15 | **福爾米尼（Formigny）**：法軍（含火炮）殲滅英軍在諾曼第最後野戰軍（來源：`https://en.wikipedia.org/wiki/Battle_of_Formigny`，高）；同年 **科徹斯**、**卡艾格**陷落 | 火炮改變攻防比 |
 | 1451–1453 | 波爾多兩度易手（1451 降、1452 Talbot 收復、1453 再圍） | 吉耶納的最後階段 |
@@ -82,7 +82,7 @@
 | 波希米亞／盧森堡 | Bohemia | 1337 補助金接受者 | ❌ |
 | 葡萄牙 | Portugal (Aviz) | 英葡同盟（Windsor 1386） | ❌ |
 | 熱那亞 | Genoa | 弩手與艦隊傭傭（1340s） | ❌ |
-| 米兰／義大利僱兵 | Milan / condottieri | 僱兵團來源 | ❌ |
+| 米蘭／義大利僱兵 | Milan / condottieri | 僱兵團來源 | ❌ |
 
 ### 2.2 關鍵領地變化（摘要）
 
@@ -159,7 +159,7 @@
 | 哈佛勒弗（感恩港） | Le Havre/Graveline | 49.49 | 0.11 | port |
 | 阿爾克 | Arques | 49.80 | 1.19 | castle |
 | 魯昂外·紐沙泰勒 | Neufchâtel-en-Bray | 49.60 | 1.45 | castle |
-| 凱鲁 | Caen | 49.18 | −0.37 | city |
+| 凱魯 | Caen | 49.18 | −0.37 | city |
 | 巴約 | Bayeux | 49.28 | −0.70 | city |
 | 聖洛 | Saint-Lô | 49.05 | −1.09 | town |
 | 庫唐斯 | Coutances | 49.04 | −1.44 | city |
@@ -168,7 +168,7 @@
 | 弗雷努爾（略） | — | — | — | — |
 | 瑟堡 | Cherbourg | 49.64 | −1.62 | port/fort |
 | 楓丹白露（備用，未入節點） | Fontainebleau | 48.40 | 2.70 | castle |
-| 聖瓦莱里 | Saint-Valery-sur-Somme | 50.17 | 1.65 | port |
+| 聖瓦萊里 | Saint-Valery-sur-Somme | 50.17 | 1.65 | port |
 | 亞眠北（併入 Péronne） | — | — | — | — |
 | ★福爾米尼 | Formigny | 49.35 | −1.03 | battlefield |
 | 瓦朗洛尼 | Valognes | 49.51 | −1.27 | town |
@@ -199,7 +199,7 @@
 | 桑斯 | Sens | 48.20 | 3.28 | city |
 | 特魯瓦 | Troyes | 48.30 | 4.08 | city |
 | 塞納河畔·蒙泰羅 | Montereau | 48.38 | 2.95 | town（1419 刺殺地） |
-| 普罗萬 | Provins | 48.55 | 3.30 | town |
+| 普羅萬 | Provins | 48.55 | 3.30 | town |
 
 ### 東部與勃艮第（6）
 
@@ -232,8 +232,8 @@
 | 蓋朗德 | Guérande | 47.33 | −2.43 | town |
 | 南特 | Nantes | 47.22 | −1.55 | capital |
 | 雷恩 | Rennes | 48.11 | −1.68 | capital |
-| 弗日雷·维特雷 | Vitré | 48.10 | −1.21 | castle |
-| 肯佩爾莱 | Quimperlé | 47.87 | −3.55 | town |
+| 弗日雷·維特雷 | Vitré | 48.10 | −1.21 | castle |
+| 肯佩爾萊 | Quimperlé | 47.87 | −3.55 | town |
 | 基伯龍 | Quiberon | 47.50 | −3.12 | town |
 | 聖馬洛 | Saint-Malo | 48.65 | −2.02 | port |
 | 甘岡 | Guingamp | 48.56 | −3.15 | town |
@@ -268,7 +268,7 @@
 | 佩皮尼昂 | Perpignan | 42.70 | 2.90 | city |
 | 卡斯特的（未入節點） | — | — | — | — |
 
-（上表的完整、去重後的 54 條清單以 `data/settlements.json` 為準；這裡保留了研究中列出的全部候選點，含 12 個备用戰場／修道院節點，供地圖密度調整。座標皆為工作值。）
+（上表的完整、去重後的 54 條清單以 `data/settlements.json` 為準；這裡保留了研究中列齣的全部候選點，含 12 個備用戰場／修道院節點，供地圖密度調整。座標皆為工作值。）
 
 ### 3.6 海路與渡海（供 §3.4 用）
 
@@ -287,7 +287,7 @@
 | 統率 | leadership | 指揮軍團、維持士氣與紀律（貝德福德的圍城節奏、du Guesclin 的機動） |
 | 武勇 | prowess | 陣前衝鋒與個人名聲（Talbot、La Hire、Charny） |
 | 智謀 | cunning | 戰術判斷與計略（Sully 的消耗戰略、La Trémoille 的宮廷操作） |
-| 政務 | governance | 稅收、財政、reform（Bureau 兄弟的火砲行政、Winchelsey 式财政；Jean de Craon） |
+| 政務 | governance | 稅收、財政、reform（Bureau 兄弟的火砲行政、Winchelsey 式財政；Jean de Craon） |
 | 魅力 | charisma | 號召與說服（Edward III 的騎士團政治、Joan 的號召力、Philip the Good） |
 
 ### 4.2 本輪查證到的日期（直接寫進資料檔）
@@ -398,8 +398,8 @@
 1. **行政缺口**：郡守、稅吏、港口監督、鑄幣匠（政務型）——史實上這些人很少留名，正是玩家可填入的角色。
 2. **邊境缺口**：邊區騎兵隊長、加萊走私者、威爾士長弓連隊長、蓋爾長矛隊長。
 3. **技術缺口**：火砲匠（鑄銅／鑄鐵）、弩匠、造船匠、築城匠——對應 §4 的設施與時代變化。
-4. **傭兵缺口**：free company 的團長（德意志／Breton／Basque 出身），負責 1360–1440 的「無主兵源」。
-5. **教會與外交缺口**：托鉢修士（傳流言）、亞維儂的書記官（調停）、商人銀行家（巴迪／佩魯齊系，負責貸款與贖金）。
+4. **傭兵缺口**：free company 的團長（德意志／Breton／Basque 齣身），負責 1360–1440 的「無主兵源」。
+5. **教會與外交缺口**：托缽修士（傳流言）、亞維儂的書記官（調停）、商人銀行家（巴迪／佩魯齊系，負責貸款與贖金）。
 6. **女性缺口**：守城的女主人（史實上 Matilda 式的城防遺孀不少）、紡織業女行東、貞德身邊的女兵。
 
 虛構人物一律：`historical=false`、登場年 ≥ 1330 且 ≤ 1448、能力上限較史實名將低（最高 88，避免稀釋名將），並在人際關係上掛到史實家族（例如「×× 的女兒」→「某虛構騎士」→「某史實元帥的侍從」）。
@@ -408,7 +408,7 @@
 
 ## 5. 軍事技術的時代變化
 
-### 5.1 兵種的時代表（★＝該時代的主力；◐＝在衰退；●＝剛出現）
+### 5.1 兵種的時代表（★＝該時代的主力；◐＝在衰退；●＝剛齣現）
 
 | 兵種 | 1337–1360 | 1361–1414 | 1415–1435 | 1436–1453 |
 |---|---|---|---|---|
@@ -424,7 +424,7 @@
 | hand cannon（火門槍） | ● | ● | ◐ | ★（陣地防禦，Castillon） |
 
 - 早期火砲的史實定位：1346 克雷西可能已有原始火器（來源：自身知識（中）；本輪 `Gunpowder artillery in the Hundred Years' War` 條目 intros 為空，未能查證）；到 1420–1440 年代法蘭西在 Bureau 兄弟手中完成**訓練、牽引、彈藥標準化**（來源：`https://en.wikipedia.org/wiki/Jean_Bureau`（高）：「讓法軍火砲成為歐洲最有效率的」），1449–1453 的攻城節奏（Rouen、Cherbourg、Bordeaux）與 Castillon 的砲兵柵欄即其成果。
-- 對遊戲的含義：**1436 年是攻城規則的分水嶺**（圍城回合數與砲擊伤害的乘數改變，見企劃書 §7.6）。
+- 對遊戲的含義：**1436 年是攻城規則的分水嶺**（圍城回合數與砲擊傷害的乘數改變，見企劃書 §7.6）。
 
 ### 5.2 戰術範式（戰場設計的依据）
 

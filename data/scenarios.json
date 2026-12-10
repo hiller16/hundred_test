@@ -1,5 +1,5 @@
 {
-  "note": "三本劇本的領地歸屬與旗標（docs/design/10）。未列出的據點不屬於任何人。armies/garrisons 由引擎依 scenario 生成。",
+  "note": "三本劇本的領地歸屬與旗標（docs/design/10）。未列齣的據點不屬於任何人。armies/garrisons 由引擎依 scenario 生成。",
   "scenarios": [
     {
       "year": 1337,
@@ -16,8 +16,8 @@
         "papal_schism": "single"
       },
       "objectives": {
-        "england": "夺取加萊＋兰斯＋巴黎，或签訂繼承型和約",
-        "france": "把英王赶下海（大陆据點=0，加莱除外）並完成兰斯加冕"
+        "england": "奪取加萊＋蘭斯＋巴黎，或簽訂繼承型和約",
+        "france": "把英王趕下海（大陸据點=0，加萊除外）並完成蘭斯加冕"
       },
       "ownership": {
         "LONDON": "england",
@@ -128,8 +128,8 @@
         "paris_uprising_1436": "armed"
       },
       "objectives": {
-        "england": "控制諾曼第＋巴黎並迫使瓦卢瓦接受特鲁瓦型條約",
-        "france": "撑过亨利五世的時間窗口，守住卢瓦爾河並恢復加冕"
+        "england": "控制諾曼第＋巴黎並迫使瓦盧瓦接受特魯瓦型條約",
+        "france": "撐過亨利五世的時間窗口，守住盧瓦爾河並恢復加冕"
       },
       "ownership": {
         "LONDON": "england",
@@ -230,7 +230,7 @@
       "start_season": "spring",
       "T_limit": 96,
       "zh": "奧爾良之圍",
-      "summary": "奧爾良已被圍两季，貝德福德攝政、勃艮第握有蘭斯，瓦卢瓦只剩盧瓦爾以南。聖女出現的三條分岔決定正統性走向。",
+      "summary": "奧爾良已被圍兩季，貝德福德攝政、勃艮第握有蘭斯，瓦盧瓦只剩盧瓦爾以南。聖女齣現的三條分岔決定正統性走向。",
       "flags": {
         "breton_succession": "off",
         "black_death_window": "closed",
@@ -241,8 +241,8 @@
         "artillery_era": "1436_upgraded_1436"
       },
       "objectives": {
-        "england": "在 1435 之前阻止勃艮第倒戈，並保住双王政（巴黎＋諾曼第）",
-        "france": "解奧爾良之圍 → 兰斯加冕 → 收復諾曼第"
+        "england": "在 1435 之前阻止勃艮第倒戈，並保住雙王政（巴黎＋諾曼第）",
+        "france": "解奧爾良之圍 → 蘭斯加冕 → 收復諾曼第"
       },
       "ownership": {
         "LONDON": "england",

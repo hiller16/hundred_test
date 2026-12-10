@@ -17,7 +17,7 @@
 | `docs/acceptance.md` | A/F/B/D/M/U/S/E/L 各組，逐條含指令＋預期＋門檻 |
 | `docs/review/round1–2 ＋ final.md` | 兩輪自審與完成判定（本輪實測快照在 final §1） |
 | `data/*.json` | `characters`(260)、`settlements`(91/145 邊)、`factions`(11)、`scenarios`(3)、`events`(48)、`rules`（公式常數單源） |
-| `tools/` | `gen_data.js`＋`gen_chars.js`（**資料的源頭表在這裡**，改資料＝改表再重生）、`speccheck.js`（68 項）、`langcheck.js`（繁體驗證）、`charstats.js`、`verify.js`、`fetchwiki.ps1` |
+| `tools/` | `gen_data.js`＋`gen_chars.js`（**資料的源頭表在這裡**，改資料＝改表再重生）、`speccheck.js`（68 項）、`big5check.js`（繁體驗證：Big5 外 CJK 全檢，取代已刪除的 langcheck）、`charstats.js`、`verify.js`、`fetchwiki.ps1` |
 | `tests/run.js` | 快群入口（根 `npm test` 指向它）；formulas/battle/determinism 目前 SKIP、M1 建 |
 
 ## 3. 驗證指令（全部本輪跑過）
@@ -25,24 +25,24 @@
 ```
 npm test                                  # 6 passed, 0 failed, 3 skipped [fast]
 node hundred/tools/speccheck.js           # ALL 68 checks passed
-node hundred/tools/langcheck.js           # occurrences: 0（docs+data+tools）
+node hundred/tools/big5check.js            # 0 problem chars（docs+data+tools+tests，Big5 外 CJK 全檢）
 node hundred/tools/gen_data.js            # 91 據點、145 邊、48 事件
 node hundred/tools/gen_chars.js           # 260 人物；hero budget 0/0、4/4；portraits min 2
 ```
 
-## 4. 自審抓到的主要問題（細节见 docs/review/）
+## 4. 自審抓到的主要問題（細節見 docs/review/）
 
 1. **數值單源化**：五軸上限、指令數、規模數字先前各說各話 → `rules.json`＋speccheck M17–M19/A01c 把「文件聲明 = 資料實數」變成會紅的檢查。
 2. **檢查器假綠**：speccheck A05 讀錯欄位（`brow` vs `hair2`）→ 全程 NaN、永遠 0 違規。已修並要求檢查器自證非 NaN。**新增檢查時先餵壞資料驗證會紅。**
 3. **經濟標尺重校**：稅/糧係數與軍餉最初對不上帳（養兵超過歲入 3 倍）→ §4 重算＋「養兵標尺」；實測值 M1/M5 回填（§13.5 N1–N5）。
 4. **史實修正**：Bureau 卒年 1427→1463、La Hire→1443、Xaintrailles→1461、Salisbury 三世/四世拆分（查證表 research 02 §4.2）。
-5. **278 處簡體字**（多在譯名）→ langcheck 擴充範圍到 data+tools 並歸零；L01 進快群。
+5. **簡體字兩輪清理**：第一輪 langcheck（人工字表）清掉 278 處並歸零、L01 進快群；但 `hundred-plan` 核准檢查用全域字集又揪出漏網字（缽/鄰/攝類罕用音譯字）→ 以 **big5check.js（Big5 外 CJK 全集比對，非列舉錯字表）** 取代 langcheck，源頭表（gen_chars/gen_data）改完重生，現 0 處。教訓：**用完整字集檢查，不用列舉錯字表**。
 
 ## 5. 環境與工具注意事項
 
 - **harness 基線**：根 `test` 已從 aether(122 項) 切到 hundred(快群聚合)。切換曾被環境以「pass 數倒退」還原一次（副本在 `.harness/projects/project_02/_attempts/20261210-085518-6p`）；本 commit 後基線以 hundred 重建。`test:aether` 等舊指令都還在。
 - **`run_commands` 平行執行**：有依賴的指令要寫進同一條命令用 `;` 串，否則 race（fix→regen→report 教訓）。
-- **改資料流程**：編輯 `tools/gen_data.js`／`gen_chars.js` 的源頭表 → `node gen_data.js; node gen_chars.js`（順序：gen_data 先，gen_chars 會讀 settlements 校驗 home）→ `npm test`。gen_chars 內建欄位/年份/rel/肖像預算檢查，違反會 non-zero 退出並拒絕寫檔。
+- **改資料流程**：編輯 `tools/gen_data.js`／`gen_chars.js` 的源頭表 → `node gen_data.js; node gen_chars.js`（順序：gen_data 先，gen_chars 會讀 settlements 校驗 home）→ `npm test`。gen_chars 內建欄位/年份/rel/肖像預算檢查，違反會 non-zero 退齣並拒絕寫檔。
 - **改規格**：文件裡的規模數字若有改，必須同步資料檔或讓 M17–M19 紅給你看。
 
 ## 6. 實作的第一步（核准後，WP1–WP4 → M1）
@@ -50,11 +50,11 @@ node hundred/tools/gen_chars.js           # 260 人物；hero budget 0/0、4/4�
 1. `src/rng.js`（mulberry32＋種子→單測）與 `src/data.js`（讀 `data/*.json`，把 `tests/run.js` 的 SKIP 項改接真模組）。
 2. `tests/formulas.js`：先搬 §4.2/§4.4/§4.7/§5.4/§6.2 各公式的 acceptance F 組案例（每條典型/下限/上限 3 案＋fuzz 無 NaN）。
 3. `src/world.js`＋`src/battle.js`：六角 17×12、B-01…B-13 先過（B-10 有 §7.10 手算範例可對帳）。
-4. M1 出口條件見 `docs/design/15-milestones.md`（1415 劇本玩到 60 季或條約勝利、同種子重播 30 季逐位相同）。
+4. M1 齣口條件見 `docs/design/15-milestones.md`（1415 劇本玩到 60 季或條約勝利、同種子重播 30 季逐位相同）。
 
 ## 7. 已知問題／待辦（非阻塞）
 
 - §13.5 N1–N5 數值待模擬回填；research 04 §3 V1–V6 待查證（都不影響結構）。
 - `brittany` 1415/1429 可指揮者 =3 貼門檻；M3 若領土調整需補人。
 - 肖像最小距離恰為 2（`EXETERHB/HENRYGRO`）：M4 若增刪肖像欄位要重跑 A05。
-- 交付檔 `dist/index.html` 與 `tools/build.js` 尚未存在（M4 產出）。
+- 交付檔 `dist/index.html` 與 `tools/build.js` 尚未存在（M4 產齣）。

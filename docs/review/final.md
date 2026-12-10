@@ -11,7 +11,7 @@
 | 用字 | `node hundred/tools/langcheck.js` | **occurrences: 0**（docs + data + tools，共 49 檔） |
 | 資料重生成 | `gen_data.js; gen_chars.js` | 91 據點/145 邊、260 人物、48 事件；portraits 最小距離 2 |
 
-## 2. 面向清單掃描（有沒有「還沒人看过」的地方）
+## 2. 面向清單掃描（有沒有「還沒人看過」的地方）
 
 | 面向 | 檢查方式 | 結論 |
 |---|---|---|
