@@ -79,7 +79,7 @@
 | # | 航線（`from` ⇄ `to`，括號內為 `settlements.json` 的 id） | zone | 基礎成本 | 說明 |
 |---|---|---|---|---|
 | R1 | Southampton ⇄ Calais（`SOUTHAMPTON` ⇄ `CALAIS`） | `channel` | 1 | 最短路線；1347 後加萊為英方門戶 |
-| R2 | Norfolk ⇄ Sluis（`NORFOLK` ⇄ `SLUIS`） | `channel` | 1 | 羊毛東路 |
+| R2 | Norfolk ⇄ Sluis（`NORFOLK` ⇄ `SLUIS`） | `north_sea` | 1 | 羊毛東路（NORFOLK 只在 `north_sea` 港清單，zone 從資料檔） |
 | R3 | Newcastle ⇄ Bruges（`NEWCASTLE` ⇄ `BRUGES`） | `north_sea` | 2 | 羊毛與煤炭（北海航線） |
 | R4 | Harfleur ⇄ Southampton（`HARFLEUR` ⇄ `SOUTHAMPTON`） | `channel` | 2 | 1415 登陸路線 |
 | R5 | Bristol ⇄ Bordeaux（`BRISTOL` ⇄ `BORDEAUX`） | `biscay` | 2 | 酒與糧 |
@@ -92,6 +92,7 @@
 - **渡海條件**：起訖皆為 `port`；出發地由己方或盟友控制；`shipping ≥ 需求`（`shipping = Σ ship_cap(己方港口船塢)`，§4.6）。
 - **海權值**（值域覆蓋全區間，`rules.json.sea.control_base/control_per_ship = 0.5/0.5`）：
   `sea_control(zone) = clamp(0.5 + 0.5 × (own_ships − foe_ships)/max(4, own_ships + foe_ships), 0, 1)`；zone ∈ {`channel`、`north_sea`、`biscay`}，各區的港口成員清單在 `rules.json` 的 `sea.zones`（一個港可屬多區）。
+- `own_ships = Σ ship_cap`（ship_cap 每 1 點算一艘）：該 zone 內己方（含盟友）港口之船塢容量總和；`foe_ships = 同一定義`，改以該區與之交戰的敵對勢力中艦隊最強者計（兩個變數的唯一定義處）。
 - **封鎖**：門檻 `blockade_threshold = 0.35`（`rules.json.sea.blockade_threshold`）。`sea_control < blockade_threshold` 時，跨該區的航線每季 `blockade_chance = round(120 × (blockade_threshold − sea_control))`%（0–42%）檢定失敗：運輸損失 30% 兵力與全部重裝備；將領 15% 被俘 → 進入 §5.5 流程。25 對 0 艘船時 `sea_control = 1`、0 對 25 時 `= 0`，門檻可實際觸發。
 - 不做海戰戰棋（`trace` 標「原型不做」，只以海權值與封鎖檢定呈現）；史實對照：Sluys 1340 英制海峽、La Rochelle 1372 卡斯提爾奪海權（研究 02 §1，高）。
 

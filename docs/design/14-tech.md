@@ -61,7 +61,7 @@ src/
 
 - **格式**：單一 JSON（`{version, seed, turn, state, log_tail}`）；`version` 不符時拒絕載入並提示（不做向後相容的魔術）。
 - **存什麼**：全部 `state`（據點歸屬與屬性、軍隊、人物、外交、旗標、事件已觸發集合、`rng` 狀態）；**不存**派生值（`def_factor`、`supply` 等由公式重算）。
-- **怎麼存**：`localStorage`（`file://` 可用）＋「匯出／匯入」純文字（複製到剪貼簿，不依賴下載 API）。存檔大小目標 ≤ 400 KB。
+- **怎麼存**：`localStorage`，**鍵一律加專案前綴 `hundredlys.save.*`**（避免與同來源其他遊戲相衝）。`file://` 下 localStorage 與剪貼簿的可用性列入 M4 實測（`file://` 的 origin 在部分瀏覽器被視為不透明來源，可能禁用 storage 或 `navigator.clipboard`）：任一不可用 → 自動退回「顯示文字框讓玩家手動複製／貼上 JSON」的路徑，功能不損耗＋「匯出／匯入」純文字（複製到剪貼簿，不依賴下載 API）。存檔大小目標 ≤ 400 KB。
 - **讀檔後的確定性**：讀檔→再跑 N 季應與未中斷的對局逐位相同（`acceptance` D 組有一條專門驗這個）。
 
 ### 14.6 效能預算
@@ -87,3 +87,30 @@ src/
 | 介面與劇本 | `npm run test:full` | `tests/browser.js` | U／S 組，無頭瀏覽器進出 9 畫面、玩到指定季數 |
 
 `test`（快）必須在 30 秒內結束；開瀏覽器的都放 `test:full`（考題與工作規則要求）。
+
+
+### 14.8 存檔規格（v4 補齊）
+
+**畫面與入口**：新增 **S10 存檔／讀檔畫面**（§12.2 畫面清單）；遊戲中入口有三：頂欄圖示、選單（`Esc`）→「存檔／讀檔」、快捷鍵 `F5` 存／`F7` 讀。
+
+**存檔結構（頂層 10 個欄位）**：頂層 `save` 含 `version`／`seed`／`campaign`／`faction`／`turn`／`rules_hash`／`state`／`rng_state`／`log_tail`／`saved_at` 十欄；`turn` 的 `n` ＝該年第幾季（1–4）。下面是結構草圖（`=` 左邊是物件名，不是公式）：
+
+```
+save = { version, seed, campaign, faction, turn, rules_hash, state, rng_state, log_tail, saved_at }
+turn = { year, season, n }
+```
+
+`state` 內含 11 個次結構：`settlements`、`armies`、`officers`、`relations`、`diplomacy`（每對勢力一筆）、`church`（`church_policy`／`church_rel`／`papal_loyalty`）、`economy`、`sea`、`events`（已觸發集合與旗標）、`ai_memory`、`ui_prefs`。**不存派生值**（`def_factor`、`supply` 等由公式重算），讀檔後重算並與存檔的 `rules_hash` 比對。
+
+| 面向 | 規則 |
+|---|---|
+| 自動存檔時機 | 每季開始時、進入戰場前、事件解決後（各寫入 `auto` 槽，覆寫前不彈窗） |
+| 手動槽 | 3 個（`slot1..3`）＋ `auto`；顯示摘要：年季／勢力／據點數／金 |
+| 覆蓋確認 | 手動槽已有存檔 → 顯示「覆蓋既有存檔？（1415 秋・英格蘭・21 城）」，需確認；`auto` 不確認 |
+| 戰場中能否存檔 | **可以**（存棋盤、單位、行動佇列、回合數、天候與 rng 狀態）；但戰場中**不寫 auto**（避免每回合寫檔），戰鬥結束才更新 |
+| 匯出／匯入 | 匯出＝把 JSON 填入文字框供複製（並嘗試寫剪貼簿）；匯入＝貼上後解析，**先驗證再替換** |
+| 壞檔處理 | JSON 解析失敗或頂層欄缺 → 顯示錯誤訊息（含行號／缺欄名），**不改變目前局面**（雜湊不變） |
+| 版本不符 | `version` 或 `rules_hash` 不符 → 提示「存檔版本不符（vX ≠ vY），無法載入」，保留原局面不覆蓋 |
+| `localStorage` 鍵 | `hundredlys` = 本專案在 `localStorage` 的唯一鍵前綴（與 §14.5 同一套）：自動槽鍵名 = `hundredlys.save.auto`，手動槽 = `hundredlys.save.slot1`／`hundredlys.save.slot2`／`hundredlys.save.slot3`，版本戳 = `hundredlys.version`；遊戲內不寫其他前綴 |
+| `file://` 實測 | 需實測（驗收 D12）：`localStorage` 在 `file://` 是否可用（Chromium 可用；若被封則降為記憶體槽並在存檔畫面顯示警告）；瀏覽器剪貼簿在非安全內容可能不可用 → **一律顯示可全選複製的文字框讓玩家手動複製／貼上**，剪貼簿失敗不影響遊戲 |
+| 容量目標 | 1415 劇本第 120 季的存檔 ≤ **400 KB**（未壓縮 JSON，`log_tail` ≤ 200 行）；驗收 D10 |

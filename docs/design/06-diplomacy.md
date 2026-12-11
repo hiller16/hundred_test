@@ -19,15 +19,26 @@ war_weariness += 3（交戰中）／−2（和平），在停戰與和約後仍�
 
 | 指令 | 前置 | 費用/AP | 成功率公式 | 失敗後果 |
 |---|---|---|---|---|
-| `DIP-CEA` 停戰 | 交戰中 | 金 = `40 + 8 × Own/10`；1 AP | `P = 40 + war_weariness(B)/2 + (supply(A) < 50 ? +10 : 0) − (A.prestige − B.prestige)/4 − 前次拒絕次數 × 8` | 4 季不可再提；`rel −4`；若被拒 2 次 → B 認為 A 衰弱（A 的 `threat_score −5`） |
-| `DIP-PEA` 講和 | 交戰中且非本土淪陷期 | 3 AP | 提案必附**一款和約條款**（§6.4a）。雙方**各自**計算接受值 `accept_X`（兩個獨立式子，非鏡像，可同時 ≥ 55）：`accept_X = 50 + 戰績分 battle_record(X) + (war_weariness(X) − 50)/2 + clause_value(c, X)`；成立條件 `accept_A ≥ 55 ∧ accept_B ≥ 55`（AI 同式，無資訊優勢）。**戰績分** `battle_record(X) = clamp(6 × 近8季勝仗 − 6 × 近8季敗仗 + 5 × (近8季得地 − 失地), −30, +30)`；`clause_value` 見 §6.4a（受讓方扣、得利方加） | 談判破裂：`war_weariness +4`、`rel −3`、4 季冷卻 |
+| `DIP-CEA` 停戰 | 交戰中 | 金 = `40 + 8 × Own/10`；1 AP | `P = 40 + war_weariness(B)/2 + (supply(A) < 50 ? +10 : 0) − (A.prestige − B.prestige)/4 − 前次拒絕次數 × 8` | 4 季不可再提；`rel −4`；若被拒 2 次 → B 認為 A 衰弱（A 的 `threat −5`，`threat` 見 §6.6） |
+| `DIP-PEA` 講和 | 交戰中且非本土淪陷期 | 3 AP | 提案必附**一款和約條款**（§6.4a）。雙方各自計算接受意願 `willing_X`（兩個獨立式子，非鏡像，可同時 ≥ 55），公式見下方「**DIP-PEA 接受公式**」區塊——**戰況越差越願意簽**（與舊版方向相反，舊版令贏方反而更易接受）；成立條件 `willing_A ≥ 55 ∧ willing_B ≥ 55` | 談判破裂：`war_weariness +4`、`rel −3`、4 季冷卻 |
 | `DIP-ALL` 同盟 | `rel ≥ +35` 且非交戰 | 2 AP，金 30 | `P = 30 + rel/2 + 15 × (共同敵數量 ≥ 1) + (threat(X) > 60 ? +12 : 0) − (A.prestige > 75 ? 10 : 0) + diplomat.wit/4` | 提議被拒：`rel −5`、6 季冷卻 |
 | `DIP-AID` 求援 | 同盟或 `rel ≥ +55` | 1 AP，金 20 | `P = 25 + rel/3 + 10 × (A 正被入侵) − 15 × (B 自身交戰中) + (A 承諾領土割讓 ? +12 : 0)` | 拒絕則同盟 `rel −8`；接受後援軍規模 = `clamp(round(600 + 400 × (B.Own/10)), 400, 3000)` 人，最多 8 季 |
 | `DIP-MAT` 聯姻 | 雙方有可用聯姻對象且非交戰 | 2 AP，金 120（聘禮） | `P = 35 + rel/3 + (A.prestige + A.legitimacy − 100)/4 − (level_diff) × 4 + diplomat.charm/4` | 拒婚是重大恥辱：`rel −12`、`prestige −2`（史實：1396 Isabeau 婚約、1420 凱薩琳婚約的相反情況） |
 | `DIP-HOM` 要求行禮 | A 為宗主（`vassal` 關係或歷史主張） | 1 AP | `P = 40 + (A.legitimacy − 50)/2 − B.ambition/3 − (B.Own ≥ 8 ? 12 : 0)` | **拒絕即正當開戰理由**（1337 的結構，研究 02 §1，高）：A 可免 `prestige` 損失開戰 |
-| `DIP-MED` 教廷調停 | 教廷存在且非大分裂（1378–1417 效果減半） | 2 AP，金 60 | `P = 45 + (church 虔誠度 × 6) − (雙方 war_weariness 平均)/4 + 12 × (教廷正被某方支持)` | 拒絕調停者：`legitimacy −6`、`excommunication` 風險（8 季內 `loyalty −3` 全體附庸）；調停成立 → 雙方強制停戰 8 季，違約 `legitimacy −12` |
+| `DIP-MED` 教廷調停 | 教廷存在（`great_schism` 期間效果 ×0.5，§6.7） | 2 AP，金 60 | 成功率用 §6.7 的 `DIP-MED` 修正式（「piety × 6」舊寫法作廢） | 拒絕調停者：`legitimacy −6`、`excommunication` 風險（8 季內 `loyalty −3` 全體附庸）；調停成立 → 雙方強制停戰 8 季，違約依 §6.1b 破約罰（唯一定義） |
 | `DIP-SUB` 補助金 | 金流 | 1 AP，金 `100/200` | 必定成功但 8 季有效：受方 `war_weariness −8`、`rel +10`、若 4 季內對共同敵開戰則 A 得 `prestige +4` | 受方在補助期內對 A 開戰 → A 得「背棄」理由並全額退款 50% |
 
+**DIP-PEA 接受公式**（`willing` 的唯一定義處；§2.5、§8、驗收 F20 引用此區塊）：
+
+```
+willing_X = 50 − battle_record(X) + (war_weariness(X) − 50)/2 + clause_gain(c, X) + (50 − legitimacy_X)/4
+battle_record(X) = clamp(6 × 近8季勝仗 − 6 × 近8季敗仗 + 5 × (近8季得地 − 失地), −30, +30)   # 打贏為正，代入了負項
+clause_gain = §6.4a 表中「條款 c」×「本方 X 欄」的值（該條款對本方的利益）
+接受判定：willing_A ≥ 55 ∧ willing_B ≥ 55（AI 同式，無資訊優勢）
+範例（布勒蒂尼型）：法方屢敗 battle_record −30、war_weariness 80、legitimacy 40 → willing_B = 50+30+15−24+2.5 = 73.5 ≥ 55；
+  英方大勝 battle_record +30、war_weariness 60、割地利益 +8×4=32 → willing_A = 50−30+5+32+2.5 = 59.5 ≥ 55 → 條約可成。
+範例（特魯瓦型 1420）：法方 willing = 50+15+10−25+2.5 = 52.5 < 55 → **拒絕**（史實：查理七世不認），可加條款（e 款贖地）湊回 55。
+```
 - **同盟的自動解散**：`rel < 10`、或一方簽訂「割讓對方領土」的和約、或一方滅亡。
 - **威脅值 `threat`（唯一定義處，§9 直接引用）**：`threat(X) = clamp(20 + 3 × Own(X) + (prestige(X) − 50)/2 + (X 與我方交戰 ? 25 : 0), 0, 100)`；`threat > 65` 時其他勢力的 `DIP-ALL` 對 X 的敵國成功率 +12，且 AI 的結盟評分自動偏向反 X（§9.2）。研究 01 §3.3（IX 的 PUK 借鏡）。
 
@@ -38,15 +49,15 @@ war_weariness += 3（交戰中）／−2（和平），在停戰與和約後仍�
 - **聯姻冷卻**：`DIP-MAT` 成立後，雙方及其盟友 8 季內不得互相攻擊（§5.3 的 spouse 條款）。
 - **破約罰**（單方攻擊停戰／聯姻凍結中的對象）：`prestige −10`、`legitimacy −5`、所有第三國 `rel −8`；被害方獲得**正當開戰**（免 `prestige −5` 開戰成本，§6.1），且原停戰剩餘期滿額重計。
 
-### 6.4a 和約條款（DIP-PEA 的選單，`clause_value`）
+### 6.4a 和約條款（DIP-PEA 的選單，`clause_gain` 雙邊定義）
 
-| 條款 | 內容 | `clause_value(B)`（B = 收受方） | 生效條件 |
-|---|---|---|---|
-| a. 現狀 | 各回各領，互不賠付 | 0 | 無 |
-| b. 割地 | A 取得 k 座據點（Phase 內限定邊境相鄰省） | `−6 × k`（k ≤ 4） | k 座皆與 A 領土相鄰 |
-| c. 行禮 | B 轉為 A 的 `vassal`（§6.3） | `−15` | B.Own ≤ 8 或 `legitimacy_B < 35` |
-| d. 繼承 | A 為 B 的王位繼承人（特魯瓦型） | `−25` | A 持有 `claim(B)`（§6.4） |
-| e. 贖地 | A 歸還佔地 k 座（買和平） | `+6 × k`（A 自付臉面：`A_A −6 × k` 代入） | A 近 12 季佔有該地 |
+| 條款 | 內容 | `clause_gain(c, A)`（提案方得利） | `clause_gain(c, B)`（收受方得利） | 生效條件 |
+|---|---|---|---|---|
+| a. 現狀 | 各回各領，互不賠付 | 0 | 0 | 無 |
+| b. 割地 | A 取得 k 座據點（限定與 A 領土邊境相鄰） | `+8 × k` | `−6 × k`（k ≤ 4） | k 座皆與 A 領土相鄰 |
+| c. 行禮 | B 轉為 A 的 `vassal`（§6.3） | `+12` | `−15` | B.Own ≤ 8 或 `legitimacy_B < 35` |
+| d. 繼承 | A 為 B 的王位繼承人（特魯瓦型） | `+30` | `−25` | A 持有 `claim(B)`（§6.4） |
+| e. 贖地 | A 歸還佔地 k 座（買和平） | `−6`（A 付臉面） | `+6 × k` | A 近 12 季佔有該地 |
 
 - 破約攻擊現約條款下的對象：b/e 款領土**不回滾**（佔了就是佔了），c/d 款觸發內戰旗標（§2.5 的 `claimant`）。
 
@@ -70,7 +81,7 @@ A 對 B 的宣稱戰爭：正當開戰（prestige +3 而非 −5）、war_wearin
 
 | 指令 | 目標 | 執行者 | 成功率 | 效果（成功） | 失敗後果 |
 |---|---|---|---|---|---|
-| `STR-SED` 勸降 | 敵軍（士氣 < 45）或城（`dur < 40`、無包圍豁免） | 使者（charm）或戰場指揮官 | `P = 20 + (50 − morale)/2 + (encircled ? +15 : 0) + charm/4 − loyalty/3` | 守軍投降（轉為俘虜，將領走 §5.5）；城鎮按 §4.10「招降」 | 目標 `morale +5`（被鼓勵）、使者 4 季冷卻；若目標為將領 → 我方 `prestige −2` |
+| `STR-SED` 勸降 | 敵軍（士氣 < 45）或城（`dur < 40`、無包圍豁免） | 使者（charm）或戰場指揮官 | 統一式 `P_surrender`（§5.4 唯一定義；被圍走 `besieged_or_routed`，執行者 charm 以 /3 計入） | 守軍投降（轉為俘虜，將領走 §5.5）；城鎮按 §4.10「招降」 | 目標 `morale +5`（被鼓勵）、使者 4 季冷卻；若目標為將領 → 我方 `prestige −2` |
 | `STR-SOW` 離間 | 敵方將領（`loyalty < 85`） | `spymaster`／`wit` | `P = 30 + (85 − loyalty)/2 + wit/4 − target.wit/3 + (rival 存在 ? +10 : 0)` | 目標 `loyalty −15`，且與「被捏造的同謀者」結 `rival`；2 季內不可對同一目標再用 | 暴露：`rel(雙方) −6`、執行者 `loyalty −3`（被疑無能）、該國 AI 對我方情報降等（`intel_level −1`） |
 | `STR-COU` 反間 | 已知進行的敵方計略 | `wit` | `P = 45 + (executor.wit − target.wit)/2` | 計略反轉：發起方損失雙倍 AP/金，且目標方得 `intel +1` | 我方計略照常生效但 `prestige −1` |
 | `STR-RUM` 流言 | 一城或一軍 | `wit ≥ 50` 者 | 必定成功（效果弱），但可疊加 2 次 | 該地區 `order −6`、`unrest +8`、AI 對該地區的判斷錯誤率 +15%（僅影響 AI 自己的評分，不改真實數值） | 無（但重複使用同區 → 效果遞減至 0） |
@@ -90,7 +101,23 @@ A 對 B 的宣稱戰爭：正當開戰（prestige +3 而非 −5）、war_wearin
 
 **玩家永遠看全圖**（君主視角的資訊特權）；AI 依自己的 `intel_level` 評估，因此**低情報會導致 AI 判斷失誤**，這比給 AI 加成更乾淨（§9.4）。
 
-### 6.7 教廷（Papacy）作為半獨立行為者
+### 6.7 宗教：三個量、教廷座位、絕罰（v4 審查 item 五）
 
-- `papal_loyalty`（亞維儂／羅馬陣營，1378 大分裂後兩個教廷各自計值）：影響 `DIP-MED`、加冕合法性（`MIL-CRN` 需要教會關係 ≥ 50）、以及「克魯尼式」什一稅事件（`church = 虔` 時 `coin +80`）。
-- 教廷自己的 AI 不佔領土地，只根據「誰支持它」與「誰威脅義大利」調整 `mediation_bias`（簡化：支持法蘭西的亞維儂在 1337–1377 對法調停傾向 +10）。
+三個名字容易混的數值，這裡是**唯一定義處**（其他章只准引用）：
+
+| 量 | 存在哪 | 值域 | 語意 | 漲跌（完整清單） |
+|---|---|---|---|---|
+| `piety`（國王虔誠度） | 政策 `church` 的數值化（§4.11），**不是獨立狀態** | 虔 70／中 50／壓 30（`rules.json.religion.piety_map`） | 君主政策帶來的宗教效果強度 | 只隨政策改變；`壓` 時每年 `legitimacy −2`、教士登用 `−5` |
+| `church_rel`（教會關係） | 勢力狀態（每勢力一值） | 0–100 | 與**當前教廷座位**的關係；`MIL-CRN` 門檻（≥ 50）、`DIP-MED` 修正都讀它 | 開局依 `rules.json.religion.church_rel_init`（法 75／英 60／其他 50–70）；`+5` DIP-MED 成功、`+3` 繳什一稅、`+2` 本國完成 MIL-CRN；`−2/季`（policy=壓）、`−10` 被絕罰、`−5` 搶教產事件 |
+| `papal_loyalty`（教廷忠誠度） | 教廷行為者狀態：`state.church.papal_loyalty[seat][faction]` 二維矩陣；**初始值在 `data/factions.json` 的 `curia.papal_loyalty_init`**（`curia.seats` 列出當時的座位） | −100～+100 | 教廷（誰坐這個座位）對各勢力的偏好，決定 `DIP-MED` 的偏向與什一稅對象 | `+10` 補助教廷（金 150）、`+6` 支持其對立教宗、`−8` 攻擊教廷領地（AVIGNON）、每季向 0 衰減 −1；初始：1337 亞維儂座（法 +40、英 −20、納瓦拉 +10）、1415／1429 **羅馬座**（法 −10、英 +25、勃艮第 +10） |
+
+- **教廷座位（`curia_seat`）**：`avignon`（1309–1417）→ `rome`（1417 康士坦斯大公會議後）。劇本數據：1337 `avignon`、1415／1429 `rome`——**亞維儂在 1415／1429 只是教廷領地（AVIGNON 節點 `owner = papal`），不再是教宗駐蹕地**。§10 劇本表與事件文字照此寫。
+- **大分裂（1378–1417，flag `great_schism`）**：期間出現**第二座位**（對立教宗），`DIP-MED` 成功率 ×0.5（讀 `great_schism`，不是另一個 flag）、`MIL-CRN` 只認「己方支持的那一座」且 `church_rel` 門檻 +10。1337 劇本 flag 為 `armed_1378`（尚未發生）；**不再有 `papal_schism` 這個重複 flag**（v4 審查 item 五.4）。
+- **`DIP-MED`（修正後）**：`P = 45 + (piety − 50)/6 + (papal_loyalty[curia][A] + papal_loyalty[curia][B])/8 − war_weariness_avg/4 + diplomat.charm/10`；`great_schism` 時 `×0.5`；`piety` 三檔映射見上表（「× 6」的舊寫法作廢）。
+- **絕罰（excommunication）完整規則**（v4 審查 item 五.3）：
+  - **誰發動**：教廷行為者每 4 季擲定一次，對象＝`church_rel < 30` 或「拒絕 `DIP-MED` 後又開戰」的勢力（多國符合時選 `papal_loyalty` 最低者）。
+  - **效果**（`excommunicated = 8 季`）：附庸與封臣 `loyalty −3/季`；`DIP-ALL` 提案成功率 −10（誰都不敢接）；`MIL-CRN` 不可用；`legitimacy −2/年`；敵國對其開戰免 `prestige` 懲罰。
+  - **解除**（任一）：①**獻金** 200 金 → 立即；②**和解**：`church_rel` 自然回到 ≥ 50；③**贖罪行動**：對異教徒／敵國完成一次攻下 `capital` 的戰役（4 季內有效）。解除後 8 季內教廷對同一勢力不再重複發動。
+  - **對抗**：`church = 壓`（本國教會不完全執行教廷命令，§4.11 的政策欄）者，上述懲罰 ×0.5，但對應座位的 `papal_loyalty −10`（代價轉移到教廷偏好）。本節是本表三個量的唯一定義處，§6.8 已刪除（v4 審查 item 五.1）。
+
+

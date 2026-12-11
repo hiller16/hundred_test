@@ -124,6 +124,8 @@ const groups = {
     record('L01', '文件用字為繁體（Big5 全集掃描）', n === 0,
       n === 0 ? '0 處非繁體字（Big5 外 CJK 全檢）' : n + ' 處（' + out.split('\n')[0].slice(0, 100) + '）');
   },
+  /* v4 審查 8c：檢查器自己的破壞性自我測試（speccheck 太寬就會在這裡紅） */
+  selftest: () => forward('ST', 'speccheck 破壞性自我測試（刪定義式／清空驗收欄必須變紅）', 'tools/speccheck_selftest.js'),
   formulas: () => skip('F', '公式單元測試（tests/formulas.js）', 'M1 建立（§4–§7 每條公式 3 個案例）', 1),
   battle: () => skip('B', '戰鬥測試（tests/battle.js）', 'M1 建立（B-01…B-17，§13.3C）', 1),
   determinism: () => skip('D', '確定性（tests/determinism.js）', 'M1 建立（同種子重播 30 季）', 1),
@@ -133,7 +135,7 @@ const groups = {
   build: () => full ? skip('X', '單檔交付體檢（tools/build.js）', 'M5 建立（dist/index.html）', 5) : null,
 };
 
-const order = wanted.length ? wanted : ['spec', 'data', 'lang', 'formulas', 'battle', 'determinism'].concat(full ? ['ai', 'scenarios', 'browser', 'build'] : []);
+const order = wanted.length ? wanted : ['spec', 'selftest', 'data', 'lang', 'formulas', 'battle', 'determinism'].concat(full ? ['ai', 'scenarios', 'browser', 'build'] : []);
 for (const g of order) {
   if (!groups[g]) { record('GRP', '群組名稱可辨識（' + g + '）', false, 'run.js 不認識此群組（拼錯或尚未實作）'); continue; }
   groups[g]();

@@ -133,7 +133,7 @@ const ROWS = [
 
   `BOCICAUJ|布錫科翁（J.）|Jean II Le Maingre, dit Boucicaut|H|france|commander|1366|1421|0|84,90,70,62,72|94,60|dismounted_tactics;charge_breaker|kin:BOCICAUM:3;kin:CHARLESVI:1|MARSHAL|5|法國元帥，阿金庫爾時幾乎突入敵陣|B|-`,
 
-  `SAINTRPO|安布拉斯·德·帕拉達|Amédée de Pommères? — see notes|H|france|commander|1380|1440|0|72,78,66,58,60|88,55|forager|rival:BEDFORD:2|SAINTCHIN|4|「法蘭克弩手」制度的推動者之一|C|-`,
+  `SAINTRPO|安布拉斯·德·帕拉達|Amédée de Pommères? — see notes|H|france|commander|1380|1440|0|68,70,64,56,58|88,55|forager|rival:BEDFORD:2|SAINTCHIN|4|「法蘭克弩手」制度的推動者之一|C|-`,
 
   `MONTMO|蒙莫朗西元帥|Jean II de Montmorency, Marshal of France|H|france|commander|1365|1417|0|74,80,62,55,62|88,60|charge_breaker;rival:EXETERHB:1|MONTMORE|4|1411 任元帥，1417 被英軍逐出諾曼第|B|-`,
 
@@ -558,6 +558,8 @@ const factionIds = ['england','france','burgundy','brittany','scotland','castile
 const settlementIds = new Set(JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'data', 'settlements.json'), 'utf8')).settlements.map((s) => s.id));
 // §5.1 / §11.2 bounds live in data/rules.json (single source with speccheck.js)
 const CB = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'data', 'rules.json'), 'utf8')).cast_bounds;
+// scenario start years (data/scenarios.json), used by the appear auto-fill (A16)
+const SCENARIO_YEARS = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'data', 'scenarios.json'), 'utf8')).scenarios.map((s) => s.year);
 let relBroken = 0;
 for (const o of characters) {
   if (!factionIds.includes(o.faction)) fail('bad faction ' + o.faction + ' on ' + o.id);
@@ -599,6 +601,81 @@ console.log('hero budget: all>=80 ' + allGe(80) + '/' + CB.all_ge_80_max + ', al
  * order, which is itself fixed) until it is at distance >= 2 from every earlier
  * character; earlier characters are never mutated afterwards, so the result is
  * reproducible and cannot be broken by a later insert. */
+/* ---- v4 review 9: name normalisation, unverifiable records, appear filling --
+ * (a) ID_MERGE: duplicate historical records collapsed onto one id.
+ * (b) NAME_FIX: interface names must be full Chinese translations (§11.6 says
+ *     「中文名（原文名）」 — Latin may only appear in the `en` column).
+ * (c) UNVERIFIED: no source could be found, so the record is re-tagged as
+ *     fictional (docs/design/11.5) instead of keeping a placeholder name.
+ * (d) appear: 0 means 「登場於劇本開局之前」; when a character is still under
+ *     the service age (cast_bounds.appear_offset) at the first scenario's start
+ *     year, appear must state the real debut year (acceptance A16). */
+const ID_MERGE = { BOUCICAUJ: 'BOCICAUJ' };
+const NAME_FIX = {
+  DUNOIS: '奧爾良的私生子迪努瓦', BOCICAUJ: '布錫科翁二世', BOUCICAUI: '布錫科翁一世',
+  CLISSON: '克萊松元帥奧利維耶', GUIPENT: '埃爾韋·德萊昂', LAVALGU: '拉瓦爾勳爵吉伊',
+  POIXJ: '瓦盧瓦的路易·德普瓦', MEHUNJ: '默倫的讓', ORLRET: '奧爾良守將布耶伊',
+  SORZJ: '讓·德索茲', BOURGTH: '蒙瑟梅爾的托馬斯', FITSRICH: '阿倫德爾勳爵菲茨阿蘭',
+  STAFFO: '斯塔福德勳爵休', BOURGAN: '安茹公爵路易四世', CROUHS: '編年史家德克魯瓦',
+  LAHIRE: '鐵手拉伊爾', XAINTR: '桑特雷耶', GSALL: '熱拉德·德魯西永',
+  BROSSEJ: '讓·德布洛斯', CORMED: '拉特雷穆瓦耶', RICEM: '里什蒙元帥阿蒂爾',
+  GILESR: '吉爾·德萊', DUNBAR2: '第二代道格拉斯伯爵阿奇博爾德',
+  ARCHB3: '恐怖者阿奇博爾德四世', STEWJOB: '奧爾巴尼公爵約翰', SYMPH: '鄧尼恩的約翰',
+  STEWROB: '奧爾巴尼公爵羅伯特', LORNJOH: '群島之主約翰·麥克唐納',
+  ARGYLC: '阿蓋爾勳爵鄧肯·坎貝爾', DOUGBEAU: '阿索爾伯爵威廉·道格拉斯',
+  CARRYL: '托馬斯·卡雷爾', FERRERSH: '費勒斯勳爵威廉', BEAUFORTJ: '弗爾圖伯爵讓·博福特',
+  CAMPBAP: '阿拉貢王阿方斯五世', CARLOTVI: '維亞納王子夏爾', DUNOMAR: '奧特梅爾的瑪麗',
+  ROBERTST: '奇切斯特主教羅伯特',
+};
+const EN_FIX = {
+  BOCICAUJ: 'Jean II Le Maingre, dit Boucicaut, Marechal de France',
+  BOUCICAUI: 'Jean I Le Maingre, dit Boucicaut I, Marechal de France',
+  SAINTRPO: 'Ambrand de Parada, captain of the Comtat (fictional)',
+  GUIPENT: 'Hervé de Léon, captain of Guérande (fictional)',
+  SORZJ: 'Jean de Sorz, sergeant-major of the Pont (fictional)',
+  GSALL: 'Gérard de Roussillon, gun-founder of Avignon (fictional)',
+  SYMPH: 'John Stewart of Dunearn, clerk-ambassador (fictional)',
+  CARRYL: 'Thomas Carryl, captain of a Scottish contingent (fictional)',
+  HARRINGC: 'Jean VI, Count of Harcourt',
+};
+const UNVERIFIED_FICTIONAL = ['SAINTRPO', 'GUIPENT', 'SORZJ', 'GSALL', 'SYMPH', 'CARRYL'];
+const DEATH_FIX = { PEMBROKEA: 1348 };
+
+/* merge duplicate records before anything references them */
+(function mergeIds() {
+  for (const [from, to] of Object.entries(ID_MERGE)) {
+    const idx = characters.findIndex((c) => c.id === from);
+    if (idx < 0) continue;
+    characters.splice(idx, 1);
+    for (const c of characters) {
+      c.rel = (c.rel || []).map((r) => {
+        if (r[1] !== from) return r;
+        console.log('REL redirect ' + c.id + ': ' + from + ' -> ' + to);
+        return [r[0], to, r[2]];
+      });
+    }
+    console.log('MERGED duplicate record ' + from + ' -> ' + to);
+  }
+})();
+
+for (const c of characters) {
+  if (NAME_FIX[c.id]) c.zh = NAME_FIX[c.id];
+  if (EN_FIX[c.id]) c.en = EN_FIX[c.id];
+  if (DEATH_FIX[c.id]) c.death = DEATH_FIX[c.id];
+  if (UNVERIFIED_FICTIONAL.includes(c.id)) {
+    c.historical = false;
+    c.notes = (c.notes && c.notes !== '-' ? c.notes + '；' : '') + '查無史實出處，改列虛構人物（§11.5）';
+  }
+  if (/[A-Za-z]/.test(c.zh)) fail('zh name still contains Latin: ' + c.id + ' = ' + c.zh);
+  /* appear auto-fill (acceptance A16) */
+  const firstScenario = Math.min.apply(null, SCENARIO_YEARS);
+  if (c.appear === 0 && c.birth + CB.appear_offset > firstScenario) {
+    // short-lived characters (e.g. EDWARDOF, d.1371) clamp to the year of death
+    c.appear = Math.min(c.birth + CB.appear_offset, c.death === 0 ? Infinity : c.death);
+  }
+  if (c.death !== 0 && c.appear !== 0 && c.appear > c.death) fail('appear after death ' + c.id);
+}
+
 characters.forEach((o, i) => { o.port = portrait(i, o); });
 const W = { face: 3, hair2: 3, head: 2, cloth: 2, hair: 1, beard: 1, skin: 1 };
 function dist(a, b) { let d = 0; for (const k of Object.keys(W)) d += W[k] * Math.abs(a[k] - b[k]); return d; }
@@ -617,13 +694,127 @@ function trySeparate(o, prev) {
 for (let i = 1; i < characters.length; i++) {
   if (!trySeparate(characters[i], characters.slice(0, i))) fail('cannot separate portrait ' + characters[i].id + ' from all earlier ones');
 }
-let worst = Infinity, worstPair = '';
-for (let i = 0; i < characters.length; i++) {
-  for (let j = i + 1; j < characters.length; j++) {
-    const d = dist(characters[i].port, characters[j].port);
-    if (d < worst) { worst = d; worstPair = characters[i].id + '/' + characters[j].id; }
+/* ---- v4 review 二.3: silhouette pass ------------------------------------
+ * Colour-only fields (skin/hair2/face) may not carry the distinction: two
+ * characters of the SAME faction who co-appear in some scenario must differ
+ * in >= 2 of the four silhouette fields (head, hair, beard, cloth).
+ * Assignment is greedy and deterministic: members are processed in
+ * (appear year, id) order and take the first role-appropriate candidate
+ * (head from a rank pool, cloth from a rank pool, hair/beard full range with
+ * women restricted) that satisfies the rule against every earlier member
+ * that shares a scenario with them. Earlier members therefore keep values
+ * close to the role default; later members deviate within the same pools. */
+const HEAD_POOL = {
+  0: [0, 1, 2, 3, 4], 1: [1, 0, 2, 3, 4], 2: [2, 0, 1, 3, 4],
+  3: [3, 4, 2, 0, 1], 4: [4, 3, 2, 0, 1], 5: [5, 6], 6: [6, 5], 7: [7],
+};
+// Attire may vary only within the same social rank band (§12.1 cloth 0–7:
+// 0 commoner, 1 leather, 2 mail, 3 plate, 4 gown, 5 robe, 6 fur, 7 royal).
+const CLOTH_POOL = {
+  0: [0, 1], 1: [1, 2, 0], 2: [2, 1, 3], 3: [3, 2],
+  4: [4, 5], 5: [5, 4], 6: [6, 7], 7: [7, 6],
+};
+/* 「同劇本會同時登場」以整個戰役時間窗為準（start .. start + T_limit/4），
+ * 與 tools/portfit.js 的量測口徑同一份來源（portfit 讀 scenarios.json）。 */
+const PF_CO = require('./portfit.js');
+const appearYearOf = (o) => (o.appear > 0 ? o.appear : o.birth + CB.appear_offset);
+const coAppear = (a, b) => PF_CO.sharedYear(a, b) != null;
+const silDist = (a, b) => (a.port.head !== b.port.head ? 1 : 0) + (a.port.hair !== b.port.hair ? 1 : 0)
+  + (a.port.beard !== b.port.beard ? 1 : 0) + (a.port.cloth !== b.port.cloth ? 1 : 0);
+function silhouettePass() {
+  const byFaction = {};
+  for (const o of characters) (byFaction[o.faction] = byFaction[o.faction] || []).push(o);
+  for (const f of Object.keys(byFaction).sort()) {
+    const arr = byFaction[f].slice().sort((a, b) =>
+      appearYearOf(a) - appearYearOf(b) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    const placed = [];
+    for (const o of arr) {
+      const isF = FEMALE_FIX.includes(o.id);
+      const hPool = HEAD_POOL[o.port.head] || [o.port.head];
+      const cPool = [o.port.cloth].concat((CLOTH_POOL[o.port.cloth] || []).filter((x) => x !== o.port.cloth));
+      const hairs = isF ? [6, 7] : [0, 1, 2, 3, 4, 5, 6, 7];
+      const beards = isF ? [0] : [0, 1, 2, 3, 4, 5, 6, 7];
+      const peers = placed.filter((p) => coAppear(o, p));
+      let done = false;
+      for (const hd of hPool) {
+        for (const cl of cPool) {
+          for (const hr of hairs) {
+            for (const bd of beards) {
+              const cand = { port: { head: hd, hair: hr, beard: bd, cloth: cl } };
+              if (peers.every((p) => silDist(cand, p) >= 2)) {
+                o.port.head = hd; o.port.hair = hr; o.port.beard = bd; o.port.cloth = cl;
+                done = true; break;
+              }
+            }
+            if (done) break;
+          }
+          if (done) break;
+        }
+        if (done) break;
+      }
+      if (!done) fail('silhouette: no role-appropriate candidate for ' + o.id + ' (' + f + ')');
+      placed.push(o);
+    }
   }
 }
+silhouettePass();
+
+/* pixelPass — acceptance A05 measures RENDERED pixels (tools/portfit.js is the
+ * single measuring point shared with speccheck/portcheck), so the repair works
+ * on that same metric instead of a parameter-vector proxy. Deterministic loop:
+ * measure → for every below-threshold pair (and every silhouette violation)
+ * bump the alphabetically-later member's next field in pixel-impact order
+ * (cloth > head > hair > beard > hair2 > skin > face), re-measure, repeat.
+ * Field choices stay inside the role-appropriate pools used by silhouettePass. */
+const PIXEL_FIELDS = ['cloth', 'head', 'hair', 'beard', 'hair2', 'skin', 'face'];
+function fieldOptions(o, f) {
+  const isF = FEMALE_FIX.includes(o.id);
+  if (f === 'head') return (HEAD_POOL[o.port.head] || [o.port.head]).filter((x) => x !== o.port.head);
+  if (f === 'cloth') return (CLOTH_POOL[o.port.cloth] || [o.port.cloth]).filter((x) => x !== o.port.cloth);
+  if (f === 'hair') return (isF ? [6, 7] : [0, 1, 2, 3, 4, 5, 6, 7]).filter((x) => x !== o.port.hair);
+  if (f === 'beard') return (isF ? [0] : [0, 1, 2, 3, 4, 5, 6, 7]).filter((x) => x !== o.port.beard);
+  if (f === 'hair2') return [0, 1, 2, 3, 4, 5, 6].filter((x) => x !== o.port.hair2);
+  if (f === 'skin') return [0, 1, 2, 3, 4, 5, 6, 7].filter((x) => x !== o.port.skin);
+  return [0, 1, 2, 3, 4, 5, 6, 7].filter((x) => x !== o.port.face);
+}
+/* each character keeps a cursor so repeated bumps walk through fields in order */
+const bumpCursor = new Map();
+function bumpPortrait(o) {
+  const start = bumpCursor.get(o.id) || 0;
+  for (let n = 0; n < PIXEL_FIELDS.length; n++) {
+    const f = PIXEL_FIELDS[(start + n) % PIXEL_FIELDS.length];
+    const opts = fieldOptions(o, f);
+    if (!opts.length) continue;
+    o.port[f] = opts[(o.port[f] + 1) % opts.length];
+    bumpCursor.set(o.id, (start + n + 1) % PIXEL_FIELDS.length);
+    return true;
+  }
+  return false;
+}
+let portReport = null;
+function pixelPass() {
+  const PF = require('./portfit.js');
+  const indexById = {};
+  for (let i = 0; i < characters.length; i++) indexById[characters[i].id] = i;
+  let iter = 0, m = null;
+  for (; iter < 24; iter++) {
+    m = PF.measure(characters);
+    const bad = m.offending().map((p) => [characters[p.i], characters[p.j]]);
+    for (const s of m.silBad) bad.push([characters[indexById[s.a]], characters[indexById[s.b]]]);
+    if (!bad.length) break;
+    for (const [a, b] of bad) {
+      const victim = a.id <= b.id ? b : a;
+      if (!bumpPortrait(victim)) fail('pixelPass: no field left to change for ' + victim.id);
+    }
+  }
+  portReport = m;
+  if (m.offending().length) fail('pixelPass: ' + m.offending().length + ' pair(s) still below threshold after 24 passes');
+  if (m.silBad.length) fail('pixelPass: ' + m.silBad.length + ' silhouette violation(s) remain');
+}
+pixelPass();
+
+const worst = portReport.x;
+const worstPair = portReport.xPair.a + '/' + portReport.xPair.b;
 
 if (ERRORS.length) {
   console.error('gen_chars: ' + ERRORS.length + ' problem(s)');
@@ -665,7 +856,10 @@ console.log('WRITE data/characters.json');
 console.log('count: ' + characters.length + '  historical: ' + hist + '  fictional: ' + (characters.length - hist));
 console.log('eras: ' + JSON.stringify(era));
 console.log('alive&appeared per scenario: ' + JSON.stringify(perScenario));
-console.log('portrait min distance: ' + worst + ' (' + worstPair + ')');
+console.log('portrait pixels: X=' + (portReport.x * 100).toFixed(2) + '% (' + worstPair + ')'
+  + ' Y=' + (portReport.y * 100).toFixed(2) + '% (' + portReport.yPair.a + '/' + portReport.yPair.b + ')'
+  + ' silBad=' + portReport.silBad.length
+  + ' thresholds X>=' + (portReport.rulesUsed.x_min_all * 100) + '% Y>=' + (portReport.rulesUsed.y_min_same_fac * 100) + '%');
 const facCount = {};
 for (const c of characters) facCount[c.faction] = (facCount[c.faction] || 0) + 1;
 console.log('factions: ' + JSON.stringify(facCount));

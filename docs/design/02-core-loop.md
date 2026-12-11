@@ -59,6 +59,50 @@
 - **正向迴圈**：據點 → 稅與糧 → 軍隊 → 更多據點。
 - **負向煞車**（三個，全部有公式）：（1）補給線長度（§3.7）；（2）治安與 `unrest`（佔領越多越難治，§4.5）；（3）反霸權外交（`prestige`／領地數過高 → 其他人結盟，§6.6）。
 
+### 2.4a 全書共用識別字定義表（v4 補，審查 item 8a）
+
+各章公式裡出現的識別字一律在**本表**或該章的「`name` = …」式定義；只有在文章裡被提到不算定義（`speccheck` 的 `SC-M:vars` 就是照這個口徑查，破壞性自我測試會刪掉一個定義式確認會紅）。
+
+| 識別字 | 定義 |
+| --- | --- |
+| `grain` | = 儲備糧（單位 man-season，§4.2 產出、§4.2 與 §7 消耗）；每季結算時 `yield_grain` 入庫、`army_upkeep_grain` 出庫 |
+| `market_lv` | = 據點市場設施等級 0–3（§4.6），`yield_coin ×(1 + 0.03 × market_lv)`（§4.1） |
+| `banking` | = 據點 `tags` 的取值之一（僅 Montpellier、Avignon、London、Bruges）；`has_tag(banking) = 1` 時 `yield_coin ×1.10`（§4.1） |
+| `pop_growth` | = 每年冬季的人口增減量（戶，§4.4）＝ `floor(pop × rate / 100)` |
+| `exec` | = 執行該指令的人物物件（該據點太守；無太守時為君主，其 `admin` 以 `min(50, monarch.admin)` 計且 AP +1，§4.8） |
+| `ship_cap` | = 單一港口的造船容量（`dock` 每級 +12，§4.6）；`shipping = Σ ship_cap`（§3.6） |
+| `maritime` | = 據點 `tags` 的取值之一（航海傳統）：計入 `market_lv_avg`（§4.9），且該據點 `INT-SHP` 的 `specialty_bonus` 成立（§4.8） |
+| `prestige` | = 聲望（0–100，§2.4 四資源之一）；會戰、條約、登用與反霸權（§6.6）判定都讀它 |
+| `death_year` | = 人物「預計死亡年」（§11.2：`death = 0` 的虛構人物改讀本欄，引擎以 `death_year` 判斷老死） |
+| `def_terrain` | = 地形的守方防禦乘數（§7.2 地形表：plain 1.00、wood 1.15、`field_earthwork` 1.30、wall 見 §7.9…） |
+| `routed` | = 單位狀態旗標（1/0）：`morale ≤ rout_threshold` 時成立（§7.5 F），潰逃中不可攻擊、每過敵鄰格折損 |
+| `sticky` | = 版面元素的 CSS 定位模式：頂部狀態列與底部指令列在視窗捲動時貼住邊緣（§12.8），不是公式變數 |
+| `monarch` | = 勢力的君主人物物件；公式取 `monarch.admin` 等欄位（無太守的據點由君主代執行，§4.8） |
+| `min_dist(a, b)` | = 兩者在據點圖上的最短距離（跳數，含地形成本，§3.5 的 `dist` 之最短路徑）；勝負條件用它判「夠不夠到」 |
+| `ruin` | = 據點狀態：`pop < 500` 時成立 → 不可徵兵、`yield_coin`／`yield_grain ×0.5`（§4.4） |
+| `arsenal_lv` | = 該據點兵工廠的設施等級（0–3，§4.6）；`arms_prod` 以 `6 × Σ arsenal_lv` 計（§4.7） |
+| `foundry_lv` | = 該據點鑄砲廠的設施等級（0–3，§4.6）；`arms_prod` 以 `4 × Σ foundry_lv` 計（§4.7） |
+| `armor_class(type)` | = 兵種 `type` 的裝甲等級換算的武裝消耗係數：`leather 0.5｜mail 1.0｜plate 2.0`（§4.7）；每 100 人消耗 `arms × armor_class(type)` |
+| `ill_armed` | = 單位狀態旗標（1/0）：`arms` 不足時徵到的兵（該單位 `prot ×0.7`、`atk ×0.9`，§4.7） |
+| `consent_this_year` | = 本年議會是否已同意撥款（1/0，§4.3）；`feudal_levy` 的式讀它（§4.7） |
+| `stipend` | = 薪餉制政策旗標（0/1，§4.7）：啟用後 `knight` 維護 `×1.3`、`feudal_levy` 上限 `+1` |
+| `owner_change` | = 該據點在 12 季內換過擁有者（1/0）；§4.10 的 `unrest` 式讀它 |
+| `level_diff` | = `DIP-MAT` 聯姻雙方人物的 `level` 差（絕對值，§6.2 的成功率式讀它） |
+| `executor` | = 執行該指令／計略的人物物件（§6.5；`P` 式取 `executor.wit`、`executor.admin`） |
+| `intel` | = 我方對某勢力掌握的情報值（0–100，§6.4）；`intel_level` = 它的分檔 `∈ {0..3}`（同一來源，§6.4） |
+| `visibility` | = 戰場可見度（0–1，§7.4）：濃霧、夜襲使其減半，伏兵與 `intel` 判定讀它 |
+| `curia_seat` | = 當前教廷座位（取值 `avignon`／`rome`，§6.7）；資料在 `factions.json` 的 `curia.seats` 與 `curia.seat_of_scenario` |
+| `war_weariness_avg` | = 交戰雙方 `war_weariness` 的平均值（§6.7 的 `DIP-MED` 式讀它） |
+| `posture_init` | = 行動順序的姿態修正：`Defensive +1`、`Advance 0`、`Evade −1`（§7.4 的 `initiative`） |
+| `type_init` | = 行動順序的兵種修正：輕裝正、重裝負（§7.4 的 `initiative`，數值見 `rules.json`） |
+| `elev_a` | = 攻方所在格的高度（0–3，§7.2 高低差式） |
+| `elev_d` | = 守方所在格的高度（0–3，§7.2 高低差式） |
+| `id_hash` | = 人物 id 的整數雜湊（§12.1）：`face = (id_hash % 8)`、`hair2 = ((id_hash >> 3) % 7)` |
+| `viewport_h` | = 瀏覽器視窗可視區高度（px，§12.8）：`scale = clamp(floor(viewport_h / 560), 1, 3)` |
+| `diff(a, b)` | = 兩張肖像的差異像素比例（§12.1、驗收 A05）＝ 32×32 圖上「最大色差 > `color_thr`」的像素數 ÷ 1024 |
+| `silhouette` | = 肖像四個輪廓欄的總稱（`head` 頭飾、`hair` 髮型、`beard` 鬍子、`cloth` 服裝，§12.1）；同勢力且同劇本的兩人至少差 `silhouette_min = 2` 項 |
+
+
 ### 2.5 正統性 legitimacy（0–100）
 
 `legitimacy` 是本作的第四種資源（金、糧、人之外的「能收多少、能叫多少」）。
@@ -76,7 +120,7 @@
 - 稅收同意機率（§4.3）：`+ (legitimacy − 50)/2`。
 - 登用成功率（§5.4）：`+ (legitimacy − 50)/3`。
 - 附庸／封臣忠誠漂移（§5.4）：`loyalty += (legitimacy − 50)/20`。
-- AI 是否願意與你和約（§6.1）：`peace_score += legitimacy/4`。
+- AI 是否願意與你和約：接受意願 `willing_X`（§6.2 接受公式）含正統性項 `(50 − legitimacy_X)/4`——正統性越低越願意終戰。
 
 ### 2.6 全域規則：AP 與冷卻
 
@@ -116,7 +160,7 @@
 #### 2.8.3 勃艮第——「兩邊之間的仲裁者」
 
 - **仲裁勝利（史實路線）**：`H(Dijon) ∧ H(Lille) ∧ H(Arras)` 且（與英或法簽訂同盟後又退出）＋ `prestige ≥ 70`，且英法兩國都處於戰爭狀態、且對勃艮第都「夠不到」：對 X ∈ {英格蘭, 法蘭西}，`status(X, 勃艮第) ∈ {ceasefire, alliance, peace}` 或 `min_dist(X 的前線軍隊, 勃艮第邊境據點) ≥ 4 跳`（兩個條件皆可從狀態直接計算，「前線軍隊」= 該國距勃艮第最近的一支軍隊）。
-- **獨立王國勝利（霸道路線）**：控制 ≥ 14 個 `region ∈ {lowlands, burgundy_free}` 的據點（region 欄直接可數），且 `legitimacy ≥ 70`（需要教廷加冕，對應 1430 Golden Fleece 事件）。
+- **獨立王國勝利（霸道路線）**：控制 ≥ 10 個 `region ∈ {lowlands, burgundy_east}` 的據點（資料檔兩區合計 11 個，門檻取 10 才可達），且 `legitimacy ≥ 70`（需要教廷加冕，對應 1430 Golden Fleece 事件）。
 - **失敗**：被英或法任一方吞併（全部據點淪陷），或低地城市 `unrest ≥ 60` 連續 4 季（根特叛亂）。
 
 #### 2.8.4 布列塔尼——「在兩個王冠之間存活」
@@ -127,7 +171,7 @@
 
 #### 2.8.5 蘇格蘭——「古老同盟的重量」
 
-- **勝利**：英格蘭不持有 `region = scotland` 的任何據點（含 Berwick：`H(Berwick, scotland)` 奪回，或英國內戰狀態）＋ 對法同盟存續 ≥ 20 季。
+- **勝利**：英格蘭不持有 `region = scotland` 的任何據點，且對法同盟存續 ≥ 20 季。**Berwick 的 `region` 就是 `scotland`**（`settlements.json` 的 `region` 欄；Berwick 地理在蘇格蘭、1337 時由英國持有，是英蘇邊境爭奪點），因此「奪回 Berwick」已被同一條件覆蓋——判定只查 `region = scotland` 的據點有無英籍持有者，不需另外寫 Berwick 例外。
 - **失敗**：Edinburgh 與 Stirling 同時淪陷，或對法同盟因法國戰敗而解除且仍處戰爭。
 - **設計註記**：蘇格蘭的「勝利」很可能是**靠英國內亂與法國的反攻**取得，因此蘇格蘭是最佳「配角玩家」；AI 版蘇格蘭會主動執行 `DIP-AID` 派遠征軍（1424 Verneuil 的史實代價會自然出現）。
 

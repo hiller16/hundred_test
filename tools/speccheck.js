@@ -21,7 +21,8 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const DOCS = path.join(ROOT, 'docs');
+const DOCS = process.argv.includes('--docs')
+  ? path.resolve(process.argv[process.argv.indexOf('--docs') + 1]) : path.join(ROOT, 'docs');
 const DESIGN = path.join(DOCS, 'design');
 const DATA = path.join(ROOT, 'data');
 const verbose = process.argv.includes('--verbose');
@@ -189,7 +190,10 @@ for (const c of characters) {
   const B = rules.cast_bounds;
   const okYear = (c.birth < c.death || c.death === 0) && c.birth >= B.birth_min && c.birth <= B.birth_max && (c.death === 0 || c.death <= B.death_max);
   if (!okYear) { badYear += 1; if (badSamples.length < 5) badSamples.push(c.id + ' 生卒 ' + c.birth + '-' + c.death); }
-  if (c.appear !== 0 && c.appear < c.birth + B.appear_offset) badAppear += 1;
+  // §11.2: appear ≥ birth+15, except characters who died before adulthood
+  // (appear clamps to death year, e.g. EDWARDOF 1365–1371, genealogy only)
+  if (c.appear !== 0 && c.appear < c.birth + B.appear_offset &&
+      !(c.death !== 0 && c.death < c.birth + B.appear_offset)) badAppear += 1;
   for (const r of c.rel || []) {
     // §5.3: order -> rules.institutions, church -> faction id, everything else -> officer id
     const okTarget = r[0] === 'order' ? rules.institutions.includes(r[1])
@@ -230,25 +234,23 @@ report('A', 'SC-A04c', '五軸全 ≥ 75 的人數 ≤ ' + CB.all_ge_75_max, all
 const fictionMax = Math.max(...characters.filter((c) => !c.historical).map((c) => Math.max(...AXES2.map((k) => c.stats[k]))));
 report('A', 'SC-A04d', '虛構人物單軸 ≤ ' + CB.fictional_axis_max, fictionMax <= CB.fictional_axis_max, '實際最高 ' + fictionMax);
 
-/* portrait distance */
-function portraitDistance(a, b) {
-  const p = a.port, q = b.port;
-  return 3 * Math.abs(p.face - q.face) + 3 * Math.abs(p.hair2 - q.hair2) +
-    2 * Math.abs(p.head - q.head) + 2 * Math.abs(p.cloth - q.cloth) +
-    Math.abs(p.hair - q.hair) + Math.abs(p.beard - q.beard) + Math.abs(p.skin - q.skin);
+/* portrait separability — pixel metric via tools/portfit.js (acceptance A05):
+ * rendered 32x32 downsamples, not the raw parameter vector, so a parameter that
+ * the renderer barely draws can never pass. Thresholds live in rules.portrait. */
+const PORT_RULES = (rules && rules.portrait) || null;
+let portOk = false, portDetail = '找不到 rules.portrait 或 tools/portfit.js';
+if (PORT_RULES) {
+  try {
+    const FIT = require('./portfit.js');
+    const m = FIT.measure(characters);
+    portOk = m.ok();
+    portDetail = 'X=' + (100 * m.x).toFixed(2) + '%（門檻 ' + (100 * PORT_RULES.x_min_all).toFixed(0) +
+      '%，最接近 ' + m.xPair.a + '/' + m.xPair.b + '） Y=' + (100 * m.y).toFixed(2) +
+      '%（門檻 ' + (100 * PORT_RULES.y_min_same_fac).toFixed(0) + '%，最接近 ' + m.yPair.a + '/' + m.yPair.b +
+      '） 輪廓違規 ' + m.silBad.length + ' 對；比對 ' + m.pairsAll + ' 對（同勢力共存 ' + m.pairsSame + '）';
+  } catch (e) { portDetail = 'portfit 載入失敗：' + e.message; }
 }
-let minD = Infinity;
-let minPair = '';
-let viol = 0;
-for (let i = 0; i < characters.length; i += 1) {
-  for (let j = i + 1; j < characters.length; j += 1) {
-    const d = portraitDistance(characters[i], characters[j]);
-    if (d < minD) { minD = d; minPair = characters[i].id + '/' + characters[j].id; }
-    if (d < 2) viol += 1;
-  }
-}
-report('A', 'SC-A05', '肖像兩兩可區分（加權距離 ≥ 2）', viol === 0 && Number.isFinite(minD),
-  viol + ' 對違規；最小距離 ' + minD + '（' + minPair + '），比對 ' + (characters.length * (characters.length - 1) / 2) + ' 對');
+report('A', 'SC-A05', '肖像兩兩可區分（畫出後 32×32 像素差 ≥ X/Y，§12.1）', portOk, portDetail);
 
 /* per-scenario cast size — the same rule as §11.1 / tools/charstats.js */
 const onStageAt = (year) => characters.filter((c) =>
@@ -314,8 +316,30 @@ const KEYWORD_RES = [
 ];
 /* Tokens that look like identifiers but are CLI/prose fragments in fences. */
 const NON_VARS = ['tools', 'sim', 'matchups', 'node', 'pointy', 'top', 'ans'];
+/* v4 審查 8a（嚴定義口徑的配套）：列舉值、機制名與文件／工具用語不是「公式變數」，
+ * 不需要 `name = …` 定義式。這裡只收「枚舉取值／名詞」，不收任何會被賦值的量。 */
+const VOCAB = ['speccheck', 'big5check', 'portcheck', 'portfit', 'vars', 'data', 'docs', 'tools', 'tests',
+  'acceptance', 'research', 'item', 'col', 'row', 'odd', 'even', 'pile', 'cross', 'man', 'war', 'truce',
+  'vassal', 'alliance', 'ceasefire', 'province', 'isles', 'building', 'facility', 'pike', 'commune',
+  'schiltrom', 'field_hobais', 'leather', 'mail', 'plate', 'charge', 'ambush', 'pursuit', 'excommunication',
+  'armed_1378', 'healed_1417', 'papal_schism', 'great_schism', 'yield_',
+  /* §14.8 存檔：localStorage 的槽位名與瀏覽器 API 名稱（是鍵名／API 名，不是可被賦值的量） */
+  'auto', 'slot1', 'slot2', 'slot3', 'navigator', 'clipboard',
+  /* §10 事件表的旗標與效果名（`flag xxx = 1` 的左側取值）、region 代號、CSS／型別用詞：
+   * 它們是列舉值不是可被賦值的公式變數，因此不需要 `name = …` 定義式。 */
+  'sluys', 'calais', 'blackdeath', 'wage_inflation', 'auray', 'najera', 'mara', 'larochelle', 'depression',
+  'montereau', 'armagnac_burgundy', 'rigueux', 'opportunity', 'volley', 'mine', 'village', 'gift',
+  'coronation', 'capture', 'artillery', 'schism', 'burg', 'armed', 'active', 'off', 'pending', 'neither',
+  'aggressive', 'lowlands', 'burgundy_east', 'indenture', 'compagnies', 'ordonnance',
+  'int', 'map', 'dev', 'grep', 'position', 'fixed',
+  /* §13／§14 的指令與檔名（`npm test`、`dist/index.html`、`test:full`…）裡被掃到的詞 */
+  'npm', 'run', 'test', 'full', 'build', 'src', 'dist', 'index', 'html', 'file', 'fetch', 'application',
+  'seeds', 'balance'];
 const codeDefs = new Set();
 const proseDefs = new Set();
+/* v4 審查 8a：STRICT_DEFS 只收「name = …」與「整格只有 `name`」的定義表，
+ * SC-M:vars（公式變數要有定義）用它；proseDefs 是寬口徑，只給 SC-M:vars2 豁免死定義。 */
+const STRICT_DEFS = new Set();
 for (const file of Object.keys(designText)) {
   const text = designText[file];
   if (text === null) continue;
@@ -334,11 +358,39 @@ for (const file of Object.keys(designText)) {
       const lead = line.match(/^\s*([a-z][a-z0-9_]{2,})\s*[:：]/);
       if (lead && /=/.test(line)) codeDefs.add(lead[1]);
       for (const b of line.match(/\{[^}]*\}/g) || []) for (const t of idents(b)) codeDefs.add(t);
+      /* v4 審查 8a：以｜分隔的數值並列表（如 `shelter = open 1.00｜wood 0.50｜field_earthwork 0.60`）
+       * 也是定義——每一段的第一個識別字被賦予該段的值。 */
+      if (/[=＝]/.test(line) && /｜/.test(line)) {
+        for (const part of line.split('｜')) { const m5 = /[a-z][a-z0-9_]{2,}/.exec(part); if (m5) codeDefs.add(m5[0]); }
+      }
     }
   }
   const prose = text.replace(/```[\s\S]*?```/g, ' ');
-  // inline code spans count as definitions for every identifier inside them
+  // 寬口徑（只給 SC-M:vars2 當「用過了」的豁免）：反引號裡提過的識別字都算
   for (const span of prose.match(/`[^`\n]+`/g) || []) for (const t of idents(span)) proseDefs.add(t);
+  // v4 審查 item 8a：只有兩種寫法算「定義」——(1)「name = expr」形式（行內反引號裡或外皆可）、
+  // (2) 定義表：整格只有 `name`（§11.2 欄位表、§6.7 三值表等）。在文章裡提過 `foo` 不算定義。
+  for (const line of prose.split('\n')) {
+    let m4; const re4 = /(?:^|[^A-Za-z0-9_])([a-z][a-z0-9_]{2,})`?\s*(?:=|＝|∈)/g;
+    while ((m4 = re4.exec(line)) !== null) STRICT_DEFS.add(m4[1]);
+    /* 詞條式定義：行首就是 `name`：／`name` = （例如 §4「`fertile`：地形係數…」） */
+    const g1 = /^\s*[-*]?\s*`([a-z][a-z0-9_]{2,})`\s*[：:=＝]/.exec(line);
+    if (g1) STRICT_DEFS.add(g1[1]);
+    /* 帶參數或帶短註的定義：`arms_prod(Realm)/季 = …`、`intel_level(A→B) ∈ {0..3}`、
+     * `levy_pool(s) = pop/100`——名字後面允許一段括號與短註，再接 = 或 ∈。 */
+    let m6; const re6 = /(?:^|[^A-Za-z0-9_])([a-z][a-z0-9_]{2,})\s*(?:\([^)]*\))?[^\s=＝∈][^=＝∈\n]{0,10}?\s*(?:=|＝|∈)/g;
+    while ((m6 = re6.exec(line)) !== null) STRICT_DEFS.add(m6[1]);
+    if (/^\s*\|/.test(line)) {
+      for (const cell of line.split('|')) {
+        const c1 = /^[\s*]*`([a-z][a-z0-9_]{2,})`[\s*]*$/.exec(cell);
+        if (c1) { STRICT_DEFS.add(c1[1]); continue; }
+        /* 定義表的第一欄常見「`name`（中文說明）」：整格以反引號識別字開頭就算定義；
+         * 只有在同一格內後面還掛在別的文字後面（不是開頭）才算「單純提到」。 */
+        const c2 = /^\s*`([a-z][a-z0-9_]{2,})`/.exec(cell);
+        if (c2) STRICT_DEFS.add(c2[1]);
+      }
+    }
+  }
   const dl = text.split('\n');
   for (let i = 0; i + 1 < dl.length; i++) {
     if (/^\s*\|/.test(dl[i]) && /^\s*\|[\s\-:|]+\|?\s*$/.test(dl[i + 1])) {
@@ -346,12 +398,29 @@ for (const file of Object.keys(designText)) {
     }
   }
 }
-const DEFINED_SET = new Set([...codeDefs, ...proseDefs]);
+/* 資料欄位由資料檔本身定義：把六個 data/*.json 的欄位名（含巢狀，深度 ≤ 4）讀進來源。
+ * 這仍然不是腳本裡的硬名單——資料改欄位，這裡的「已定義」就跟著變。 */
+const DATA_KEYS = new Set();
+(function collectKeys(obj, depth) {
+  if (depth > 4 || obj === null || typeof obj !== 'object') return;
+  for (const [k, v] of Object.entries(obj)) {
+    if (/^[a-z][a-z0-9_]{2,}$/.test(k)) DATA_KEYS.add(k);
+    if (Array.isArray(v)) for (const it of v.slice(0, 500)) collectKeys(it, depth + 1);
+    else collectKeys(v, depth + 1);
+  }
+})(Object.fromEntries(['characters', 'settlements', 'factions', 'scenarios', 'events', 'rules']
+  .map((n) => [n, readJson(n + '.json')])), 0);
+const DEFINED_SET = new Set([...codeDefs, ...STRICT_DEFS, ...DATA_KEYS]);   // 嚴口徑：給 SC-M:vars
+const LOOSE_DEFS = new Set([...codeDefs, ...proseDefs, ...STRICT_DEFS]);
 const isKeyword = (v) => KEYWORD_RES.some((re) => re.test(v));
 const codeCorpus = formulaBlocks.join('\n');
-const usedVars = new Set((codeCorpus.match(/[A-Za-z_][A-Za-z_0-9]{2,}/g) || []));
+/* v4 審查 8a：本專案的 §4–§7 表格與行內反引號也是公式本體。只掃 fenced block 會漏掉
+ * 「表格裡用了 ransom_base、同一列的定義式被刪掉」這種破壞，所以把含算式的行也納入。 */
+const tableCorpus = allDesign.split('\n').filter((l) => /=|×|∈|clamp\(|Σ/.test(l)).join('\n');
+const varCorpus = codeCorpus + '\n' + tableCorpus;
+const usedVars = new Set((varCorpus.match(/[A-Za-z_][A-Za-z_0-9]{2,}/g) || []));
 const suspicious = [...usedVars].filter((v) => /^[a-z][a-z0-9_]{2,}$/.test(v) && !DEFINED_SET.has(v) &&
-  !isKeyword(v) && !NON_VARS.includes(v));
+  !isKeyword(v) && !NON_VARS.includes(v) && !VOCAB.includes(v));
 report('M', 'SC-M:vars', '公式中的變數都在文件中有定義（文件驅動，非腳本名單）', suspicious.length === 0,
   suspicious.length === 0 ? '自文件讀得定義 ' + DEFINED_SET.size + ' 個（代碼定義 ' + codeDefs.size + '／文件 backtick 與表頭 ' + proseDefs.size + '）'
     : '未定義變數：' + suspicious.slice(0, 60).join(', '));
@@ -360,6 +429,45 @@ const unusedDefs = [...codeDefs].filter((v) => !isKeyword(v) && !NON_VARS.includ
   (codeCorpus.match(new RegExp('\\b' + v + '\\b', 'g')) || []).length <= 1);
 report('M', 'SC-M:vars2', '代碼區塊中定義的變數都有被引用（無死定義）', unusedDefs.length === 0,
   unusedDefs.length === 0 ? '無死定義' : '定義後未引用：' + unusedDefs.slice(0, 60).join(', '));
+
+/* v4 審查 item 五／acceptance A13：宗教三值的資料就緒。
+ * rules.json 的 religion 給門檻與初始值，factions.json 的 curia 給教廷座位與
+ * 初始教廷忠誠（papal_loyalty）。這裡只驗「資料存在且落在文件聲明的值域」，
+ * 公式行不行為由 R01–R04（M2／M3）驗。 */
+const REL = rules.religion || null;
+const CURIA_DATA = readJson('factions.json').curia || null;
+const REL_INIT = CURIA_DATA ? (CURIA_DATA.papal_loyalty_init || {}) : {};
+const relProblems = [];
+if (!REL) relProblems.push('rules.json 缺 religion');
+else {
+  for (const k of ['piety_map', 'church_rel_init', 'church_rel_gate', 'excommunication_quarters']) {
+    if (REL[k] === undefined) relProblems.push('religion.' + k + ' 缺');
+  }
+  const pm = REL.piety_map || {};
+  if (!(pm.devout > pm.neutral && pm.neutral > pm.oppress)) relProblems.push('piety_map 不是虔＞中＞壓');
+}
+if (!CURIA_DATA) relProblems.push('factions.json 缺 curia');
+else {
+  if (!Array.isArray(CURIA_DATA.seats) || CURIA_DATA.seats.length === 0) relProblems.push('curia.seats 缺');
+  if (Object.keys(REL_INIT).length === 0) relProblems.push('curia.papal_loyalty_init 缺');
+  for (const [seat, m] of Object.entries(REL_INIT)) {
+    for (const [fid, v] of Object.entries(m)) {
+      if (!factionList.some((x) => x.id === fid)) relProblems.push(seat + ':' + fid + ' 不是已定義勢力');
+      if (!(typeof v === 'number' && v >= -100 && v <= 100)) relProblems.push(seat + ':' + fid + ' 值 ' + v + ' 超出 −100～+100');
+    }
+  }
+  for (const sc of scenarios) {
+    const seat = (CURIA_DATA.seat_of_scenario || {})[sc.year];
+    if (!seat) relProblems.push('劇本 ' + sc.year + ' 沒有 seat_of_scenario');
+    else if ((CURIA_DATA.seats || []).indexOf(seat) < 0) relProblems.push('劇本 ' + sc.year + ' 座位 ' + seat + ' 不在 curia.seats');
+  }
+}
+report('A', 'SC-A15', '宗教三值資料就緒：rules.religion＋factions.curia（acceptance A13）', relProblems.length === 0,
+  relProblems.length ? relProblems.slice(0, 8).join('; ')
+    : 'piety_map ' + JSON.stringify(REL.piety_map) + '、church_rel_gate ' + REL.church_rel_gate +
+      '、座位 ' + CURIA_DATA.seats.join('/') + '、初始教廷忠誠全在 −100～+100（' +
+      Object.entries(REL_INIT).map(([s, m]) => s + ' ' + Object.keys(m).length + ' 筆').join('／') + '）');
+
 
 /* ---------------------------------------------------------------- C: commands */
 
@@ -373,6 +481,30 @@ report('C', 'SC-C01', '§8 指令清單可解析', cmdCodes.length >= 30, cmdCod
 report('C', 'SC-C02', '每個指令在 trace.md 有對應列', missingCmd.length === 0,
   missingCmd.length ? '缺：' + missingCmd.join(', ') : cmdCodes.length + '/' + cmdCodes.length + ' 全覆蓋');
 
+/* v4 審查 item 8b：trace.md 第 2 節的每個指令列都要在「驗收 ID」欄有內容——空白或只寫「—」
+ * 不合格；必須是驗收 ID（如 U02、F06）或明確寫「原型不做」。SC-C02 只看代號有沒有出現過，
+ * 所以光有 SC-C02 會漏掉「列在但沒驗」的情形；破壞性自我測試（tools/speccheck_selftest.js）
+ * 把 `INT-TAX` 那列的驗收欄清空，確認本檢查會 FAIL。 */
+const c02bBad = [];
+{
+  let inCmdTable = false;
+  for (const line of traceText.split(/\r?\n/)) {
+    if (/^##\s*2\./.test(line)) { inCmdTable = true; continue; }
+    if (inCmdTable && /^##\s/.test(line)) inCmdTable = false;
+    if (!inCmdTable || !/^\s*\|/.test(line) || /^\s*\|[\s\-:|]+\|?\s*$/.test(line)) continue;
+    const cells = line.split('|').map((x) => x.trim());
+    for (const pair of [[1, 4], [5, 8]]) {
+      const code = (cells[pair[0]] || '').match(/`((?:INT|PER|DIP|MIL|STR)-[A-Z]{2,4})`/);
+      if (!code) continue;
+      const ids = cells[pair[1]] || '';
+      if (!ids || ids === '—' || ids === '-') { c02bBad.push(code[1] + '（驗收欄空白）'); continue; }
+      if (!/原型不做/.test(ids) && !/[A-Z]\d{2}/.test(ids)) c02bBad.push(code[1] + '（驗收欄不是驗收 ID：' + ids + '）');
+    }
+  }
+}
+report('C', 'SC-C02b', '指令覆蓋表的「驗收 ID」欄逐列有內容（v4 審查 8b）', c02bBad.length === 0,
+  c02bBad.length ? c02bBad.slice(0, 10).join(', ') : '38 個指令列的驗收欄全部非空（U02 起頭，另挂數值 ID）');
+
 const declaredTotal = (cmdText.match(/共\s*38\s*個/) || [])[0] ? 38 : null;
 report('C', 'SC-C03', '指令數量與文件聲明一致', declaredTotal === null || declaredTotal === cmdCodes.length,
   '文件聲明的數量 ' + String(declaredTotal) + '、實際解析 ' + cmdCodes.length);
@@ -381,7 +513,9 @@ report('C', 'SC-C03', '指令數量與文件聲明一致', declaredTotal === nul
 
 const accIds = new Set((accText.match(/^\|\s*([A-Z]\d{2}[a-z]?)\s*\|/gm) || []).map((s) => s.replace(/[|\s]/g, '')));
 const traceIds = new Set((traceText.match(/\b[A-Z]\d{2}[a-z]?\b/g) || []));
-const unknownIds = [...traceIds].filter((id) => !accIds.has(id) && !/^(WP|M\d)$/i.test(id));
+/* 畫面編號 S1–S10（§12.2 的清單）不是驗收 ID：從 §12.2 的表格讀出來，避免把「S10 存檔畫面」當成斷鏈 */
+const SCREEN_IDS = new Set(((designBody('12-art-ui.md') || '').match(/^\|\s*(S\d+)\s*\|/gm) || []).map((s) => s.replace(/[|\s]/g, '')));
+const unknownIds = [...traceIds].filter((id) => !accIds.has(id) && !SCREEN_IDS.has(id) && !/^(WP|M\d)$/i.test(id));
 report('T', 'SC-T01', 'acceptance.md 定義了驗收 ID', accIds.size >= 60, accIds.size + ' 個 ID');
 const definedGroups = new Set([...accIds].map((id) => id[0]));
 report('T', 'SC-T02', '驗收群組齊備（A F B M U S E N P D X）', ['A', 'F', 'B', 'M', 'U', 'S', 'E', 'N', 'P', 'D', 'X'].every((g) => definedGroups.has(g)),
@@ -527,7 +661,7 @@ const ACC_MAP = {
   'SC-A07': 'A07',
   'SC-A08a': 'A08', 'SC-A08b': 'A08', 'SC-G01': 'A08',
   'SC-A09': 'A09',
-  'SC-A14': 'A10',
+  'SC-A14': 'A10', 'SC-A15': 'A13',
   'SC-A11a': 'A11', 'SC-A11b': 'A11',
   'SC-A12': 'A12',
   'SC-E01': 'E01', 'SC-E07': 'E07', 'SC-E07b': 'E07',

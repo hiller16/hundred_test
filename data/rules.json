@@ -20,6 +20,35 @@
     "all_ge_75_max": 4,
     "fictional_axis_max": 88
   },
+  "portrait": {
+    "down": 32,
+    "color_thr": 24,
+    "x_min_all": 0.08,
+    "y_min_same_fac": 0.12,
+    "silhouette_min": 2
+  },
+  "religion": {
+    "piety_map": {
+      "devout": 70,
+      "neutral": 50,
+      "oppress": 30
+    },
+    "church_rel_init": {
+      "france": 75,
+      "england": 60,
+      "burgundy": 55,
+      "scotland": 70,
+      "castile": 65,
+      "brittany": 60,
+      "flanders": 50,
+      "navarre": 55
+    },
+    "church_rel_gate": 50,
+    "excommunication_gate": 30,
+    "schism_mediation_mult": 0.5,
+    "excommunication_quarters": 8,
+    "excommunication_check_quarters": 4
+  },
   "institutions": [
     "GARTERH",
     "GOLDFFLEECE",
@@ -268,7 +297,7 @@
         "id": "R2",
         "from": "NORFOLK",
         "to": "SLUIS",
-        "zone": "channel",
+        "zone": "north_sea",
         "cost": 1
       },
       {

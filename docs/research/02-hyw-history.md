@@ -51,7 +51,7 @@
 | 1435-09-21 | **阿拉斯條約**：勃艮第與查理七世和解（來源：`https://en.wikipedia.org/wiki/Treaty_of_Arras_(1435)`，高） | 勃艮第勝利條件的樞紐；英方的孤立 |
 | 1435 | **熱魯瓦（Gerberoy）**：法軍勝（來源：自身知識（中）） | 反攻開端 |
 | 1436 | 巴黎市民開城迎查理七世 | 首都規則 |
-| 1438 | 布爾國用詔書（Pragmatic Sanction）：法蘭西教會授權（來源：自身知識（中）） | 教會關係指令 |
+| 1438 | **布爾日國事詔書**（Pragmatic Sanction of Bourges）：法蘭西教會授權（來源：自身知識（中）） | 教會關係指令 |
 | 1439/1440 | 法蘭西**常備軍（compagnies d'ordonnance）**與 **francs-archers** 徵兵制（來源：`https://en.wikipedia.org/wiki/Francs-archers`（中），本輪 intros 未取得；自身知識（高）） | 兵種解鎖與軍事改革事件 |
 | 1440 | 布拉格裡叛亂（Praguerie）；亨利六世親政 | 貴族叛亂事件 |
 | 1444-05 | **圖爾停戰**（Treaty of Tours，亨利六世娶安茹的瑪格麗特）（來源：`https://en.wikipedia.org/wiki/Treaty_of_Tours_(1444)`（中）） | 長期停戰的代價（放棄曼恩） |

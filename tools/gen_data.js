@@ -30,6 +30,7 @@ const FACTION_LINES = [
   'navarre|納瓦拉王國|Kingdom of Navarre|0|#7a5c3b|chain|minor|NAF_SURVIVE|0.40,0.60,0.55,0.40',
   'aragon|阿拉貢王國|Crown of Aragon|0|#9a4a1f|bars|minor|ARA_MEDITERRANEAN|0.50,0.50,0.60,0.45',
   'provence|普羅旺斯（未併入王領）|Provence (unannexed)|0|#6b7a4a|crossq|minor|PRO_HOLD|0.30,0.70,0.50,0.40',
+  'papal_roma|教廷（羅馬）|Roman Curia|0|#7a6b2f|crosier|minor|CURIA|0.5,0.5,0.5,0.5',
   'papal|亞維儂教廷|Papacy (Avignon)|0|#4a4a55|tiara|curia|PAP_COURT',
   'wild|在野（無主）|Wild / landless|0|#6b6b6b|none|pool|WILD_POOL',
 ];
@@ -204,7 +205,7 @@ const SCENARIOS = [
     year: 1337, start_season: 'spring', T_limit: 240,
     zh: '開戰：封建糾紛變成王位戰爭',
     summary: '腓力六世沒收吉耶納，愛德華三世主張法國王位。英王必須跨海投送並用補助金買同盟；法王人口與歲入最厚但封建徵召難號召。',
-    flags: { breton_succession: 'armed', black_death_window: '1347-1351', dual_monarchy: 'off', joan_chain: 'off', great_schism: 'armed_1378', papal_schism: 'single' },
+    flags: { breton_succession: 'armed', black_death_window: '1347-1351', dual_monarchy: 'off', joan_chain: 'off', great_schism: 'armed_1378' },
     objectives: { england: '奪取加萊＋蘭斯＋巴黎，或簽訂繼承型和約', france: '把英王趕下海（大陸據點=0，加萊除外）並完成蘭斯加冕' },
     campaign_targets: ['CALAIS', 'GUIINES', 'HARFLEUR', 'ARQUES', 'BORDEAUX', 'BAYONNE', 'BERWICK'],
   },
@@ -380,7 +381,7 @@ const events = EVENT_LINES.map((l) => {
 const SEA_ROUTES = [
   // docs/design/03 §3.6：起訖必須是 harbor=1 的節點；cost = 金/百人/季
   { id: 'R1', from: 'SOUTHAMPTON', to: 'CALAIS', zone: 'channel', cost: 1 },
-  { id: 'R2', from: 'NORFOLK', to: 'SLUIS', zone: 'channel', cost: 1 },
+  { id: 'R2', from: 'NORFOLK', to: 'SLUIS', zone: 'north_sea', cost: 1 },
   { id: 'R3', from: 'NEWCASTLE', to: 'BRUGES', zone: 'north_sea', cost: 2 },
   { id: 'R4', from: 'HARFLEUR', to: 'SOUTHAMPTON', zone: 'channel', cost: 2 },
   { id: 'R5', from: 'BRISTOL', to: 'BORDEAUX', zone: 'biscay', cost: 2 },
@@ -413,6 +414,19 @@ const RULES = {
     sum_historical: 430, sum_royal: 435, sum_fictional: 320,
     all_ge_80_max: 0, all_ge_75_max: 4, fictional_axis_max: 88,
   },
+  // §12.1 / 驗收 A05：肖像像素可區分性（portcheck.js 與 speccheck.js 共用這一份，不得各寫一套）
+  portrait: { down: 32, color_thr: 24, x_min_all: 0.08, y_min_same_fac: 0.12, silhouette_min: 2 },
+  // §6.7 宗教三值＋§4.11 教會政策（docs/design/06 §6.7；驗收 R01–R04／A13）
+  religion: {
+    piety_map: { devout: 70, neutral: 50, oppress: 30 }, // 「church × 6」舊寫法作廢，改為三檔映射
+    church_rel_init: { france: 75, england: 60, burgundy: 55, scotland: 70, castile: 65, brittany: 60, flanders: 50, navarre: 55 },
+    church_rel_gate: 50,          // DIP-MED 提案與 MIL-CRN 加冕的教會關係門檻（R01／R03）
+    excommunication_gate: 30,     // church_rel 低於此值時教廷可能發動絕罰
+    schism_mediation_mult: 0.5,   // 大分裂期間 DIP-MED 成功率（R02）
+    excommunication_quarters: 8,  // 絕罰持續季數（R04）
+    excommunication_check_quarters: 4,
+  },
+
   // §5.3：order／church 關係的目標可以是機構 id（不是人物）
   institutions: ['GARTERH', 'GOLDFFLEECE', 'STMICHAEL', 'AVIZORDER'],
   supply: { len_base: 6, len_per_post: 2, len_max: 10, decay: 9, encircled_penalty: 12, floor: 5, cap: 100 },
@@ -477,8 +491,24 @@ const RULES = {
   unit_types: UNIT_TYPES,
 };
 
+/* §6.7 教廷：兩個座位與初始教廷忠誠（docs/design/06 §6.7；驗收 A13／R01–R04）。
+ * papal_loyalty 值域 −100～+100；大分裂（1378–1417）期間兩個座位並存，
+ * 1417 康士坦斯大公會議之後只剩 rome，亞維儂只是教廷領地（AVIGNON，owner=papal）。 */
+const CURIA = {
+  note: '教廷座位與初始偏好（docs/design/06 §6.7）。seat_of_scenario = 各劇本開局的教廷座位；1415／1429 已在 rome。',
+  seats: ['avignon', 'rome'],
+  seat_of_scenario: { 1337: 'avignon', 1415: 'rome', 1429: 'rome' },
+  schism_years: [1378, 1417],
+  papal_loyalty_init: {
+    avignon: { france: 40, castile: 20, scotland: 30, navarre: 10, papal: 60, burgundy: -10, england: -20 },
+    rome: { england: 25, navarre: 15, papal_roma: 60, burgundy: 10, castile: -5, france: -10, scotland: -25 },
+  },
+};
+
 write('rules.json', RULES);
-write('factions.json', factions);
+write('factions.json', Object.assign({}, factions, { curia: CURIA }));
+// Berwick 為英蘇邊境爭奪點：region 歸 scotland，令 §2.8.5 蘇格蘭勝利條件（含收復 Berwick）可由狀態直算
+{ const _bw = settlements.find((s) => s.id === 'BERWICK'); if (_bw) _bw.region = 'scotland'; }
 write('settlements.json', { note: '《百合與雄獅》據點表（' + settlements.length + ' 個節點）。座標為工作值：只要求相對位置正確。座標來源：自身知識（中）；重要港口/戰場另見 docs/research/02。dur 由 60+8*fort 生成。neighbors 已由工具對稱化。', settlements });
 write('scenarios.json', { note: '三本劇本的領地歸屬與旗標（docs/design/10）。ownership 為完整地圖：91 節點全部列出，§10 的據點數以此檔為準。campaign_targets=戰役爭奪區（docs/design/09 §9.1 Value(s) 引用）。armies/garrisons 由引擎依 scenario 生成。', scenarios: SCENARIOS.map((sc) => Object.assign({}, sc, { ownership: OWNERSHIP[sc.year] })) });
 write('events.json', { note: '事件清單（docs/design/10.4）。trigger/options/effects 為規格摘述，引擎於 WP11 實作。', events });

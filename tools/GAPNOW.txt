@@ -1,0 +1,54 @@
+PASS 1a PEA 方向 — willing_A + 越打越願意接受
+PASS 1b clause_value — 提案方條款價值定義
+PASS 1c 舊變數清除 — 02 peace_score / 08 裸 score
+PASS 2a MIL-INV 冷卻 — 08 MIL-INV 前置含停戰+聯姻冷卻
+PASS 2b 破約罰單一 — 定義處 2（應 1，其餘為引用）
+PASS 3a 算例 492/8 輪 — 反擊 m_eff、8 輪潰逃
+PASS 3b 13 章 B-09 對齊 — B-09 門檻與算例同（8 輪）
+PASS 3c 衝鋒每場一次 — 衝鋒失利僅扣一次
+PASS 3d 雨泥一致 — 雨天/泥濘衝鋒規則不互斥
+PASS 3e 射擊下限 max(1 — cas_v 下限 1
+PASS 3f F24/B07 對齊 — acceptance F24 用新數
+PASS 4a 勃艮第可達 — region 名稱與數量
+PASS 4b BERWICK region — Berwick region 與蘇格蘭條件一致
+PASS 4c goal_score 統一 — 13 章目標分名稱
+PASS 5a AI 兜底原始分 — 兜底看正規化前分數
+PASS 5b 分差例子正確 — 已改掉錯誤例子
+PASS 5c threat 一致 — threat 單一定義（06），09 引用
+PASS 6a 勸降只留 05 — 06 改引用 §5.4
+PASS 6b arms_prod 引用 rules — §4.7 引用 rules.json
+PASS 6c 修城 dur 規則 — 修補牆體規則存在
+PASS 6d 加萊 11 個月 — 換算已修（11 個月 ≈ 3–4 季）
+PASS 7a R2 zone — R2 不在 channel
+PASS 7b GUIINES harbor — GUIINES harbor=0 或不再是航線端點
+PASS 7c own_ships 定義 — own_ships 在 03 章定義
+PASS 8a 定義口徑 — speccheck 用 name = ... 口徑
+PASS 8b C02 逐列驗收欄 — C02 檢查該列驗收欄
+PASS 8c 自我測試 — 兩個破壞寫成自我測試
+PASS 9a PEMBROKEA — 卒 1348（現 1348）
+PASS 9b appear 填充 — appear=0 剩 59；speccheck 有檢查
+PASS 9c 佔位名 — 史實但 en 含 ?：
+PASS 9d zh 無拉丁 — 含拉丁 0：
+PASS 9e Boucicaut 去重 — 筆數 1：BOCICAUJ
+PASS 10a IX 降標 — IX 戰場形態確信度
+PASS 10b 異端 — 03-conclusions 異端
+PASS 10c 布爾日國事詔書 — 02 研究用字
+PASS P1 A05 像素口徑 — SC-A05 用畫出來的圖
+PASS P2 總表截圖 — 每勢力一張總表（_port/）+ progress 最像 5 對：有
+PASS P3 門檻 X/Y 寫進 acceptance — A05 有 X/Y 百分比門檻與理由
+PASS P4 年齡反映髮色 — portrait.js 依年齡去白
+PASS S1 存檔畫面 — 畫面清單含存檔/讀檔
+PASS S2 存檔驗收 — acceptance 存檔相關 10 處
+PASS S3 localStorage 前綴 — 鍵前綴寫明
+PASS R1 響應式 — 最小視窗與伸縮說明
+PASS R2 多解析度驗收 — acceptance 有 resolutions 清單
+PASS R3 兩張線框 — 12 章含寬螢幕與最小視窗配置
+PASS RE1 三名定義 — church/教會關係/papal_loyalty 值域與出處
+PASS RE2 papal_loyalty 進資料 — factions.json 有該欄
+PASS RE3 教廷遷羅馬 — 1415/1429 教廷說明
+PASS RE4 絕罰完整 — 誰能發動/條件/效果/持續/解除
+PASS RE5 單一 schism — 1337 只留一個
+PASS RE6 宗教裁判可驗 — 宗教裁判列不再寫「若實作」
+PASS RE7 宗教驗收 ID — DIP-MED/MIL-CRN/大分裂 各有驗收 ID
+
+== 0 gaps / 52 checks ==

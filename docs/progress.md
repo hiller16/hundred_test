@@ -1,6 +1,6 @@
 # progress.md —《百合與雄獅》交接（階段：企劃完成，等待核准）
 
-更新：2026-12-10（v3）。tag：`hundred-plan-v3`（本檔與整套規格同 commit；版本史見 `changes.md`）。
+更新：2026-12-11（v4）。tag：`hundred-plan-v4`（本檔與整套規格同 commit；v3 的 17＋4 項審查由使用者退回，v4 修正紀錄見 `changes.md`）。
 
 ## 1. 現況一句話
 
@@ -17,18 +17,20 @@
 | `docs/acceptance.md` | A/F/B/D/M/U/S/E/L 各組，逐條含指令＋預期＋門檻 |
 | `docs/review/round1–3 ＋ final.md` | 三輪自審（round3 專審 plan/trace/acceptance）與完成判定（實測快照在 final §1） |
 | `docs/changes.md` | 規格變更紀錄：v1→v2（用字／暫存檔）、v2→v3（使用者 17 項審查逐項落地，含門檻語義說明） |
-| `data/*.json` | `characters`(260)、`settlements`(91/145 邊，含 `region` 欄)、`factions`(12)、`scenarios`(3，含 `campaign_targets`)、`events`(49)、`rules`（公式常數單源：`armor_era`/`battle_years`/`sea`/`arms`…） |
+| `data/*.json` | `characters`(257)、`settlements`(91/145 邊，含 `region` 欄；BERWICK 的 `region = scotland`)、`factions`(12 ＋ `curia` 教廷座位與初始 `papal_loyalty`)、`scenarios`(3，含 `campaign_targets`)、`events`(49)、`rules`（公式常數單源：`armor_era`/`battle_years`/`sea`/`arms`/`religion`/`portrait`/`cast_bounds`…） |
 | `tools/` | `gen_data.js`＋`gen_chars.js`（**資料的源頭表在這裡**，改資料＝改表再重生）、`speccheck.js`（76 項，ID 用 `SC-` 前綴）、`big5check.js`（繁體驗證：Big5 外 CJK 全檢，取代已刪除的 langcheck）、`charstats.js`、`verify.js`、`fetchwiki.ps1` |
 | `tests/run.js` | 快群入口（根 `npm test` 指向它）；formulas/battle/determinism 目前 SKIP、M1 建 |
 
 ## 3. 驗證指令（全部本輪跑過）
 
 ```
-npm test                                  # 6 passed, 0 failed, 3 skipped [fast]
-node hundred/tools/speccheck.js           # ALL 76 checks passed
+npm test                                  # 7 passed, 0 failed [fast]（spec/data/lang/ST 四群全綠）
+node hundred/tools/speccheck.js           # ALL 78 checks passed（v4 新增 SC-A15 宗教資料、SC-C02b 驗收欄逐列）
 node hundred/tools/big5check.js            # 0 problem chars（docs+data+tools+tests，Big5 外 CJK 全檢）
-node hundred/tools/gen_data.js            # 91 據點、145 邊、49 事件
-node hundred/tools/gen_chars.js           # 260 人物；hero budget 0/0、4/4；portraits min 2
+node hundred/tools/gen_data.js            # 91 據點、145 邊、49 事件、rules/factions（含 curia）
+node hundred/tools/gen_chars.js           # 257 人物；hero budget 0/0、4/4；肖像 X=11.13% Y=12.79% silBad=0
+node hundred/tools/portcheck.js --sheets   # 肖像總表 11 張 → hundred/_port/（含 X/Y 與最像 5 對）
+node hundred/tools/_gap6.js               # v4 審查逐項自查（0 gaps / 52 checks；工具為 _ 前綴不進版控）
 ```
 
 ## 4. 自審抓到的主要問題（細節見 docs/review/）
@@ -57,5 +59,25 @@ node hundred/tools/gen_chars.js           # 260 人物；hero budget 0/0、4/4�
 
 - §13.5 N1–N5 數值待模擬回填；research 04 §3 V1–V6 待查證（都不影響結構）。
 - `brittany` 1415/1429 可指揮者 =3 貼門檻；M3 若領土調整需補人。
-- 肖像最小距離恰為 2（`EXETERHB/HENRYGRO`）：M4 若增刪肖像欄位要重跑 A05。
+- 肖像 Y 組最小值 12.79% 貼門檻 12%（`KNOLLES／BURLEYS`）：M4 若增刪肖像欄位或加人物，要重跑 `gen_chars.js`＋A05，很可能需要同步調整 `rules.json.portrait.y_min_same_fac`（改門檻要先問使用者）。
 - 交付檔 `dist/index.html` 與 `tools/build.js` 尚未存在（M4 產出）。
+
+## 8. 本輪（v4）肖像總表與最像的 5 對
+
+（v4 把「同劇本同時登場」改採**整個劇本時間窗**後全部重算；本節取代先前那張「實測 X＝Y＝13.87%」的舊記錄。）
+
+
+- 每勢力一張總表：`node hundred/tools/portcheck.js --sheets` → `hundred/_port/<faction>.png`（11 張，`_*/` 已在 `.gitignore`）；本輪逐張人工檢視過（ silhouette、勢力色背景、徽章可辨識）。
+- 口徑與門檻（驗收 A05；門檻唯一來源 `data/rules.json.portrait`；產生器與量測共用 `tools/portfit.js`，`portcheck.js` 已改成直接呼叫它，不再自己算一套而報出比較漂亮的數字）：64×64 縮到 32×32，比「最大色差 > 24 的像素比例」。全部 **32,896** 對最小值 **X = 11.13%（HENRYIV／HENRYVI）≥ 8%**；同勢力且**同一劇本時間窗**（`start_year .. start_year + T_limit/4`＝1337–1397、1415–1445、1429–1453）會同屏的 **3,646** 對最小值 **Y = 12.79%（KNOLLES／BURLEYS @1355）≥ 12%**；四個 silhouette 欄差 < 2 項的同組配對 **0**（v3 的 282 對、含「黑太子 vs 亨利六世只差鬍子」已消失）。繪圖年份＝時間窗內兩人都在世的最早一年，所以 `age ≥ 55` 摻灰、`age ≥ 70` 近白的年齡髮色規則照舊生效。
+  - 理由（完整版在 `docs/acceptance.md` A05 節末）：X = 8% ＝ 32×32 圖上至少 82 個像素明顯不同；Y = 12% 給會並排比對的同勢力組，餘裕 0.79 個百分點——門檻貼著實測，刪掉任一 silhouette 欄就會爆紅。
+- 最像的 5 對（人工檢視紀錄）：
+
+| # | 最像的配對（像素差） | 會同屏？ | 玩家怎麼分辨 |
+|---|---|---|---|
+| 1 | HENRYIV 亨利四世 ／ HENRYVI 亨利六世（英）11.13% | 否（1382–1413 vs 1436–1471） | 頭飾（四世簡冠 vs 六世王冠）＋髮色深淺；只在跨劇本「名鑑」才會並排，故受 X 而非 Y 管 |
+| 2 | NEVILLEH 約克大主教 ／ FIC_HOY 羊毛商霍伊（英）11.62% | 否（1355–1398 vs 1405–1455） | 大主教冠＋長袍 vs 平民帽＋粗布；此對四個 silhouette 欄同值（分屬不同時代與階級組），差異來自膚色／鬢角／臉型與服裝色 |
+| 3 | CAMOISJ 卡莫伊斯勳爵 ／ COBHAMR 科巴姆勳爵（英）11.82% | 否（1389–1426 vs ～1361 卒） | 髮型＋鬍型兩項不同（束髮無鬚 vs 短髮連鬚） |
+| 4 | HENRY5 亨利五世 ／ MARYBEAU 博洪的瑪麗（英）12.21% | 否（1401–1422 vs 1383–1394） | 女性長髮覆肩 vs 王冠下短髮，另有臉型與項飾色差 |
+| 5 | ARTPHI 阿爾特維爾德 ／ FIC_OTTE 里耳城塞長（弗蘭德斯）12.21% | 否（1355–1382 vs 1403–1448） | 市民長髮無鬚 vs 軍人短髮短鬚；禮服 vs 皮甲 |
+
+- 產生器端規則（§12.1）：同勢力且同劇本時間窗共存者，四個 silhouette 欄（`head`、`hair`、`beard`、`cloth`）至少差 `rules.json.portrait.silhouette_min = 2` 項；`skin`／`hair2`／`face`（膚色、鬢角、臉型）不得作為唯一差異；髮色依時間窗內的年齡反映（`age ≥ 55` 摻灰、`age ≥ 70` 近白）。產生流程：`gen_chars.js` 先跑 silhouette pass，再跑 pixel pass（讀 `portfit.measure()` 的實測值迭代到兩個門檻都過），所以資料檔裡的數值就是被驗的那一版。

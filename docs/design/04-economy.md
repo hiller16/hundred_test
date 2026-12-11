@@ -90,13 +90,16 @@ stationed_men  = 駐紮該據點的軍隊與駐軍人數合計
 | 市場 `market` | 3 | 100/200/330 | 2 | `yield_coin ×(1+0.03×lv)`、`dev_c +4/級` | `tags ∋ {wool,wine,maritime}` 或 `kind = port` |
 | 城防 `walls` | 3 | 200/400/700 | 4 | `fort +1/級`（不超過 5）、`dur +20/級` | `kind ≠ village` |
 | 船塢 `dock` | 3 | 150/300/500 | 5 | `ship_cap +12/級`、航線成本 −10%/級 | `harbor = 1` |
-| 兵工廠 `arsenal` | 3 | 120/240/400 | 4 | `arms_prod +0.6/季·級` | `tags ∋ iron` 或 `kind = capital` |
+| 兵工廠 `arsenal` | 3 | 120/240/400 | 4 | 貢獻 `arms_prod`：`rules.arms.per_arsenal` = ＋6/季·級（§4.7） | `tags ∋ iron` 或 `kind = capital` |
 | 鑄砲坊 `foundry` | 2 | 260/520 | 8 | 解鎖／強化 `bombard`（§7.3、§7.9） | **year ≥ 1380** 且 `arsenal ≥ 1` |
 | 驛站 `post` | 2 | 80/160 | 2 | `len_limit +2/級`（§3.7） | `terrain ≠ marsh` |
 | 教堂／大學 `scriptorium` | 2 | 140/280 | 3 | 每季 `+0.5 文化/外交點`、登用成功率 +4 | `tags ∋ university` 或 `shrine` |
 
 - 施工時間：`turns = 2`（兵工廠／城防）或 `1`（其餘）；施工期間該城不得再下同類指令。
 - 毀損：被圍陷或劫掠時隨機 1 座設施 `lv −1`（`walls` 改為 `dur −30`）。
+- **修補城牆（`INT-FOR` 的 `dur` 規則，唯一定義）**：完工時 `dur += 40`（上限 100）；若完工後 `dur ≥ 90` 且 `fort < 5`，順帶 `fort += 1`（含在 `120 × (fort+1)` 造價內，不另收費）。
+- **修補城牆（`INT-FOR` 的 `dur` 規則，唯一定義）**：完工時 `dur += 40`（上限 100）；若完工後 `dur ≥ 90` 且 `fort < 5`，順帶 `fort += 1`（含在 `120 × (fort+1)` 造價內，不另收費）。
+- **修補城牆（`INT-FOR` 的 `dur` 規則，唯一定義）**：完工時 `dur += 40`（上限 100）；若完工後 `dur ≥ 90` 且 `fort < 5`，順帶 `fort += 1`（含在 `120 × (fort+1)` 造價內，不另收費）。
 
 ### 4.7 徵兵、裝備與軍費
 
@@ -131,7 +134,7 @@ cost_per_man = 徵募單價（見下表，金/人）；up_per_man = 每季維護
 - 一次大出征（2,500–3,500 人 ＋ 6–10 門砲 ＋ 僱傭團訂金）約需 **800–1,200 金的一次性開支**，等於半年到一年歲入 → 必須靠貸款、贖金（§5.5）或 `DIP-SUB` 支應，重現英法雙方的「現金危機」節奏。
 - 糧食同理：2,500 人一年需 `2,500 × 0.35 × 4 = 3,500 糧`；10 座據點的秋收約 2,800–3,800 糧 → 在家防衛剛好夠，**出征必須靠港口補給線或就地徵糧**（§3.7、§4.10）。
 
-- **裝備（arms）**：`arms_prod(Realm)/季 = Σ (0.6 × arsenal_lv) + 2 × (tags ∋ iron)`；每 100 人武裝消耗 `arms × armor_class(type)`（`leather 0.5｜mail 1.0｜plate 2.0`）。`arms` 不足時**可以徵兵但只能以 `ill_armed` 狀態上場**（該單位 `prot ×0.7`、`atk ×0.9`），不會卡死指令。
+- **裝備（arms）**：`arms_prod(Realm)/季 = 6×Σarsenal_lv + 4×Σfoundry_lv + 8×(tags ∋ iron 之據點數)`（**唯一定義 = `rules.json.arms`**，本節只引用）；每 100 人武裝消耗 `arms × armor_class(type)`（`leather 0.5｜mail 1.0｜plate 2.0`）。`arms` 不足時**可以徵兵但只能以 `ill_armed` 狀態上場**（該單位 `prot ×0.7`、`atk ×0.9`），不會卡死指令。
 - **封建徵召權 `feudal_levy`（0–4）**：由君主 `level`、`legitimacy` 與最近一次議會同意共同決定（`feudal_levy = clamp(floor(level × 0.6 + legitimacy/30 + (consent_this_year ? 1 : 0)), 0, 4)`）。它限制可徵的 `dismounted_maa`（需 ≥ 2）與 `knight`（需 ≥ 3）數量上限：`maa_max = 400 × feudal_levy`、`knight_max = 150 × feudal_levy`。
 - **薪餉制 `stipend`（0/1）**：啟用後 `knight` 維護 ×1.3，但 `feudal_levy` 上限 +1（對應英方的 indenture 契約制與法方 1445 的 `compagnies d'ordonnance`，研究 02 §1，高）。
 - **欠餉**：`pay_ratio = min(1, 實付/應付)`；`< 0.7` 時每軍每季 `desert_chance = round((0.7 − pay_ratio) × 120)%`，逃亡 `desert_chance%` 兵力，且該軍將領 `loyalty −4`。

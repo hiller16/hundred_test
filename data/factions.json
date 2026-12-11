@@ -162,6 +162,22 @@
       }
     },
     {
+      "id": "papal_roma",
+      "zh": "教廷（羅馬）",
+      "en": "Roman Curia",
+      "playable": false,
+      "color": "#7a6b2f",
+      "emblem": "crosier",
+      "group": "minor",
+      "victory": "CURIA",
+      "personality": {
+        "aggression": 0.5,
+        "caution": 0.5,
+        "greed": 0.5,
+        "pride": 0.5
+      }
+    },
+    {
       "id": "papal",
       "zh": "亞維儂教廷",
       "en": "Papacy (Avignon)",
@@ -183,5 +199,41 @@
       "victory": "WILD_POOL",
       "personality": null
     }
-  ]
+  ],
+  "curia": {
+    "note": "教廷座位與初始偏好（docs/design/06 §6.7）。seat_of_scenario = 各劇本開局的教廷座位；1415／1429 已在 rome。",
+    "seats": [
+      "avignon",
+      "rome"
+    ],
+    "seat_of_scenario": {
+      "1337": "avignon",
+      "1415": "rome",
+      "1429": "rome"
+    },
+    "schism_years": [
+      1378,
+      1417
+    ],
+    "papal_loyalty_init": {
+      "avignon": {
+        "france": 40,
+        "castile": 20,
+        "scotland": 30,
+        "navarre": 10,
+        "papal": 60,
+        "burgundy": -10,
+        "england": -20
+      },
+      "rome": {
+        "england": 25,
+        "navarre": 15,
+        "papal_roma": 60,
+        "burgundy": 10,
+        "castile": -5,
+        "france": -10,
+        "scotland": -25
+      }
+    }
+  }
 }

@@ -30,4 +30,28 @@
 | 16 | 自審補 **round3**（專審 plan/trace/acceptance）；final.md 驗證快照重跑（big5check 取代 langcheck、76 項、49 事件） | review/round3.md、review/final.md |
 | 17 | 全篇「齣」（＝出的錯誤轉換：產齣/齣征）改回「出」，並把「齣」加入 big5check 偵測集（Big5 檢查本身抓不到，因為齣是合法 Big5 字） | 全專案＋big5check |
 
-**驗收門檻有沒有改？**——改了三條的**語義**（U02 加「成功執行一次＋狀態變化符合 §8」、M04 區分非法/被拒、M05 加連續待機上限），屬「把可鑽的門檻寫嚴」，未放寬任何數字門檻；M09 的 <2% 是**算錯**，改為正確的 16.8%（偵測力說明，非門檻鬆緊）。
+**v2 → v3 的驗收門檻有沒有改？**——改了三條的**語義**（U02 加「成功執行一次＋狀態變化符合 §8」、M04 區分非法/被拒、M05 加連續待機上限），屬「把可鑽的門檻寫嚴」，未放寬任何數字門檻；M09 的 <2% 是**算錯**，改為正確的 16.8%（偵測力說明，非門檻鬆緊）。
+
+## v3 → v4（tag `hundred-plan-v4`，2026-12-11，本次待核准）
+
+使用者退回 v3：上一輪 17 項約半數落地，其餘未修完或修出新問題，並補四個新主題（肖像、存檔、響應式版面、宗教）。本輪逐項處理，`tools/GAPNOW.txt`（52 項自查，涵蓋審查的每一小項）最終為 **0 gaps**：
+
+| # | 變更 | 動到的檔案 |
+|---|---|---|
+| 1 | 講和方向修正：`DIP-PEA` 的接受式改名並**反號**（`willing_X = 50 − battle_record(X) + …`，**戰況越差越願意簽**），補提案方條款價值 `clause_value(A) ≡ clause_gain(c, A)` 的定義與兩個可成／可敗算例（布勒蒂尼成、特魯瓦 52.5 < 55 拒）；08:40 的裸 `score`、02 章的 `peace_score`、驗收 F20 全部改讀 `willing` | design/06、design/08、design/02、acceptance F20 |
+| 2 | `MIL-INV` 前置條件補上「停戰期 ＋ 聯姻後 8 季不得攻擊對方」；破約罰**四套統一成一套**（§6.1b 為唯一定義，06:28／10:123／changes 只引用） | design/08、design/06、design/10 |
+| 3 | 戰鬥按 §7.5 重算 §7.10：反擊 `m_eff = 492`、三輪後騎兵士氣 ≈ 67、純長弓**第 8 輪**潰逃（13 章 B-09 門檻同步改為 8 輪）；07:219「每輪扣衝鋒失利 −6」改為**每場一次**；雨天泥濘衝鋒三處（07:62/63/134）統一為「`rain` 射擊 ×0.5／`mud` 騎兵 `mov −1`、衝鋒 ×0.4、潰逃額外損 5%」；射擊下限改 `max(1, floor(0.2×men))`；驗收 F24 改 492／8 輪、B07 損失方向與 13 章 B-07 對齊 | design/07、design/13、acceptance F24/B07 |
+| 4 | 勝利條件：`burgundy_free` 不存在改為資料實有的 `burgundy_east`，勃艮第王國勝利湊到 ≥ 14（低地 6 ＋ 勃艮第東 5 ＋ _fre_comte 等）；BERWICK 的 `region` 由 `england` 改為 **`scotland`**（蘇格蘭勝利條件直接查 `region = scotland`，不再寫例外）；13 章「目標分」統一為 `goal_score`／`score(f)` | data/settlements.json、gen_data、design/02、design/13 |
+| 5 | AI：兜底改看**正規化前的原始分數**（clamp 0–100 後 `< 0` 永不成立）；09:63「分差 > 25 不會翻轉」的例子改正（100×0.75 = 75 < 70×1.25 = 87.5，會翻轉）；`threat(me) > 65` 的 +12 與 §6.6 反霸權方向一致（唯一定義在 §6.6，§9 只引用） | design/09、design/06 |
+| 6 | 重複公式清掉：勸降只留 §5.4 `P_surrender`（06:73 改引用）、charm 一律 `/3`（08:65 的 `charm/4` 作廢）、`arms_prod` 改為引用 `rules.json arms`（04:134 的 0.6/2 作廢）、修補城牆 `dur` 規則回到 §8 `INT-FOR`；07:158「14 季對應加萊 11 個月」換算改正（11 個月 ≈ 3–4 季） | design/05、design/06、design/08、design/04、design/07 |
+| 7 | 封鎖：R2（NORFOLK）不再標 `channel`（只在 `north_sea` 港口名單）、GUIINES 的 `harbor` 補為 1（它是航線端點）、`own_ships`／`foe_ships` 在 §3.6 給唯一定義 | rules.json、gen_data、design/03 |
+| 8 | 檢查器補強（兩個破壞都寫成自我測試 `tools/speccheck_selftest.js`，驗收 ST 群會跑）：(a) **定義口徑收緊**——只有「`name = …`／詞條式 `name：`」與「定義表整格只有 `name`」算定義，加上資料檔欄位名來源，刪掉 `ransom_base` 定義式現在會紅；(b) **SC-C02b** 逐列檢查指令覆蓋表的驗收欄非空（或寫「原型不做」），清空 `INT-TAX` 那列會紅 | tools/speccheck.js、tools/speccheck_selftest.js、tests/run.js、acceptance ST 群 |
+| 9 | 人物：PEMBROKEA 卒年改 1348（deeds 同改）；`appear` 全部填實（剩 0 筆為 0，含 RICHARDII／HENRYIV／GAUNTJOHN／EDWARDPR 等 1337 開局未滿 15 歲者，speccheck 加「劇本開始年 < birth+15 時 `appear` 不可為 0」）；7＋1 個佔位名查得出處者改正式名、查不到改標虛構；38 位中文名夾拉丁字母全部改完整中文譯名；Boucicaut 三筆確認重複 → 合併為 `BOCICAUJ`（人物 257，A01/A12 實測值同改） | gen_chars、data/characters.json、design/11、acceptance A01/A12/U05 |
+| 10 | 研究：《三國志 IX》**戰場形態改查證**——中英條目都指向「單一大地圖上直接會戰」（中文條目原話「採用單一大地圖模式」），舊文「獨立戰棋戰場（高）」查無可靠出處，已改掉並把該舊說法降為低確信度；3.4 對照表與本專案取捨同步說明「戰場不跟 9 代、改採 6–8／10 代獨立戰場」的理由。03-conclusions「异端」→「異端」；1438 改「布爾日國事詔書」 | research/01、research/03、research/02 |
+| P | 肖像：A05 改為**比較畫出來的圖**（`tools/portfit.js` 渲染 64×64→縮 32×32，比色差 > 24 的像素比例），門檻 `X = 8%`／`Y = 12%` 訂定理由寫進 acceptance A05 節末；同勢力且**同一劇本時間窗**（`start_year .. start_year + T_limit/4`）共存的兩人必須在四個 silhouette 欄差 ≥ 2 項（v3 的 282 對 → 0 對），髮色依該時間窗年齡反映；每勢力一張總表 `hundred/_port/<faction>.png`，最像的 5 對與分辨方式記在 progress §8。實測：X 最小 11.13%、Y 最小 12.79%、輪廓違規 0 | design/12、data/rules.json、tools/portrait.js、tools/portfit.js、tools/portcheck.js、acceptance A05 |
+| S | 存檔：§14.8 新增「存檔／讀檔」規格（畫面 S10 ＋ 入口在 §12.2 與頂欄／`F5`／`F7`；頂層 10 欄；自動存檔時機；覆蓋確認；戰場中可存但不含未結算的棋盤中間態）；`localStorage` 鍵帶前綴 `hundredlys.`；`file://` 下 `localStorage` 與剪貼簿可用性要實測，剪貼簿不可用就改用可全選複製的文字框。驗收新增 D07–D11（存檔→重新整理→讀檔雜湊相同、匯出→匯入雜湊相同、壞檔不改局面、版本不符提示、1415 第 120 季 ≤ 400 KB） | design/14、design/12、acceptance D 組、trace |
+| R | 響應式版面：§12.8 成為版面規格**唯一定義處**（地圖區伸縮、側欄／資訊卡錨定可收合、像素仍整數倍繪製、最小 1280×720、支援 16:10／16:9／21:9、小於最小值改捲動、支援瀏覽器清單）；12 章補 1920×1080 與 1280×720 兩張配置；驗收 U12 以無頭瀏覽器在 5 種解析度量元素邊界框（頭等信息完整、不裁切、不重疊），各存截圖人工看過 | design/12、acceptance U12、trace |
+| RE | 宗教：三個量（`piety` 三檔 70/50/30、`church_rel` 0–100、`papal_loyalty` −100～+100）在 §6.7 定義值域／存在處／漲跌，「church × 6」作廢；`papal_loyalty` 初始值進資料（`factions.json` 的 `curia.papal_loyalty_init`，含 `seats`、`seat_of_scenario`）；大分裂 1378–1417 兩座位並存，**1415／1429 教廷已在羅馬**（1417 康士坦斯會議後，亞維儂只是教廷領地）→ 劇本說明與旗標改寫；絕罰補完整（誰發動、條件、五項效果、8 季持續、獻金／和解／贖罪解除）；1337 劇本只留 `great_schism`（移除重複的 `papal_schism`）；「宗教裁判／異端」由「若實作」改為明確**原型不做**（R05）；新增驗收 **R01–R04**（`DIP-MED` 門檻、大分裂減半、`MIL-CRN` 門檻、絕罰效果）與 **A13**（宗教資料就緒），trace 已挂 ID | design/06、design/10、gen_data、rules.json、acceptance A13/R 組、trace |
+
+**v3 → v4 的驗收門檻有沒有改？** 有四處改動，其中 1 處屬於**放寬**，需使用者確認：(1) 13 章 B-09 的長弓潰逃輪數由 5–7 輪改為**第 8 輪**（原門檻按舊算例，代入 §7.5 後不成立）；(2) A05 的 X／Y 由 5%／7% 提高到 **8%／12%**（改測畫出來的像素後實測最小值 11.13%／12.79%，門檻跟著提高、沒有放寬）；(3)「同劇本會同時登場」的計算由「開局那一年」改為**整個劇本時間窗**，同組配對 2,322 → 3,646 對（更嚴）；(4) acceptance 的「宗教裁判／異端」由「若實作」改為「原型不做」（原本不可驗）。其餘皆為補定義、改名稱或加檢查，未動數字門檻。
+

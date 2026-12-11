@@ -46,7 +46,7 @@
 | 蘇格蘭 | 5 | 同 1337（`auld_alliance = active`，1418–1424 派遠征軍 2,200） | 1,700 |
 | 卡斯提爾 | 3 | 同 1337（Henry III；`trastamara_rivalry = on`，與阿拉貢爭霸） | 1,300 |
 | 納瓦拉（AI） | 2 | 同 1337（Charles III the Noble，中立） | 600 |
-| 教廷 | 1 | Avignon（大分裂後的羅馬 obedience） | — |
+| 教廷 | 1 | Avignon（1417 康斯坦斯會議後教宗已.return 羅馬，亞維儂僅為教廷領地；1415/1429 劇本的教廷＝羅馬 obedience，亞維儂 obedience 只存於 1378–1417 的 1337 劇本） | — |
 
 - 開局事件：`E-1415-harfleur`（圍城＋疫病，§2.1 的實際展示）；`E-1415-agincourt`（若玩家在 1415 秋與法軍主力遭遇，戰場地形自動給 `mud` ＋狹窄正面，研究 02 §1，高）；`E-1418-paris-burgundian`（勃艮第奪巴黎 → 法王遷都 Bourges，`legitimacy −5`）。
 - 劇本二的設計意圖：**英王有 12 季的時間窗口**（Henry V 的健康／士氣／補計），玩家要在「打一場決定性的會戰」與「慢慢啃諾曼第」之間抉擇；法王的勝負手是撐到 1420 之後的正統性反撲。
@@ -120,7 +120,7 @@
 | 44 | `E-1436-artillery` ★ | 1436 | `foundry ≥ 1` 且 year ≥ 1436 | Bureau 改革：`era_mod` 破牆值 22→36（§7.6）、`bombard` 徵募上限 ×1.5 | 史實 |
 | 45 | `E-1439-francsarchers` | 1439 | 法王控制 ≥ 8 據點 | 解鎖 `crossbow(francs-archer)`（mov 3）與常備稅（`taille`：`tax` 免擲定，但 `unrest +5`） | 史實 |
 | 46 | `E-1440-praguerie` | 1440 | 法王 `legitimacy < 55` | 貴族叛亂：2 城 `unrest +20`、`PER-RAN` 安撫可提前結束 | 史實 |
-| 47 | `E-1444-tours-truce` | 1444 | 雙方 `war_weariness ≥ 65` | 長期停戰（16 季）＋曼恩歸法；英 `legitimacy −5`；破棄者 `prestige −8` | 史實 |
+| 47 | `E-1444-tours-truce` | 1444 | 雙方 `war_weariness ≥ 65` | 長期停戰（16 季）＋曼恩歸法；英 `legitimacy −5`；破棄者依 §6.1b 破約罰（唯一定義） | 史實 |
 | 48 | `E-1453-castillon` ★ | 1453 | 法方 `foundry ≥ 1` 且圍 Castillon | 最後會戰（`field_earthwork`＋`handgunner`）；英方敗 → 吉耶納淪陷路徑開啟 | 史實 |
 | 49 | `E-1360-routiers` | 1360 起（系統性） | 任一主要勢力停戰結束或破產（`coin < 200`）且軍中有 `free_company` | 付錢遣散（`coin −250`）或放任（兩城 `unrest +8`、`order −5`）；規則見 §4.7 | 史實 |
 
@@ -153,3 +153,15 @@
 | 1429 | Orléans、Jargeau、Meung | Chartres、Reims | Paris、Troyes |
 
 （地名→id：CALAIS／GUIINES／HARFLEUR／ARQUES／BORDEAUX／BAYONNE／BERWICK／ROUEN／CAEN／CHARTRES／PARIS／REIMS／ORLEANS／JARGEAU／MEUNG／TROYES。）
+
+
+### 10.7 教廷位置與分裂旗標（v4 修正）
+
+| 劇本 | 教廷所在地 | obedience | 旗標 | 說明 |
+|---|---|---|---|---|
+| 1337 | 亞維儂（Avignon） | `avignon` | `great_schism = pending`（由 `E-1378-schism` 點燃） | 1309 起任教廷居亞維儂；1378 年前**沒有**分裂，故只留一個旗標 |
+| 1415 | 羅馬（Rome） | `rome` | `great_schism = on`（1378 起，1417 康士坦斯會議後結束） | 1415 時正處大分裂（比薩會議另立對立教宗），1417 後教廷唯一且在羅馬；**亞維儂其後只是教廷領地**（`papal` 持有的 `city`） |
+| 1429 | 羅馬（Rome） | `rome` | `great_schism = off` | 分裂已結束；亞維儂仍為 `papal` 領地，法王對其有實際影響力（`church_rel` 法方 ＋10 起值） |
+
+- 資料層：1337 劇本原本同時帶 `great_schism` 與 `papal_schism` 兩個同義旗標，**保留 `great_schism`**、移除 `papal_schism`（`data/scenarios.json` 由 `gen_data.js` 產生）。
+- `factions.json` 的 `papal` 因此帶 `obediences: {avignon, rome}` 兩筆 `papal_loyalty`（§6.8），並用 `seat: 'avignon' | 'rome'` 表示當期座位。
