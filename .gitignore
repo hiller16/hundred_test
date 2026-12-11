@@ -1,0 +1,5 @@
+node_modules/
+# 驗證輸出（肖像總表、selftest 副本、截圖與 log）：都能用 tools/ 重新產生
+_*/
+# tools 裡的一次性探索腳本（底線開頭，交付不需要）
+tools/_*

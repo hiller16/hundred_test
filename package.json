@@ -1,0 +1,12 @@
+{
+  "name": "lily-and-lion",
+  "private": true,
+  "scripts": {
+    "spec": "node tools/speccheck.js",
+    "test": "node tests/run.js",
+    "test:full": "node tests/run.js --full",
+    "selftest": "node tools/speccheck_selftest.js",
+    "big5": "node tools/big5check.js",
+    "gen": "node tools/gen_data.js"
+  }
+}
