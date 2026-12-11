@@ -1,10 +1,10 @@
-# progress.md —《百合與雄獅》交接（階段：企劃完成，等待核准）
+# progress.md —《百合與雄獅》交接（階段：企劃已核准（v5），待開始實作）
 
-更新：2026-12-11（v4）。tag：`hundred-plan-v4`（本檔與整套規格同 commit；v3 的 17＋4 項審查由使用者退回，v4 修正紀錄見 `changes.md`）。
+更新：2026-12-11（v5，**使用者已核准**）。核准版 tag：`hundred-plan-v5`（commit `112c157`，規格與本檔同 commit；乾淨副本 `npm run test:full` 7 passed／0 failed）。v4 被退回的 7 項修正紀錄見 `changes.md` 的 v4→v5 節與本檔 §9。
 
 ## 1. 現況一句話
 
-研究、企劃書（15 章）、工作計畫、追溯表、驗收標準、規格檢核與資料檔全部就緒且全綠；**尚未開始實作**（考題要求核准後才動工）。
+研究、企劃書（15 章）、工作計畫、追溯表、驗收標準、規格檢核與資料檔全部就緒且全綠，並已於 2026-12-11 以 tag `hundred-plan-v5` **獲使用者核准**；**尚未開始實作**，下一步照 §6 做 WP1–WP4 → M1。
 
 ## 2. 交付文件地圖
 
@@ -61,6 +61,11 @@ node hundred/tools/_gap6.js               # 審查逐項自查（0 gaps / 62 che
 - §13.5 N1–N5 數值待模擬回填；research 04 §3 V1–V6 待查證（都不影響結構）。
 - `brittany` 1415/1429 可指揮者 =3 貼門檻；M3 若領土調整需補人。
 - 肖像 Y 組最小值 12.79% 貼門檻 12%（`KNOLLES／BURLEYS`）：M4 若增刪肖像欄位或加人物，要重跑 `gen_chars.js`＋A05，很可能需要同步調整 `rules.json.portrait.y_min_same_fac`（改門檻要先問使用者）。
+- **M4 美術階段（使用者 2026-12-11 指示；不改規格，只改產生器）**：
+  1. **膚色依出身地區**——英法貴族不要出現深棕膚色。現況：`gen_chars.js` 的 `portrait()` 用 `skin = (index*3 + charm) % 6`，只看索引與魅力、不看出身，因此英格蘭 `level ≥ 4` 的 48 人中有 14 位落在 `SKIN[4]`（RGB 160,116,84）與 `SKIN[5]`（128,92,68）＝中／深棕。M4 改成依出身地區取色（英法貴族用 `SKIN[0..2]` 淺色系，深棕保留給地中海／南方出身者，例如卡斯提爾、納瓦拉、教廷與南法人物）。
+  2. **服裝顏色依身分與勢力區分**——現況：`portrait.js` 的 `CLOTHCOL` 只依 `cloth` 欄（＝身分／職務：平民、皮甲、鎖甲、闆甲、禮服、長袍、毛皮、王袍），勢力色只出現在肩章底色 `EMBLEM_BG`。M4 要讓同一階級、不同勢力的兩人在服裝色相上一眼可辨（做法例：以 `EMBLEM_BG[faction]` 混合 `CLOTHCOL[cloth]` 取色，身分決定明度／飽和、勢力決定色相）。
+  3. 兩項都只動 `tools/gen_chars.js`／`tools/portrait.js`，**驗收 A05 的像素門檻（X ≥ 8%／Y ≥ 12%）不得退步**；改完依序重跑 `node hundred/tools/gen_chars.js` → `node hundred/tools/portcheck.js --sheets`，並重看 11 張勢力總表（Y 組最小值目前 12.79%，貼門檻，改色後很可能需要同步調整 `rules.json.portrait.y_min_same_fac`——改門檻要先問使用者）。
+
 - 交付檔 `dist/index.html` 與 `tools/build.js` 尚未存在（M4 產出）。
 
 ## 8. 本輪（v4）肖像總表與最像的 5 對
