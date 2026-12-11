@@ -17,8 +17,8 @@
 | `docs/acceptance.md` | A/F/B/D/M/U/S/E/L 各組，逐條含指令＋預期＋門檻 |
 | `docs/review/round1–3 ＋ final.md` | 三輪自審（round3 專審 plan/trace/acceptance）與完成判定（實測快照在 final §1） |
 | `docs/changes.md` | 規格變更紀錄：v1→v2（用字／暫存檔）、v2→v3（使用者 17 項審查逐項落地，含門檻語義說明） |
-| `data/*.json` | `characters`(257)、`settlements`(91/145 邊，含 `region` 欄；BERWICK 的 `region = scotland`)、`factions`(12 ＋ `curia` 教廷座位與初始 `papal_loyalty`)、`scenarios`(3，含 `campaign_targets`)、`events`(49)、`rules`（公式常數單源：`armor_era`/`battle_years`/`sea`/`arms`/`religion`/`portrait`/`cast_bounds`…） |
-| `tools/` | `gen_data.js`＋`gen_chars.js`（**資料的源頭表在這裡**，改資料＝改表再重生）、`speccheck.js`（76 項，ID 用 `SC-` 前綴）、`big5check.js`（繁體驗證：Big5 外 CJK 全檢，取代已刪除的 langcheck）、`charstats.js`、`verify.js`、`fetchwiki.ps1` |
+| `data/*.json` | `characters`(257)、`settlements`(91/145 邊，含 `region` 欄；BERWICK 的 `region = scotland`)、`factions`(13 ＋ `curia` 教廷座位與初始 `papal_loyalty`)、`scenarios`(3，含 `campaign_targets`)、`events`(49)、`rules`（公式常數單源：`armor_era`/`battle_years`/`sea`/`arms`/`religion`/`portrait`/`cast_bounds`…） |
+| `tools/` | `gen_data.js`＋`gen_chars.js`（**資料的源頭表在這裡**，改資料＝改表再重生）、`speccheck.js`（79 項，ID 用 `SC-` 前綴）、`speccheck_selftest.js`（檢查器自己的破壞性測試 ST-D1…D3）、`big5check.js`（繁體驗證：Big5 外 CJK 全檢，取代已刪除的 langcheck）、`portfit.js`＋`portrait.js`＋`portcheck.js`（A05 像素可區分）、`charstats.js`、`verify.js`、`fetchwiki.ps1` |
 | `tests/run.js` | 快群入口（根 `npm test` 指向它）；formulas/battle/determinism 目前 SKIP、M1 建 |
 
 ## 3. 驗證指令（全部本輪跑過）
@@ -103,3 +103,22 @@ node hundred/tools/_gap6.js               # 審查逐項自查（0 gaps / 62 che
 | 7 | `tools/GAPNOW.txt` 不該進 repo | `git rm` 移除；紀錄改寫在本節（§9）與 changes.md v5 節 | `git status` 顯示 `D hundred/tools/GAPNOW.txt`；V7 PASS |
 
 **流程上的改進（回應「不要只看自己的清單」）**：本輪先逐條把審查原文抄成表格再動手，動完手把其中可機械化的項目（1、3）寫成檢查，另在 v4 節補註「清單自報 0 gaps 但實際有 2 項未做」的事實。v5 之後的自查輸出固定為：`node hundred/tools/_gap6.js` → **0 gaps / 62 checks**。
+
+## 10. GitHub（public repo）
+
+| 項目 | 值 |
+|---|---|
+| Repo | **https://github.com/hiller16/hundred_test**（public，與 `aether_test`／`orbit_test`／`underwater_test` 同一套做法） |
+| Repo 根 | ＝本資料夾 `hundred/`（頂層：`README.md`、`package.json`、`.gitignore`、`docs/`、`data/`、`tools/`、`tests/`）；其他三個專案的資料夾不在裡面 |
+| Remote（在 workspace 的 git repo 裡） | `hundredgh` → `https://github.com/hiller16/hundred_test.git`；分支 `hundred-gh` ＝ `git subtree split --prefix=hundred` 的產物，推上去是 `main` |
+| 已推的內容 | 7 個提交（只有 `hundred` 相關的歷史），其中頂端提交就是含本節的這一次（推送後遠端 `refs/heads/main` 與本地 `hundred-gh` 同 SHA） |
+| 核准 tag | `hundred-plan-v5` 等 tag 只在 workspace 這一側；subtree split 會產生另一組 SHA，所以 tag 不推（要對照時用 commit 訊息或本節） |
+
+之後要更新公開 repo（每次完成一個階段）：
+
+```
+git subtree split --prefix=hundred -b hundred-gh   # 分支已存在時先：git branch -D hundred-gh
+git push hundredgh hundred-gh:main
+```
+
+在推出去的 repo 根（`hundred/`）驗證過它自己跑得動：`npm.cmd test` → 7 passed／0 failed、`npm.cmd run spec` → ALL 79 passed、`npm.cmd run selftest` → 3/3（本專案的指令文件一律寫 workspace 寫法 `node hundred/tools/…`，在該 repo 裡去掉 `hundred/` 前綴即可）。
