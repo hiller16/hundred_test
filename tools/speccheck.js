@@ -24,7 +24,8 @@ const ROOT = path.resolve(__dirname, '..');
 const DOCS = process.argv.includes('--docs')
   ? path.resolve(process.argv[process.argv.indexOf('--docs') + 1]) : path.join(ROOT, 'docs');
 const DESIGN = path.join(DOCS, 'design');
-const DATA = path.join(ROOT, 'data');
+const DATA = process.argv.includes('--data')
+  ? path.resolve(process.argv[process.argv.indexOf('--data') + 1]) : path.join(ROOT, 'data');
 const verbose = process.argv.includes('--verbose');
 
 const results = [];
@@ -551,6 +552,21 @@ report('G', 'SC-A09', '節點度 ≤ 6', Math.max(...degrees) <= 6, '度分佈 '
 const routeBad = rules.sea.routes.filter((r) => !(byId.get(r.from) && byId.get(r.to) && byId.get(r.from).harbor && byId.get(r.to).harbor));
 report('G', 'SC-G01', '航線兩端都是港口', routeBad.length === 0, routeBad.map((r) => r.from + '-' + r.to).join(', ') || rules.sea.routes.length + ' 條航線皆合法');
 
+/* v4 審查 item 7 遺留、v5 補（item 3）：`sea.zones[zone].ports` 是 §3.6 `own_ships` 的計算清單，
+ * 必須只列真正的港口（`harbor = 1`）。GUIINES（`kind = castle`、`harbor = 0`）曾滯留在 channel
+ * 名單裡——SC-G01 抓不到它，因為 G01 只看航線兩端；破壞 `rules.json` 即紅（自我測試 ST-D3）。 */
+const zoneBad = [];
+for (const [z, zo] of Object.entries(rules.sea.zones)) {
+  for (const p of zo.ports) {
+    const s = byId.get(p);
+    if (!s) zoneBad.push(z + ':' + p + '（不是據點）');
+    else if (!s.harbor) zoneBad.push(z + ':' + p + '（harbor=0）');
+  }
+}
+report('G', 'SC-G04', '各海區的港口清單全部 harbor = 1（§3.6 own_ships 的計算範圍）', zoneBad.length === 0,
+  zoneBad.length ? zoneBad.join(', ')
+    : Object.entries(rules.sea.zones).map(([z, zo]) => z + ' ' + zo.ports.length + ' 港').join('／'));
+
 const unitIds = rules.unit_types.map((u) => u.id);
 report('G', 'SC-A11a', '兵種表 11 項', unitIds.length === 11, unitIds.join(','));
 
@@ -659,7 +675,7 @@ const ACC_MAP = {
   'SC-A05': 'A05',
   'SC-A06a': 'A06', 'SC-A06b': 'A06', 'SC-A06c': 'A06', 'SC-A06d': 'A06', 'SC-A06e': 'A06',
   'SC-A07': 'A07',
-  'SC-A08a': 'A08', 'SC-A08b': 'A08', 'SC-G01': 'A08',
+  'SC-A08a': 'A08', 'SC-A08b': 'A08', 'SC-G01': 'A08', 'SC-G04': 'A08',
   'SC-A09': 'A09',
   'SC-A14': 'A10', 'SC-A15': 'A13',
   'SC-A11a': 'A11', 'SC-A11b': 'A11',

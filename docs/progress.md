@@ -25,12 +25,13 @@
 
 ```
 npm test                                  # 7 passed, 0 failed [fast]（spec/data/lang/ST 四群全綠）
-node hundred/tools/speccheck.js           # ALL 78 checks passed（v4 新增 SC-A15 宗教資料、SC-C02b 驗收欄逐列）
+node hundred/tools/speccheck.js           # ALL 79 checks passed（v4：SC-A15 宗教資料、SC-C02b 驗收欄逐列；v5：SC-G04 海區港口清單）
+node hundred/tools/speccheck_selftest.js  # 3 destructive cases caught（ST-D1 刪定義式、ST-D2 清空驗收欄、ST-D3 非港口混入海區清單）
 node hundred/tools/big5check.js            # 0 problem chars（docs+data+tools+tests，Big5 外 CJK 全檢）
 node hundred/tools/gen_data.js            # 91 據點、145 邊、49 事件、rules/factions（含 curia）
 node hundred/tools/gen_chars.js           # 257 人物；hero budget 0/0、4/4；肖像 X=11.13% Y=12.79% silBad=0
 node hundred/tools/portcheck.js --sheets   # 肖像總表 11 張 → hundred/_port/（含 X/Y 與最像 5 對）
-node hundred/tools/_gap6.js               # v4 審查逐項自查（0 gaps / 52 checks；工具為 _ 前綴不進版控）
+node hundred/tools/_gap6.js               # 審查逐項自查（0 gaps / 62 checks：v4 的 52 項＋v5 的 10 項 V1a–V7；工具與輸出都不進版控）
 ```
 
 ## 4. 自審抓到的主要問題（細節見 docs/review/）
@@ -81,3 +82,19 @@ node hundred/tools/_gap6.js               # v4 審查逐項自查（0 gaps / 52 
 | 5 | ARTPHI 阿爾特維爾德 ／ FIC_OTTE 里耳城塞長（弗蘭德斯）12.21% | 否（1355–1382 vs 1403–1448） | 市民長髮無鬚 vs 軍人短髮短鬚；禮服 vs 皮甲 |
 
 - 產生器端規則（§12.1）：同勢力且同劇本時間窗共存者，四個 silhouette 欄（`head`、`hair`、`beard`、`cloth`）至少差 `rules.json.portrait.silhouette_min = 2` 項；`skin`／`hair2`／`face`（膚色、鬢角、臉型）不得作為唯一差異；髮色依時間窗內的年齡反映（`age ≥ 55` 摻灰、`age ≥ 70` 近白）。產生流程：`gen_chars.js` 先跑 silhouette pass，再跑 pixel pass（讀 `portfit.measure()` 的實測值迭代到兩個門檻都過），所以資料檔裡的數值就是被驗的那一版。
+
+## 9. 本輪（v5）逐項核對紀錄：退回 v4 的 7 項
+
+這一節取代先前的 `tools/GAPNOW.txt`（自用缺口清單，已移出版控；`hundred/tools/_*` 本來就在 `.gitignore`）。檢查工具 `tools/_gap6.js` 可隨時重跑，v5 新增的 10 項（V1a–V7）把「上一輪列了卻沒做」的兩項變成會紅的檢查。
+
+| # | 審查意見 | 本輪做法 | 實測／驗證 |
+|---|---|---|---|
+| 1 | PEMBROKEA 的 deeds 仍寫「1384 卒」 | deeds 改「1348 卒」；並加「deeds 年份 ≤ 卒年」的全資料檢查 | `characters.json`：`death=1348`、deeds 末段「1348 卒」；V1a/V1b PASS（257 位全檢 0 違規） |
+| 2 | HARRINGC 名字／生卒／事蹟對同一個人 | 查無生卒相符者（Jean VI d'Harcourt 1342–1388、法方將領）→ 改標虛構並取正式名字「哈里奇的托馬斯／Thomas of Harwich, privateer captain of the Calais fleet」；`notes` 記錄理由 | `historical=false`；V2a/V2b/V2c PASS；人數分配改史實 191／虛構 66（A12、11 章同步） |
+| 3 | GUIINES `harbor=0` 仍在 `sea.zones.channel.ports` | 從 channel 清單移除；新增 `SC-G04` 檢查＋`ST-D3` 破壞性自測；acceptance A08 加註 | speccheck **79/79**；selftest **3/3**；V3 PASS（channel 5／north_sea 3／biscay 8，全部 harbor=1） |
+| 4 | 04 章 100–102 行同一行重複三次 | 去重（只留 100 行）；加「相鄰重複行」掃描 | V4 PASS（重複行 0）；04 章 189 → 187 行 |
+| 5 | GAUNTJOHN 的 `en` 誤為 Gascoigne/Aquitaine | 改「John of Gaunt, Duke of Lancaster」 | V5 PASS；`characters.json` 已重建 |
+| 6 | changes.md 第 4 項與 02 章不一致（≥14、fre_comte） | 改為引用 §2.8.3 實值：`≥ 10`、兩區合計 **11**、明寫沒有 `fre_comte` | V6 PASS（紀錄含「合計 11」「門檻取 10」、不含「≥ 14」） |
+| 7 | `tools/GAPNOW.txt` 不該進 repo | `git rm` 移除；紀錄改寫在本節（§9）與 changes.md v5 節 | `git status` 顯示 `D hundred/tools/GAPNOW.txt`；V7 PASS |
+
+**流程上的改進（回應「不要只看自己的清單」）**：本輪先逐條把審查原文抄成表格再動手，動完手把其中可機械化的項目（1、3）寫成檢查，另在 v4 節補註「清單自報 0 gaps 但實際有 2 項未做」的事實。v5 之後的自查輸出固定為：`node hundred/tools/_gap6.js` → **0 gaps / 62 checks**。

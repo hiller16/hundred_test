@@ -185,7 +185,7 @@
     {
       "id": "GAUNTJOHN",
       "zh": "剛特的約翰",
-      "en": "John of Gascoigne, Duke of Aquitaine",
+      "en": "John of Gaunt, Duke of Lancaster",
       "historical": true,
       "faction": "england",
       "role": "commander",
@@ -366,7 +366,7 @@
       "home": "GLOUCESTER",
       "seat": "PEMBROKE",
       "level": 4,
-      "deeds": "1340 受封彭布羅克伯爵，參與克雷西與加萊圍城，1384 卒",
+      "deeds": "1340 受封彭布羅克伯爵，參與克雷西與加萊圍城，1348 卒",
       "era": "B",
       "notes": "取代舊條「Aymer de Valence」（1324 年已死，不合 1337 劇本）",
       "port": {
@@ -4113,9 +4113,9 @@
     },
     {
       "id": "HARRINGC",
-      "zh": "哈里奇伯爵？",
-      "en": "Jean VI, Count of Harcourt",
-      "historical": true,
+      "zh": "哈里奇的托馬斯",
+      "en": "Thomas of Harwich, privateer captain of the Calais fleet",
+      "historical": false,
       "faction": "england",
       "role": "commander",
       "birth": 1380,
@@ -4138,8 +4138,8 @@
       "seat": "HARRINGW",
       "level": 2,
       "deeds": "1420s 加萊艦隊與私掠船東",
-      "era": "B",
-      "notes": "",
+      "era": "F",
+      "notes": "原為佔位符「哈里奇伯爵？」；查無生卒相符的史實人物（Jean VI d'Harcourt 為 1342–1388、法方將領），改標虛構（§11.5）",
       "port": {
         "skin": 3,
         "hair": 3,

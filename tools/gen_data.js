@@ -482,7 +482,7 @@ const RULES = {
     control_base: 0.5, control_delta: 0.5, control_min_n: 4, blockade_threshold: 0.35, blockade_factor: 120,
     transport_loss: 0.30, capture_chance: 0.15,
     zones: Object.fromEntries([
-      { id: 'channel', ports: ['SOUTHAMPTON', 'CALAIS', 'GUIINES', 'BOULOGNE', 'SLUIS', 'HARFLEUR'] },
+      { id: 'channel', ports: ['SOUTHAMPTON', 'CALAIS', 'BOULOGNE', 'SLUIS', 'HARFLEUR'] }, // GUIINES 是內陸城堡（harbor=0），不列為港口
       { id: 'north_sea', ports: ['NORFOLK', 'NEWCASTLE', 'BRUGES'] },
       { id: 'biscay', ports: ['PLYMOUTH', 'BRISTOL', 'BORDEAUX', 'BAYONNE', 'LA ROCHELLE', 'SAINTMALO', 'BREST', 'SANTSEBASTIAN'] },
     ].map((z) => [z.id, z])), // 物件式：rules.json 的 sea.zones[zone] 直接可查（docs/design/03 §3.6）

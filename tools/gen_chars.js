@@ -20,13 +20,13 @@ const ROWS = [
 
   `RICHARDII|理查二世|Richard II|H|england|dynasty|1367|1400|0|64,66,58,66,82|100,65|ruthless|kin:EDWARDPR:3;rival:HENRYIV:3|LONDON|6|1377 年少即位，1381 親平農民起義|A|-`,
 
-  `GAUNTJOHN|剛特的約翰|John of Gascoigne, Duke of Aquitaine|H|england|commander|1340|1399|0|78,76,68,74,70|92,80|strategist;ambitious|kin:EDWARD3:3;kin:HENRYIV:3|LEICESTER|5|蘭開斯特公爵，曾主張卡斯提爾王位|A|-`,
+  `GAUNTJOHN|剛特的約翰|John of Gaunt, Duke of Lancaster|H|england|commander|1340|1399|0|78,76,68,74,70|92,80|strategist;ambitious|kin:EDWARD3:3;kin:HENRYIV:3|LEICESTER|5|蘭開斯特公爵，曾主張卡斯提爾王位|A|-`,
 
   `WOODSTOCK|伍德斯托克的托馬斯|Thomas of Woodstock, Duke of Gloucester|H|england|commander|1355|1397|0|66,72,58,55,55|88,72|reckless|kin:EDWARD3:2;rival:RICHARDII:2|WINCHESTER|5|反理查二派的領袖，1397 被殺|A|-`,
 
   `EDMUNDLENG|蘭利公爵埃德蒙|Edmund of Langley, Duke of York|H|england|governor|1341|1402|0|62,60,58,68,60|90,55|cautious|kin:EDWARD3:2|LANGLEY|5|約克系之父，晚年攝政英格蘭|A|-`,
 
-  `PEMBROKEA|彭布羅克伯爵勞倫斯|Lawrence Hastings, 1st Earl of Pembroke|H|england|diplomat|1320|1384|0|55,58,66,62,72|85,50|negotiator|kin:EDWARD3:1|PEMBROKE|4|1340 受封彭布羅克伯爵，參與克雷西與加萊圍城，1384 卒|B|取代舊條「Aymer de Valence」（1324 年已死，不合 1337 劇本）`,
+  `PEMBROKEA|彭布羅克伯爵勞倫斯|Lawrence Hastings, 1st Earl of Pembroke|H|england|diplomat|1320|1348|0|55,58,66,62,72|85,50|negotiator|kin:EDWARD3:1|PEMBROKE|4|1340 受封彭布羅克伯爵，參與克雷西與加萊圍城，1348 卒|B|取代舊條「Aymer de Valence」（1324 年已死，不合 1337 劇本）`,
 
   `HENRYIV|亨利四世|Henry IV|H|england|dynasty|1367|1413|0|80,82,72,70,72|100,85|iron_lungs;defender_of_the_realm|kin:GAUNTJOHN:3;rival:RICHARDII:3|HEREFORD|6|1399 篡位建蘭開斯特朝，終身平叛|A|-`,
 
@@ -187,7 +187,7 @@ const ROWS = [
 
 
 
-  `HARRINGC|哈里奇伯爵？|Thomas Montacute 系統之外的 Harringworth|H|england|commander|1380|1440|0|58,66,52,50,54|82,50|forager|HARRINGW|2|1420s 加萊艦隊與私掠船東|B|-`,
+  `HARRINGC|哈里奇的托馬斯|Thomas of Harwich, privateer captain of the Calais fleet|F|england|commander|1380|1440|0|58,66,52,50,54|82,50|forager|HARRINGW|2|1420s 加萊艦隊與私掠船東|F|原為佔位符「哈里奇伯爵？」；查無生卒相符的史實人物（Jean VI d'Harcourt 為 1342–1388、法方將領），改標虛構（§11.5）`,
 
   `SORZJ|索茲（J de）|John sorz? — see notes|H|england|commander|1390|1450|0|55,65,52,48,52|80,52|iron_lungs|SORZCAST|2|吉耶納邊境的傭兵隊長出身|C|-`,
 
@@ -636,10 +636,10 @@ const EN_FIX = {
   GSALL: 'Gérard de Roussillon, gun-founder of Avignon (fictional)',
   SYMPH: 'John Stewart of Dunearn, clerk-ambassador (fictional)',
   CARRYL: 'Thomas Carryl, captain of a Scottish contingent (fictional)',
-  HARRINGC: 'Jean VI, Count of Harcourt',
+  // HARRINGC 不在這裡改名：v5 審查 item 2 查無生卒相符的史實人物，已改標虛構，正式名字直接寫在 ROWS
 };
 const UNVERIFIED_FICTIONAL = ['SAINTRPO', 'GUIPENT', 'SORZJ', 'GSALL', 'SYMPH', 'CARRYL'];
-const DEATH_FIX = { PEMBROKEA: 1348 };
+const DEATH_FIX = { PEMBROKEA: 1348 }; // v4：Lawrence Hastings 史實卒於 1348（ROWS 與 deeds 已同改，v5 審查 item 1）
 
 /* merge duplicate records before anything references them */
 (function mergeIds() {

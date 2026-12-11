@@ -35,11 +35,11 @@
 | A05 | 肖像兩兩可區分（**畫出來的圖**，非參數向量） | 同上（`tools/portfit.js` 以 `tools/portrait.js` 渲染 64×64，再縮到 32×32 逐像素比對；色差 `ΔR+ΔG+ΔB > 24` 計為不同像素） | `diff(a,b) = 不同像素數 / 1024`；門檻 **X = 8%**（全部 32,896 對的最小值）、**Y = 12%**（同勢力且同劇本會同時登場的 3,646 對——「同劇本」以該劇本時間窗 `start_year .. start_year + T_limit/4` 計算，見 §12.1），讀自 `rules.json.portrait.x_min_all`／`y_min_same_fac`（理由見本節末） | 實測（`node hundred/tools/speccheck.js` 的 `SC-A05`）：全部配對最小值 = **11.13%**（HENRYIV／HENRYVI）≥ X；同勢力同劇本最小值 = **12.79%**（KNOLLES／BURLEYS）≥ Y；四個 silhouette 欄差 < 2 項的配對 = **0** | 現在 |
 | A06 | 外鍵完整 | 同上 | `home` ∈ settlements、`faction` ∈ factions、`rel` 目標 id ∈ characters、`traits` ∈ §11.4 清單、`role` ∈ §5.2 清單 | 懸空引用 = 0 | 現在 |
 | A07 | 每劇本每可玩勢力有可用將領 | `node hundred/tools/charstats.js` | 七個可玩勢力的「`level ≥ 2` 且已登場」人數 | 每個 ≥ 3（實測最少 3） | 現在 |
-| A08 | 據點圖對稱與連通 | `node hundred/tools/checkdata.js` | `neighbors` 對稱；加海路後自 London 可達全部 | 不對稱 = 0、連通 91/91 | 現在 |
+| A08 | 據點圖對稱與連通 | `node hundred/tools/checkdata.js` | `neighbors` 對稱；加海路後自 London 可達全部；**（v5 補充）** `rules.json.sea.zones[*].ports` 每個據點都必須 `harbor = 1`（`SC-G04`，v4 審查 item 7 的遺留） | 不對稱 = 0、連通 91/91、非港口混入海區清單 = 0 | 現在 |
 | A09 | 據點度上限 | 同上 | 度 ≤ 6；最長內陸跳數記錄在輸出 | 度 max ≤ 6（實測 6）；跳數 ≤ 16（實測 14） | 現在 |
 | A10 | 事件欄位白名單 | `node hundred/tools/speccheck.js` | `events.json` 的觸發條件只使用白名單變數（year/owner/unrest/legitimacy/war_weariness/flag/has_unit_type/…） | 未知變數 = 0 | 現在 |
 | A11 | 兵種與地形表一致 | 同上 | `rules.json` 的 `unit_types` 11 項與 §7.3 逐字相同；`terrain` 與 §7.4 相同 | 差異 = 0 | 現在 |
-| A12 | 史實／虛構比例 | 同上 | 報告比例並在 60%–90% 史實之間 | 史實 192（74.7%）／虛構 65（25.3%）✓ | 現在 |
+| A12 | 史實／虛構比例 | 同上 | 報告比例並在 60%–90% 史實之間 | 史實 191（74.3%）／虛構 66（25.7%）✓（v5：佔位符 `HARRINGC` 改標虛構） | 現在 |
 | A13 | 宗教三值的資料就緒（v4 item 五） | `node hundred/tools/speccheck.js` | `rules.json.religion` 存在且含 `piety_map`（虔 70／中 50／壓 30）、`church_rel_init`、`church_rel_gate`、`excommunication_quarters`；`factions.json` 的 `curia` 含 `seats`（`avignon`／`rome`）、`seat_of_scenario`（1337→avignon，1415／1429→rome）、每個座位的 `papal_loyalty_init` 值全部落在 −100～+100 且 key 都是已定義勢力 id | 缺欄 = 0、越界 = 0、懸空勢力 id = 0（實測通過） | 現在 |
 
 

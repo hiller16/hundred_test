@@ -13,8 +13,11 @@
  *       passing mention (v4 審查 8a tightened this).
  *   D2  clear the acceptance-ID cell of the `INT-TAX` row in trace.md §2
  *       → SC-C02b must FAIL (SC-C02 alone only proves the code appears).
+ *   D3  put the inland castle `GUIINES` (harbor = 0) back into
+ *       `rules.json.sea.zones.channel.ports` → SC-G04 must FAIL
+ *       （v4 審查 item 7 的遺留：海區港口清單混入非港口）。
  *
- * Each mutation is applied to a copy of docs/ under hundred/_selftest/
+ * Each mutation is applied to a copy of docs/ (and, for D3, data/) under hundred/_selftest/
  * (git-ignored); data files are read from the real place. Run:
  *   node hundred/tools/speccheck_selftest.js
  * Exit code is non-zero when any self-test does not FAIL as required.
@@ -26,24 +29,30 @@ const { execFileSync } = require('child_process');
 
 const HUNDRED = path.resolve(__dirname, '..');
 const SRC_DOCS = path.join(HUNDRED, 'docs');
+const SRC_DATA = path.join(HUNDRED, 'data');   // v5（ST-D3）：資料面的破壞也要能量測
+
 const TMP = path.join(HUNDRED, '_selftest');
 const SPECCHECK = path.join(__dirname, 'speccheck.js');
 
-function freshCopy(name) {
+function freshCopy(name, withData) {
   const dest = path.join(TMP, name, 'docs');
+  const ddir = path.join(TMP, name, 'data');
   fs.rmSync(path.join(TMP, name), { recursive: true, force: true });
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.cpSync(SRC_DOCS, dest, { recursive: true });
-  return dest;
+  if (withData) fs.cpSync(SRC_DATA, ddir, { recursive: true });
+  return { docs: dest, data: withData ? ddir : SRC_DATA };
 }
 function readIn(dir, rel) { return fs.readFileSync(path.join(dir, rel), 'utf8'); }
 function writeIn(dir, rel, text) { fs.writeFileSync(path.join(dir, rel), text, 'utf8'); }
 
 /** run speccheck against a docs copy and return the ids of the FAIL lines */
-function runSpeccheck(dir, group) {
+function runSpeccheck(dir, group, dataDir) {
+  const args = [SPECCHECK, '--docs', dir, '--only', group];
+  if (dataDir) args.push('--data', dataDir);
   let out = '';
   try {
-    out = execFileSync(process.execPath, [SPECCHECK, '--docs', dir, '--only', group],
+    out = execFileSync(process.execPath, args,
       { encoding: 'utf8', timeout: 120000 });
   } catch (e) {
     out = (e.stdout || '') + (e.stderr || '');
@@ -87,6 +96,18 @@ const tests = [
     },
     expect: 'SC-C02b',
   },
+  {
+    id: 'ST-D3', name: '把內陸城堡 GUIINES（harbor=0）放回 channel 港口清單 → SC-G04 必須 FAIL',
+    group: 'G', usesData: true,
+    apply(docsDir, data) {
+      const src = JSON.parse(readIn(data, 'rules.json'));
+      const ports = src.sea.zones.channel.ports;
+      if (ports.includes('GUIINES')) throw new Error('channel 名單已含 GUIINES（本自測的前提是「已移除」，請更新本自測）');
+      ports.push('GUIINES');
+      writeIn(data, 'rules.json', JSON.stringify(src, null, 2) + '\n');
+    },
+    expect: 'SC-G04',
+  },
 ];
 
 let bad = 0;
@@ -94,9 +115,9 @@ fs.mkdirSync(TMP, { recursive: true });
 for (const t of tests) {
   let dir, res;
   try {
-    dir = freshCopy(t.id);
-    t.apply(dir);
-    res = runSpeccheck(dir, t.group);
+    dir = freshCopy(t.id, !!t.usesData);
+    t.apply(dir.docs, dir.data);
+    res = runSpeccheck(dir.docs, t.group, t.usesData ? dir.data : null);
   } catch (e) {
     console.log('FAIL ' + t.id + ' — ' + t.name + ' :: ' + e.message);
     bad += 1;
